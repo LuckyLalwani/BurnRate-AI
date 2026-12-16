@@ -1,1 +1,17 @@
-// TODO: Per-IP rate limiting for intake and lead capture.
+import { createHash } from 'node:crypto';
+import { isIP } from 'node:net';
+import type { Redis } from '@upstash/redis';
+
+const fixedWindow = `
+local n = redis.call('INCR', KEYS[1])
+if n == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end
+return n
+`;
+
+export async function allowIntake(redis: Redis, headers: Headers, limit: number, seconds: number) {
+  // On other hosts share a bucket until the deployment has a trusted ingress.
+  const ip = process.env.VERCEL === '1' ? headers.get('x-vercel-forwarded-for')?.trim() : undefined;
+  const bucket = ip && isIP(ip) ? createHash('sha256').update(ip).digest('hex') : 'shared';
+  const count = await redis.eval<number[], number>(fixedWindow, ['burnrate:intake:ip:' + bucket], [seconds]);
+  return Number.isSafeInteger(count) && count >= 1 && count <= limit;
+}

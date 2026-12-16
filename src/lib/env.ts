@@ -8,8 +8,8 @@ export const serverEnvSchema = z.object({
   OPENAI_API_KEY: optionalText,
   LLM_INTAKE_MODEL: optionalText,
   LLM_DAILY_SPEND_CAP_USD: z.coerce.number().min(0).max(5).default(5),
-  LLM_INPUT_MAX_CHARS: z.coerce.number().int().positive().default(4000),
-  LLM_MAX_OUTPUT_TOKENS: z.coerce.number().int().positive().default(1200),
+  LLM_INPUT_MAX_CHARS: z.coerce.number().int().positive().max(4000).default(4000),
+  LLM_MAX_OUTPUT_TOKENS: z.coerce.number().int().positive().max(1200).default(1200),
   SUPABASE_URL: z.url({ protocol: /^https?$/ }),
   SUPABASE_SERVICE_ROLE_KEY: z.string().trim().min(1),
   RESEND_API_KEY: z.string().trim().min(1),
@@ -23,6 +23,12 @@ export const serverEnvSchema = z.object({
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
+
+export const intakeEnvSchema = serverEnvSchema.pick({
+  OPENAI_API_KEY: true, LLM_INTAKE_MODEL: true, LLM_INPUT_MAX_CHARS: true, LLM_MAX_OUTPUT_TOKENS: true,
+  LLM_DAILY_SPEND_CAP_USD: true, UPSTASH_REDIS_REST_URL: true, UPSTASH_REDIS_REST_TOKEN: true,
+  INTAKE_RATE_LIMIT_MAX_REQUESTS: true, INTAKE_RATE_LIMIT_WINDOW_SECONDS: true,
+});
 
 export function getServerEnv(): ServerEnv {
   return serverEnvSchema.parse(process.env);

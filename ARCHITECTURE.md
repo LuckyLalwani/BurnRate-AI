@@ -41,7 +41,9 @@ The engine keeps line and workload totals unrounded. DeepSeek direct uses publis
 
 ## LLM Cost, Latency, and Abuse Protection
 
-<!-- Document input/output limits, timeout, per-IP limits on intake and lead capture, atomic budget reservation, and behavior when the cap or a dependency fails. -->
+The Node intake handler allows 10 attempts per 60 seconds by default. Redis increments and expires the counter atomically. Vercel supplies the trusted IP header. Other deployments share a bucket. The handler caps the streamed body and accepts up to 4,000 UTF-16 code units. The single provider request allows 1,200 completion tokens and times out after 12 seconds. [Vercel request headers](https://vercel.com/docs/headers/request-headers)
+
+Before calling the provider, a Lua script uses Redis time to reserve the maximum charge against the UTC admission day. It budgets the full model context at the long-input cache-write rate plus the allowed completion. Confirmed usage releases unused funds once. Unknown charges retain their reservations. Exhausted budgets, store outages and invalid output select manual entry. All deployments using the dedicated intake key must share a persistent Redis database with eviction disabled. Recheck pinned rates when provider prices change. [Redis EVAL](https://upstash.com/docs/redis/sdks/ts/commands/scripts/eval) · [Pricing snapshot](PRICING_SOURCES.md)
 
 ## Public and Private Data
 

@@ -28,3 +28,10 @@ npm test
 | `tests/intake-schema.test.ts` | Accepts valid structured lines with inferred-field markers | `npm test -- tests/intake-schema.test.ts` |
 | `tests/intake-schema.test.ts` | Rejects malformed lines and invalid counts or shares | `npm test -- tests/intake-schema.test.ts` |
 | `tests/intake-schema.test.ts` | Rejects unsupported model and provider combinations | `npm test -- tests/intake-schema.test.ts` |
+| `tests/intake-route.test.ts` | returns validated editable lines with inferred fields and settles confirmed usage | `npm test -- tests/intake-route.test.ts` |
+| `tests/intake-route.test.ts` | rejects empty, malformed, oversized and chunked bodies before paid calls | `npm test -- tests/intake-route.test.ts` |
+| `tests/intake-route.test.ts` | isolates trusted IP buckets and ignores user IP headers outside Vercel | `npm test -- tests/intake-route.test.ts` |
+| `tests/intake-route.test.ts` | fails closed on unsupported configuration, exhausted budget or unavailable Redis | `npm test -- tests/intake-route.test.ts` |
+| `tests/intake-route.test.ts` | holds reservations across concurrent provider failures until the UTC budget resets | `npm test -- tests/intake-route.test.ts` |
+| `tests/intake-route.test.ts` | declines invalid model output, refusal, truncation and upstream errors | `npm test -- tests/intake-route.test.ts` |
+| `tests/intake-route.test.ts` | returns manual fallback on timeout and retains the unconfirmed charge | `npm test -- tests/intake-route.test.ts` |

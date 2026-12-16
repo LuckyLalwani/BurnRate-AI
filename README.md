@@ -32,7 +32,9 @@ npm test -- tests/cost-engine.test.ts
 
 ### Environment Variables
 
-The engine and its tests run without credentials. [.env.example](.env.example) lists configuration for the planned server integrations.
+All automated tests run without credentials. For live intake, set the server-side OpenAI key, pinned model and Upstash REST credentials in [.env.example](.env.example) via your local environment. Start Next.js with `npm run dev`.
+
+Send `POST /api/intake` with JSON such as `{"description":"Our support bot handles 40k chats a month."}`. Success returns `mode: "review"` and editable workload lines with inference markers. On a non-2xx response, read `mode: "manual"`, `reason` and `message` to present manual entry.
 
 ### Deploy
 

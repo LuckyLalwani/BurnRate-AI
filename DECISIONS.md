@@ -8,4 +8,6 @@
 | Governance, 2026-12-16 | Keep npm scripts as the common local and CI check interface. Use a lockfile advisory check and a repository structure check. | Advisory checks need registry access. Review findings and update the narrowest affected dependency. |
 | Governance, 2026-12-16 | Upgrade the unused OG integration to the patched 1.x line following the Satori advisory. | Exercise the image response and social preview when implementing the route. |
 
+| Intake, 2026-12-16 | Reserve integer microdollars atomically before each provider call. Retain the reservation when billing is uncertain. | Concurrency can temporarily exhaust the budget. Visitors can enter their workload manually. |
+
 Record later revisions with the evidence that changed the decision, affected interfaces and verification results. [Engine details](ARCHITECTURE.md) · [Official prices](PRICING_SOURCES.md)
