@@ -1,6 +1,6 @@
 ## Day 1 — 2026-12-16
 **Hours worked:** Unrecorded
-**Shipped today:** Project scaffold, six-provider pricing snapshot, task-specific quality tiers, deterministic cost engine, and 15 engine tests.
+**Shipped today:** Project scaffold, six-provider pricing snapshot, task-specific quality tiers, deterministic cost engine, and 15 engine tests. Added contributor governance, tool inventory, verified references, structure and dependency checks, and updated the OG dependency after the audit.
 **Learned:** On prefix-heavy traffic, standard processing with cache hits can cost less than sending every eligible request through batch.
 **Stuck on:** OpenAI's published long-context output rates differ between its central table and model pages. The snapshot follows the central table and records the discrepancy in PRICING_SOURCES.md.
 **Tomorrow:** Implement server-side intake validation, abuse controls, and manual fallback.

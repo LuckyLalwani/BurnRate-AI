@@ -1,0 +1,9 @@
+# BurnRate AI project memory
+
+The repository is LuckyLalwani/BurnRate-AI. The npm package identifier is llm-cost-optimizer. The owner contact available here is the [GitHub account](https://github.com/LuckyLalwani). Meterline is fictional. Record interview details from actual conversations in CUSTOMER_CONVERSATIONS.md.
+
+The initial commit 6fb4732 contains the six-provider engine, 15 engine tests, SQL and project scaffold. Three intake-schema tests are pending. Route and component placeholders describe planned work. The public flow shows results before asking for email. Lead contact fields belong only in private storage.
+
+Use Node 24, npm and the committed lockfile. On Windows PowerShell use npm.cmd if script execution is restricted. Local engine tests need no credentials. Keep real integration values in ignored environment files or deployment secrets. See [.env.example](.env.example) and the [tool inventory](references/tooling.md).
+
+The assignment expects six honest daily entries and commits across at least five distinct calendar days. Hours were unrecorded on the first entry. Preserve evidence and actual dates. The next implementation slice is the intake schema and inferred-field contract.

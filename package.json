@@ -12,13 +12,16 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:structure": "node scripts/check-structure.mjs",
+    "check:security": "npm audit --audit-level=high",
+    "validate": "npm run check:structure && npm run lint && npm run typecheck && npm test && npm run check:security"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0",
     "@upstash/ratelimit": "^2.0.0",
     "@upstash/redis": "^1.0.0",
-    "@vercel/og": "^0.8.5",
+    "@vercel/og": "^1.1.0",
     "next": "^16.0.0",
     "openai": "^6.0.0",
     "react": "^19.2.0",

@@ -1,0 +1,11 @@
+# Engineering decisions
+
+| Iteration | Decision | Trade-off and revisit condition |
+| --- | --- | --- |
+| Engine, 6fb4732 | Use dated USD rates and per-task evidence for 18 models across six billing providers. | Estimates are reproducible. Refresh rates and tiers when provider terms change. |
+| Engine, 6fb4732 | Evaluate replacement and partial routing as alternative plans, then price batch, caching and the optional commitment scenario. | Avoids duplicate credit. Revisit when measured traffic splits or cache telemetry are available. |
+| Scaffold, 6fb4732 | Use server-side Supabase access with separate lead and public report records. | Requires server-mediated sharing. Review public-field projection before enabling report URLs. |
+| Governance, 2026-12-16 | Keep npm scripts as the common local and CI check interface. Use a lockfile advisory check and a repository structure check. | Advisory checks need registry access. Review findings and update the narrowest affected dependency. |
+| Governance, 2026-12-16 | Upgrade the unused OG integration to the patched 1.x line following the Satori advisory. | Exercise the image response and social preview when implementing the route. |
+
+Record later revisions with the evidence that changed the decision, affected interfaces and verification results. [Engine details](ARCHITECTURE.md) · [Official prices](PRICING_SOURCES.md)

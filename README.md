@@ -12,6 +12,8 @@ BurnRate AI helps engineers and founders estimate how much they could save on an
 
 ## Quick Start
 
+See the [contributor workflow](WORKFLOW.md) for local validation and CI, and the [engineering rules](AGENTS.md) for ownership and release criteria.
+
 ### Install
 
 Use Node.js 24 and npm.
