@@ -1,0 +1,52 @@
+# Architecture
+
+## System Diagram
+
+```mermaid
+flowchart LR
+    Browser[Browser] --> Intake[Server-side intake]
+    Intake --> LLM[Intake model]
+    Intake --> Redis[Shared rate limits and spend budget]
+    Intake --> Review[Workload review]
+    Browser --> Review
+    Review --> Engine[Deterministic cost engine]
+    Engine --> Results[Results]
+    Results --> Save[Save report]
+    Save --> Redis
+    Save --> DB[(Supabase)]
+    Save --> Email[Resend]
+    Share[Public report and OG preview] --> DB
+```
+
+## Data Flow From Plain-English Input to Final Report
+
+<!-- Cover extraction, schema validation, inferred values, user review, manual fallback, calculation, persistence, email, and the public report. -->
+
+## Stack Choices
+
+<!-- Explain the role of each dependency and justify Next.js and TypeScript. -->
+
+## Deterministic Cost Engine
+
+`calculateWorkload` estimates paid text-token spend using the dated catalogue in [PRICING_SOURCES.md](PRICING_SOURCES.md). `calculateWorkloadLine` also returns the baseline model, the chosen traffic plan, and up to three full-workload comparisons with task quality and sources. Both functions are pure TypeScript. The baseline uses standard uncached input and output rates and treats the input and output averages as billable token counts, including any billable reasoning. Model token volumes stay fixed in each comparison. Context checks use the stated average, so bursty workloads still need a context-limit check in production.
+
+1. **Model choice.** Compare keeping the current model, replacing all requests with a cheaper model that meets the task threshold, and routing a subset to a smaller model. The three plans are mutually exclusive. Rank the eligible plans by monthly cost after provider levers. If the current model falls below the requested quality tier, keep it available as the baseline, identify that mismatch, and disable routing that would retain it for most requests.
+2. **Batch.** Split each model's traffic using the user-supplied batch-eligible share. Use the verified batch rate on that share only if the mixed plan beats sending the whole cohort on standard after accounting for cache prices. Attribute the difference between cold standard and cold batch prices to batch.
+3. **Caching.** Apply each selected mode's read and write prices only to its own eligible repeated input tokens. Assume one write per ten requests per model and mode, rounding the write count up, and use caching only where it makes that cohort cheaper. For DeepSeek direct, count at least two cold requests to model detection of a common prefix across distinct prompts. When no provider minimum is published for a modeled cache, use a 1,024-token estimator floor. Batch cache rates are modeled only where the provider documents them. Requests split between streams are expected volumes, while whole-workload requests must be integers. [DeepSeek cache persistence rules](https://api-docs.deepseek.com/guides/kv_cache/)
+4. **Committed capacity.** Apply the illustrative 20% Meterline discount to the remaining modeled bill, and report the pre-commitment total so the provider savings are visible separately. The savings for each step sum to the difference between the baseline and the optimized bill.
+
+Routing estimates that 30% of routine chat, classification/extraction, or summarisation requests can be identified in advance as easy. This deliberately leaves most traffic on the original model and requires a workload evaluation before deployment. Routing is disabled for frontier-only workloads. The estimate assumes a pre-existing rule or metadata signal identifies the easy requests and keeps the same batch eligibility and average tokens in both streams.
+
+The engine keeps line and workload totals unrounded. DeepSeek direct uses published peak rates because the workload has no time-of-day distribution. The baseline assumes no existing discounts. The snapshot excludes per-tool fees, Flash-Lite's retention-dependent cache storage, and provider-specific work to retokenize or tune prompts. See the source notes for which provider prices and modes are modeled. [Pricing notes](PRICING_SOURCES.md) · [Task evidence](MODEL_TIERS.md)
+
+## LLM Cost, Latency, and Abuse Protection
+
+<!-- Document input/output limits, timeout, per-IP limits on intake and lead capture, atomic budget reservation, and behavior when the cap or a dependency fails. -->
+
+## Public and Private Data
+
+<!-- Describe the public report projection, lead data access, and the fields eligible to appear in OG previews. -->
+
+## Scaling to 10,000 Reports per Day
+
+<!-- Explain which bottlenecks you expect and what you would change. -->
