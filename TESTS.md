@@ -25,6 +25,6 @@ npm test
 | `tests/cost-engine.test.ts` | Multi-line reconciliation, deterministic output, and zero usage | `npm test -- tests/cost-engine.test.ts` |
 | `tests/cost-engine.test.ts` | Six billing providers and correct attribution of hosted pricing | `npm test -- tests/cost-engine.test.ts` |
 | `tests/cost-engine.test.ts` | Invalid counts, shares, and current-model context limits | `npm test -- tests/cost-engine.test.ts` |
-| `tests/intake-schema.test.ts` | TODO. Accepts valid structured lines with inferred-field markers | `npm test -- tests/intake-schema.test.ts` |
-| `tests/intake-schema.test.ts` | TODO. Rejects malformed lines and invalid counts or shares | `npm test -- tests/intake-schema.test.ts` |
-| `tests/intake-schema.test.ts` | TODO. Rejects unsupported model and provider combinations | `npm test -- tests/intake-schema.test.ts` |
+| `tests/intake-schema.test.ts` | Accepts valid structured lines with inferred-field markers | `npm test -- tests/intake-schema.test.ts` |
+| `tests/intake-schema.test.ts` | Rejects malformed lines and invalid counts or shares | `npm test -- tests/intake-schema.test.ts` |
+| `tests/intake-schema.test.ts` | Rejects unsupported model and provider combinations | `npm test -- tests/intake-schema.test.ts` |

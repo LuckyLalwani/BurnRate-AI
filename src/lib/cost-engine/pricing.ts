@@ -1,4 +1,4 @@
-import type { ModelReference, ModelTier } from '@/types/workload';
+import type { ModelReference, ModelTier, WorkloadLine } from '@/types/workload';
 
 export const PRICING_CHECKED_ON = '2026-12-16';
 
@@ -181,6 +181,13 @@ const catalog = [
 export type CatalogModelId = (typeof catalog)[number]['modelId'];
 export type CatalogModel = ModelPricing & { modelId: CatalogModelId };
 export const MODEL_CATALOG: readonly CatalogModel[] = catalog;
+
+export function fitsModel(line: WorkloadLine, model: CatalogModel): boolean {
+  const { averageInputTokensPerRequest: input, averageOutputTokensPerRequest: output } = line;
+  return input <= (model.maxInputTokens ?? Infinity)
+    && output <= (model.maxOutputTokens ?? Infinity)
+    && input + output <= (model.maxContextTokens ?? Infinity);
+}
 
 export function findModel({ provider, modelId }: ModelReference): CatalogModel | undefined {
   return MODEL_CATALOG.find((model) => model.provider === provider && model.modelId === modelId);

@@ -9,6 +9,7 @@ import {
   MODEL_CATALOG,
   PRICING_CHECKED_ON,
   findModel,
+  fitsModel,
   getRates,
   type CatalogModel,
   type TokenRates,
@@ -80,13 +81,6 @@ interface ModelCost {
   list: number;
   afterBatch: number;
   afterCaching: number;
-}
-
-function fitsModel(line: WorkloadLine, model: CatalogModel): boolean {
-  const { averageInputTokensPerRequest: input, averageOutputTokensPerRequest: output } = line;
-  return input <= (model.maxInputTokens ?? Infinity)
-    && output <= (model.maxOutputTokens ?? Infinity)
-    && input + output <= (model.maxContextTokens ?? Infinity);
 }
 
 function validateLine(line: WorkloadLine): void {
