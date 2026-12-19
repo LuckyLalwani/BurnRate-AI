@@ -7,6 +7,7 @@ import { PROVIDERS, QUALITY_REQUIREMENTS, TASK_TYPES } from '@/types/workload';
 import { fromIntake, newLine, numberFields, persistDraft, restoreDraft, confirmedWorkload, validateDraft, type Draft } from '@/lib/workload-draft';
 import IntakeBox from './intake-box';
 import CsvImport from './csv-import';
+import { sampleWorkload } from '@/lib/sample-workload';
 
 type Field = Draft['inferredFields'][number];
 const providers = { openai: 'OpenAI', anthropic: 'Anthropic', google: 'Google', mistral: 'Mistral', deepseek: 'DeepSeek', together: 'Together' };
@@ -79,6 +80,7 @@ function Editor() {
       if (latest.current.length + additions.length > 50) throw new Error('Import would exceed 50 workload lines. Remove some lines and try again.');
       setLines(current => [...current, ...additions]);
     }} />
+    <section className="sample-workload" aria-labelledby="sample-heading"><div><h3 id="sample-heading">Try a sample workload</h3><p className="muted">Explore 125,000 monthly Q&amp;A requests. Adds an editable example without replacing your existing lines.</p></div><button className="primary" disabled={lines.length >= 50} onClick={() => setLines(current => [...current, fromIntake({ ...sampleWorkload, inferredFields: [] })])}>Load sample workload</button></section>
     <section aria-label="Workload lines"><div className="section-heading"><h2>Workload lines</h2>
       <button onClick={() => { const line = newLine(); setLines(current => [...current, line]); }}>Add line manually</button></div>
       {warning && <p role="status">{warning}</p>}

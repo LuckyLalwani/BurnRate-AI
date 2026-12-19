@@ -77,3 +77,7 @@ The dedicated results route is tested for confirmation gating, edit invalidation
 Validation after the split: 59 tests passed across 12 files, with lint and type-check clean. Lighthouse includes the /results empty-state route; the sample public report exercises the populated dashboard.
 
 The production webpack build completed and includes the separate /results route.
+
+The workload editor has regression tests for sample insertion without replacing an existing line and actual file-input import with inferred-field review and navigation to /results.
+
+The sample and file-input additions passed all 61 tests, lint, strict type-check and 58-path structure verification before deployment.

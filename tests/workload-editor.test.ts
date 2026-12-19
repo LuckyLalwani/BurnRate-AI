@@ -11,6 +11,34 @@ function click(name: string) { fireEvent.click(screen.getByRole('button', { name
 function enter(name: string, value: string) { fireEvent.change(screen.getByLabelText(name), { target: { value } }); }
 function extract() { enter('Describe your workload', 'our support bot'); click('Extract workload lines'); }
 
+test('sample workload adds the homepage example without replacing an existing line', () => {
+  mount();
+  click('Add line manually');
+  enter('Requests per month', '42');
+  click('Load sample workload');
+  const first = within(screen.getByRole('group', { name: 'Line 1' }));
+  const sample = within(screen.getByRole('group', { name: 'Line 2' }));
+  expect((first.getByLabelText('Requests per month') as HTMLInputElement).value).toBe('42');
+  expect((sample.getByLabelText('Requests per month') as HTMLInputElement).value).toBe('125000');
+  expect((sample.getByLabelText('Average input tokens per request') as HTMLInputElement).value).toBe('1000');
+  expect(sample.getByRole('button', { name: 'Confirm line' })).toBeTruthy();
+  fireEvent.click(first.getByRole('button', { name: 'Remove line' }));
+  click('Confirm line');
+  expect(screen.getByRole('link', { name: /See my savings/ }).getAttribute('href')).toBe('/results');
+});
+
+test('CSV file selection imports editable usage and enables results after confirmation', async () => {
+  mount();
+  const file = new File(['model,request_count,input_tokens,output_tokens\ngpt-6.3-astra,10,2000,500'], 'usage.csv', { type: 'text/csv' });
+  Object.defineProperty(file, 'text', { value: async () => 'model,request_count,input_tokens,output_tokens\ngpt-6.3-astra,10,2000,500' });
+  fireEvent.change(screen.getByLabelText('Attach usage CSV'), { target: { files: [file] } });
+  await screen.findByText(/1 workload line imported/);
+  expect((screen.getByLabelText('Average output tokens per request') as HTMLInputElement).value).toBe('50');
+  expect(screen.getAllByText('Inferred')).toHaveLength(4);
+  click('Confirm line');
+  expect(screen.getByRole('link', { name: /See my savings/ }).getAttribute('href')).toBe('/results');
+});
+
 test('manual lines validate, persist through remount, and can be removed independently', () => {
   const api = vi.fn();
   vi.stubGlobal('fetch', api);

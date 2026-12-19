@@ -1,12 +1,11 @@
 import Link from 'next/link';
 import { SiteHeader, SiteFooter } from '@/components/site-shell';
 import { faq } from '@/lib/faq';
-import { MODEL_CATALOG } from '@/lib/cost-engine/pricing';
+import { sampleWorkload } from '@/lib/sample-workload';
 import { calculateWorkload } from '@/lib/cost-engine/calculate';
 import { usd } from '@/components/savings-chart';
 
-const sampleModel = MODEL_CATALOG[0];
-const sample = calculateWorkload({ lines: [{ id: 'sample', model: { provider: sampleModel.provider, modelId: sampleModel.modelId }, requestsPerMonth: 125_000, averageInputTokensPerRequest: 1000, averageOutputTokensPerRequest: 200, taskType: 'rag-qa', qualityRequirement: 'must-stay-frontier', repeatedPrefixShare: .2, batchEligibleShare: .5 }] });
+const sample = calculateWorkload({ lines: [sampleWorkload] });
 const reduction = sample.currentMonthlyCostUsd > 0 ? Math.round(sample.monthlySavingsBeforeCommitmentUsd / sample.currentMonthlyCostUsd * 100) : 0;
 const optimizedWidth = sample.currentMonthlyCostUsd > 0 ? sample.monthlyCostBeforeCommitmentUsd / sample.currentMonthlyCostUsd * 100 : 0;
 const toolkit = [

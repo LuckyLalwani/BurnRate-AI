@@ -38,10 +38,10 @@ p { line-height: 1.65; }
 .site-header nav { display: flex; align-items: center; gap: clamp(.9rem, 3vw, 2rem); font-size: .86rem; font-weight: 500; color: var(--muted); }
 .site-header nav a, .site-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-header nav a:hover, .site-footer nav a:hover { color: var(--ink); }
-.header-cta, .hero-action, .primary { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 44px; background: #6849e5; color: #fff; font-weight: 650; border-radius: .45rem; padding: .7rem 1.1rem; border: 1px solid transparent; }
+.header-cta, .hero-action, .primary { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 44px; background: #fff; color: #111116; font-weight: 650; border-radius: .45rem; padding: .7rem 1.1rem; border: 1px solid transparent; transition: background-color 180ms, color 180ms, border-color 180ms, box-shadow 180ms, transform 180ms; }
 .header-cta { font-size: .82rem; white-space: nowrap; }
 .hero-action { min-height: 48px; }
-.header-cta:hover, .hero-action:hover, .primary:hover:enabled { background: #795aef; }
+.header-cta:hover, .hero-action:hover, .primary:hover:enabled { background: #e8e8ed; color: #111116; box-shadow: 0 0 0 3px #ffffff26; transform: translateY(-1px); }
 .hero { padding: clamp(3rem, 7vw, 5.5rem) 0 2.5rem; }
 .hero-copy { max-width: 52rem; }
 .hero h1 { max-width: 16ch; font-weight: 700; margin: 0 0 1.2rem; font-size: clamp(3rem, 6.6vw, 4.8rem); }
@@ -258,6 +258,9 @@ summary { cursor: pointer; font-weight: 650; }
 .calculator-intro .intro { margin-inline: auto; }
 .csv-import { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem; margin: -1rem 0 2rem; padding: 1.15rem; border: 1px solid var(--border); border-radius: .55rem; background: var(--surface); }
 .csv-import h3 { font-size: 1.05rem; }
+.sample-workload { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: .55rem; padding: 1.15rem; margin-bottom: 2rem; }
+.sample-workload h3 { font-size: 1.05rem; }
+.sample-workload button { flex-shrink: 0; }
 .csv-import .csv-help, .csv-import > p { grid-column: 1 / -1; font-size: .8rem; color: var(--muted); }
 .csv-import a { color: #bcaeff; text-decoration: underline; }
 .csv-import code { overflow-wrap: anywhere; }
@@ -294,16 +297,17 @@ summary { cursor: pointer; font-weight: 650; }
   .site-header .desktop-navigation { display: none; }
   .site-header .header-cta { margin-left: auto; font-size: .74rem; padding-inline: .55rem; }
   .mobile-navigation { display: block; position: relative; }
-  .mobile-navigation summary { display: grid; place-items: center; list-style: none; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: .45rem; font-size: 1.25rem; }
+  .mobile-navigation summary { display: grid; place-items: center; list-style: none; width: 54px; height: 54px; padding: 0; border: 1px solid var(--border); border-radius: .5rem; font-size: 1.4rem; }
   .mobile-navigation summary::-webkit-details-marker { display: none; }
-  .mobile-navigation nav { display: grid; position: absolute; right: 0; top: calc(100% + .5rem); z-index: 10; width: 12rem; background: var(--surface); border: 1px solid var(--border); border-radius: .5rem; padding: .45rem; box-shadow: 0 12px 24px #0008; }
-  .mobile-navigation nav a { display: flex; padding-inline: .75rem; border-radius: .3rem; }
+  .mobile-navigation nav { display: grid; position: absolute; right: 0; top: calc(100% + .5rem); z-index: 10; width: min(17rem, calc(100vw - 2rem)); background: var(--surface); border: 1px solid var(--border); border-radius: .5rem; padding: .6rem; box-shadow: 0 12px 24px #0008; }
+  .mobile-navigation nav a { display: flex; min-height: 54px; padding: .75rem 1rem; border-radius: .3rem; font-size: .95rem; }
   .mobile-navigation nav a:hover { background: var(--surface-alt); }
   .site-header .brand-mark { width: 2rem; height: 2rem; flex-basis: 2rem; }
   .brand-name { font-size: 1rem; }
   .brand-name small { font-size: .64rem; }
   .dashboard-charts, .csv-import { grid-template-columns: 1fr; }
   .upload-button { justify-self: start; }
+  .sample-workload { flex-direction: column; align-items: stretch; }
   .calculate-action { flex-direction: column; align-items: stretch; }
   .calculate-action p { text-align: center; }
   .calculator-intro { margin-bottom: 2rem; padding-top: 0; }
