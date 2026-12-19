@@ -48,6 +48,7 @@ npm test
 | `tests/report-integrations.test.ts` | Transactional RPC, strict public payload reading, missing report and Resend error/idempotency behavior | `npm test -- tests/report-integrations.test.ts` |
 | `tests/deployment-env.test.ts` | Vercel-generated origin, Supabase secret key and Redis marketplace variables, explicit value precedence | `npm test -- tests/deployment-env.test.ts` |
 | `tests/neon-storage.test.ts` | Neon adapter selection, parameterized atomic writes, public-only UUID reads and missing or invalid snapshots | `npm test -- tests/neon-storage.test.ts` |
+| `tests/calculator-entry.test.ts` | Deferred editor CTA and automatic restoration of saved drafts | `npm test -- tests/calculator-entry.test.ts` |
 
 Local PostgreSQL 18 verification (2026-12-19) applied the SQL to an isolated instance with simulated Supabase roles. One valid transaction created a report and private lead, anonymous/authenticated access was denied, and an invalid lead rolled back its report insertion. Actual hosted Supabase, Redis and Resend credentials remain to be verified.
 
@@ -55,4 +56,4 @@ A second isolated PostgreSQL 18 verification exercised the portable schema witho
 
 ## Mobile Lighthouse
 
-Initial local production audit, Lighthouse 13.9.1, 2026-12-19, mobile: Performance 85, Accessibility 100, Best Practices 96, SEO 100. The only console error was a missing favicon, addressed by adding icon.png. A deployed audit is pending.
+Initial local production audit, Lighthouse 13.9.1, 2026-12-19, mobile: Performance 85, Accessibility 100, Best Practices 96, SEO 100. The only console error was a missing favicon, addressed by adding icon.png. The first deployed audit at https://burn-rate-ai.vercel.app/ returned 78 Performance, 100 Accessibility, 100 Best Practices and 100 SEO. Total blocking time was 1,000 ms. The calculator bundle now loads upon visitor intent, and a follow-up deployed audit is pending.

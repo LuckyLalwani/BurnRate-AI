@@ -118,3 +118,4 @@ button:disabled { opacity: 1; background: #e7e9e2; color: #48594c; border-color:
   .site-header nav { gap: .4rem; font-size: .75rem; }
   .headline-metrics { grid-template-columns: 1fr; }
 }
+.calculator-launch { display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap; padding: 1.25rem; margin-top: 1rem; background: white; border: 1px solid var(--border); border-radius: .6rem; }

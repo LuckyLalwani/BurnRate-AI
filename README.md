@@ -4,7 +4,7 @@ BurnRate AI helps engineers and founders estimate how much they could save on an
 
 ## Deployed URL
 
-Vercel project: [burn-rate-ai](https://vercel.com/luckys-projects-3c9fb781/burn-rate-ai). Public deployment verification is pending.
+[BurnRate AI](https://burn-rate-ai.vercel.app/) — Vercel production deployment verified HTTP 200 on 2026-12-19.
 
 ## Screenshots and Demo Video
 
@@ -40,7 +40,7 @@ Send `POST /api/intake` with JSON such as `{"description":"Our support bot handl
 
 ### Deploy
 
-Production uses a dedicated Neon PostgreSQL project. In its production database SQL editor, apply `supabase/schema.sql` once for a fresh database. The schema is portable PostgreSQL and conditionally grants Supabase-specific roles when present. Set `DATABASE_URL` as a sensitive Vercel variable using the Neon integration. For an existing Supabase database with the initial tables, apply the function and grants from the new schema in a transaction. Set APP_URL to the public deployment origin or use the Vercel-provided VERCEL_PROJECT_PRODUCTION_URL. Supply `DATABASE_URL` (or Supabase service-role credentials for the alternative adapter), Upstash credentials, Resend key and verified sender via server environment variables. Marketplace KV_REST_API_URL and KV_REST_API_TOKEN are accepted automatically. [Vercel system variables](https://vercel.com/docs/environment-variables/system-environment-variables) · [Supabase marketplace](https://supabase.com/docs/guides/integrations/vercel-marketplace) · [Upstash marketplace](https://upstash.com/docs/redis/howto/vercelintegration). Deploy to Vercel from the main branch. Test an actual report email and share URL before publishing. For a local production compilation on Windows use npm run build -- --webpack.
+Production uses a dedicated Neon PostgreSQL project. Vercel production builds initialize a fresh connected database from `supabase/schema.sql` under an advisory transaction lock. The initializer checks for all three required objects and stops on a partial schema. For other deployment environments, run the schema in the dedicated database SQL editor. The schema is portable PostgreSQL and conditionally grants Supabase-specific roles when present. Set `DATABASE_URL` as a sensitive Vercel variable using the Neon integration. For an existing Supabase database with the initial tables, apply the function and grants from the new schema in a transaction. Set APP_URL to the public deployment origin or use the Vercel-provided VERCEL_PROJECT_PRODUCTION_URL. Supply `DATABASE_URL` (or Supabase service-role credentials for the alternative adapter), Upstash credentials, Resend key and verified sender via server environment variables. Marketplace KV_REST_API_URL and KV_REST_API_TOKEN are accepted automatically. [Vercel system variables](https://vercel.com/docs/environment-variables/system-environment-variables) · [Supabase marketplace](https://supabase.com/docs/guides/integrations/vercel-marketplace) · [Upstash marketplace](https://upstash.com/docs/redis/howto/vercelintegration). Deploy to Vercel from the main branch. Verify an actual report email and share URL after deployment. Resend must be configured with a verified sender domain before arbitrary-recipient delivery. AI extraction requires the dedicated OpenAI key and pinned model. For a local production compilation on Windows use npm run build -- --webpack.
 
 ## Decisions
 

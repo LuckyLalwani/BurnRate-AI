@@ -20,7 +20,7 @@ const draftSchema = z.object({
 });
 
 export type Draft = z.infer<typeof draftSchema>;
-export const storageKey = 'burnrate.workload.v1';
+export { storageKey } from './workload-storage-key';
 export const savedLines = z.array(draftSchema).refine(lines => new Set(lines.map(l => l.id)).size === lines.length);
 
 export function newLine(): Draft {

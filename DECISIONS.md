@@ -20,4 +20,6 @@
 
 | Deployment, 2026-12-19 | Use Neon for production because the existing Supabase organization has exhausted its free database quota. Preserve the PostgreSQL schema and server-side Supabase adapter. | DATABASE_URL selects Neon. Both implementations call the same atomic function and read only the versioned public payload. |
 
+| Production performance, 2026-12-19 | Defer the calculator until the visitor starts it or has a saved draft. Initialize Neon in the production build only, using a transaction-level advisory lock. | The initial Lighthouse audit found high blocking time. Lazy loading moves parsing and calculator validation to intent, while the database initializer avoids destructive or concurrent schema changes. |
+
 Record later revisions with the evidence that changed the decision, affected interfaces and verification results. [Engine details](ARCHITECTURE.md) · [Official prices](PRICING_SOURCES.md)
