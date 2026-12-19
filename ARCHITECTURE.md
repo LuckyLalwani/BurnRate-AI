@@ -20,7 +20,7 @@ flowchart LR
 
 ## Data Flow From Plain-English Input to Final Report
 
-The homepage offers manual entry and plain-English extraction through POST /api/intake. Both paths use the shared workload schema and catalog. Extracted lines append to existing drafts with generated local IDs, inferred labels and an explicit confirmation step. Edits invalidate the confirmation, and model context limits are checked at confirmation. Drafts persist as numeric strings in versioned localStorage, preserving partially entered fields. The description stays in component state. Results, report persistence, email and OG preview are upcoming.
+The homepage offers manual entry and plain-English extraction through POST /api/intake. Both paths use the shared workload schema and catalog. Extracted lines append to existing drafts with generated local IDs, inferred labels and an explicit confirmation step. Edits invalidate the confirmation, and model context limits are checked at confirmation. Drafts persist as numeric strings in versioned localStorage, preserving partially entered fields. The description stays in component state. Once every line is confirmed, the browser validates each draft again and passes typed workload lines to the deterministic engine. Editing or adding a line hides the aggregate until all lines are confirmed. Valid restored drafts regenerate their results from the pricing snapshot. The results view consumes the engine summary, including exact monthly and annual amounts, per-line recommendations, up to three full-model options with source links, and a textual bar chart of all five savings levers. Report persistence, email and OG previews are upcoming.
 
 ## Stack Choices
 

@@ -38,3 +38,7 @@ npm test
 | `tests/workload-editor.test.ts` | Manual entry, validation, multiple lines, reload persistence and independent removal | `npm test -- tests/workload-editor.test.ts` |
 | `tests/workload-editor.test.ts` | AI extraction appends lines, marks inference and confirms edits | `npm test -- tests/workload-editor.test.ts` |
 | `tests/workload-editor.test.ts` | Three fallback cases: server manual response, network failure and invalid response | `npm test -- tests/workload-editor.test.ts` |
+| `tests/results-dashboard.test.ts` | Confirmation gate, multiple lines, invalidation and recalculation after edits | `npm test -- tests/results-dashboard.test.ts` |
+| `tests/results-dashboard.test.ts` | Valid and invalid restored confirmed drafts | `npm test -- tests/results-dashboard.test.ts` |
+| `tests/results-dashboard.test.ts` | Exact displayed totals, per-line options with evidence links and all lever contributions | `npm test -- tests/results-dashboard.test.ts` |
+| `tests/results-dashboard.test.ts` | Zero-volume results and zero-width chart bars | `npm test -- tests/results-dashboard.test.ts` |

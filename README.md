@@ -30,7 +30,7 @@ Run the engine suite locally with Node.js 24. It exercises model selection, cach
 npm test -- tests/cost-engine.test.ts
 ```
 
-The homepage now supports manual entry without credentials or AI-assisted extraction when the intake service is configured. Add multiple lines, edit or confirm inferred values, and reload to restore the browser draft. Results and report sharing are upcoming.
+The homepage now supports manual entry without credentials or AI-assisted extraction when the intake service is configured. Add multiple lines, edit or confirm inferred values, and reload to restore the browser draft. Confirm every line to see current and optimized monthly spend, monthly and annual savings, per-line recommendations, sourced model comparisons and a lever chart. The totals include the illustrative 20% commitment discount, with the pre-commitment scenario shown separately. Report sharing is upcoming.
 
 ### Environment Variables
 

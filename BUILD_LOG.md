@@ -21,10 +21,10 @@
 
 ## Day 4 — 2026-12-19
 **Hours worked:** Unrecorded
-**Shipped today:** Resumed the workload editor, verified manual and extracted lines, and addressed production build issues.
+**Shipped today:** Resumed the workload editor, verified manual and extracted lines, and addressed production build issues. Connected confirmed workloads to the cost engine and added the results dashboard, comparisons, assumptions and savings chart with four regression tests.
 **Learned:** Persisting editable numeric strings preserves incomplete input across reloads.
 **Stuck on:** The local Turbopack CSS worker could not connect over loopback. Used the webpack build path for verification.
-**Tomorrow:** Connect confirmed workloads to the deterministic engine and results view.
+**Tomorrow:** Implement lead capture, conditional CTAs, public report storage and sharing.
 
 ## Day 5 — YYYY-MM-DD
 **Hours worked:** X

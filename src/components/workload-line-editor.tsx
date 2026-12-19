@@ -5,6 +5,9 @@ import { MODEL_CATALOG } from '@/lib/cost-engine/pricing';
 import { PROVIDERS, QUALITY_REQUIREMENTS, TASK_TYPES } from '@/types/workload';
 import { fromIntake, newLine, numberFields, savedLines, storageKey, validateDraft, type Draft } from '@/lib/workload-draft';
 import IntakeBox from './intake-box';
+import ResultsBreakdown from './results-breakdown';
+import { calculateWorkload } from '@/lib/cost-engine/calculate';
+import type { WorkloadLine } from '@/types/workload';
 
 type Field = Draft['inferredFields'][number];
 const providers = { openai: 'OpenAI', anthropic: 'Anthropic', google: 'Google', mistral: 'Mistral', deepseek: 'DeepSeek', together: 'Together' };
@@ -54,7 +57,9 @@ function Line({ line, index, update, remove }: { line: Draft; index: number; upd
 function restore() {
   try {
     const raw = localStorage.getItem(storageKey);
-    return { lines: raw ? savedLines.parse(JSON.parse(raw)) : [], warning: '' };
+    const lines = raw ? savedLines.parse(JSON.parse(raw)) : [];
+    return { lines: lines.map(line => line.confirmed && (!validateDraft(line).success || line.inferredFields.length > 0)
+      ? { ...line, confirmed: false } : line), warning: '' };
   } catch {
     return { lines: [], warning: 'The saved draft could not be loaded.' };
   }
@@ -76,6 +81,17 @@ function Editor() {
       setWarning('Browser storage is unavailable. Edits will last for this session only.');
     }
   }
+  const confirmed: WorkloadLine[] = [];
+  for (const line of lines) {
+    if (!line.confirmed) continue;
+    const result = validateDraft(line);
+    if (result.success) {
+      const { inferredFields, ...workloadLine } = result.data.lines[0];
+      if (inferredFields.length === 0) confirmed.push(workloadLine);
+    }
+  }
+  const estimate = lines.length && confirmed.length === lines.length
+    ? calculateWorkload({ lines: confirmed }) : null;
   return <>
     <IntakeBox onExtract={data => {
       const additions = data.lines.map(fromIntake);
@@ -89,6 +105,8 @@ function Editor() {
         update={next => setLines(current => current.map(l => l.id === line.id ? next : l))}
         remove={() => setLines(current => current.filter(l => l.id !== line.id))} />)}
     </section>
+    {estimate ? <ResultsBreakdown estimate={estimate} /> : lines.length > 0 &&
+      <p role="status" className="results-note">Confirm all workload lines to see your savings estimate.</p>}
   </>;
 }
 
