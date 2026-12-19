@@ -56,4 +56,8 @@ A second isolated PostgreSQL 18 verification exercised the portable schema witho
 
 ## Mobile Lighthouse
 
-Initial local production audit, Lighthouse 13.9.1, 2026-12-19, mobile: Performance 85, Accessibility 100, Best Practices 96, SEO 100. The only console error was a missing favicon, addressed by adding icon.png. The first deployed audit at https://burn-rate-ai.vercel.app/ returned 78 Performance, 100 Accessibility, 100 Best Practices and 100 SEO. Total blocking time was 1,000 ms. The calculator bundle now loads upon visitor intent, and a follow-up deployed audit is pending.
+Initial local production audit, Lighthouse 13.9.1, 2026-12-19, mobile: Performance 85, Accessibility 100, Best Practices 96, SEO 100. The only console error was a missing favicon, addressed by adding icon.png. The first deployed audit at https://burn-rate-ai.vercel.app/ returned 78 Performance, 100 Accessibility, 100 Best Practices and 100 SEO. Total blocking time was 1,000 ms. The calculator bundle now loads upon visitor intent. Follow-up deployed mobile audits returned Performance 78 and 77, with Accessibility 100, Best Practices 100 and SEO 100 in both runs. Performance remains below the 85 target. On the second run LCP was 0.9 s and total blocking time was 1,080 ms.
+
+## Hosted smoke checks
+
+On 2026-12-20 the deployed homepage returned HTTP 200 with the deferred editor. A valid nonexistent report UUID returned HTTP 404 from the OG endpoint, confirming the hosted database lookup. A malformed lead request returned HTTP 400 after the hosted Redis counter check. AI intake returned HTTP 503 and the expected manual fallback while OPENAI_API_KEY was absent. Resend test sender and sending-only key were configured, with controlled delivery verification pending the next deployment.

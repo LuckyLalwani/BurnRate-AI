@@ -26,12 +26,12 @@
 **Stuck on:** The local Turbopack CSS worker could not connect over loopback. Used the webpack build path for verification.
 **Tomorrow:** Configure production services, verify real email and public previews, and complete launch deliverables.
 
-## Day 5 — YYYY-MM-DD
-**Hours worked:** X
-**Shipped today:** ...
-**Learned:** ...
-**Stuck on:** ...
-**Tomorrow:** ...
+## Day 5 — 2026-12-20
+**Hours worked:** Unrecorded
+**Shipped today:** Confirmed the live Neon lookup and Upstash validation path. Created a sending-only Resend key and stored the test sender in Vercel. Repeated mobile Lighthouse on the deployed site.
+**Learned:** Lazy-loading the workload editor reduces initial JavaScript, but the repeat mobile audit still showed blocking time above the performance target.
+**Stuck on:** Resend needs a verified sender domain for arbitrary users, and AI intake requires a dedicated OpenAI key.
+**Tomorrow:** Verify hosted report email and sharing, finish mobile performance and remaining submission materials.
 
 ## Day 6 — YYYY-MM-DD
 **Hours worked:** X
