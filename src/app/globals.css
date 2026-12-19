@@ -248,3 +248,68 @@ summary { cursor: pointer; font-weight: 650; }
   .showcase-metrics > div { align-items: flex-start; flex-direction: column; }
   .table-wrap th, .table-wrap td { padding: .7rem .8rem; }
 }
+
+/* Dedicated calculation workflow and report dashboard */
+.brand-name { display: flex; flex-direction: column; line-height: 1.1; font-size: 1.2rem; }
+.brand-name small { background: none; color: var(--muted); padding: 0; font-weight: 500; font-size: .69rem; letter-spacing: 0; margin-top: .25rem; }
+.mobile-navigation { display: none; }
+.calculator-intro { text-align: center; margin: 0 auto 2.75rem; max-width: 48rem; padding-top: 1.5rem; }
+.calculator-intro h1 { margin-bottom: 1rem; }
+.calculator-intro .intro { margin-inline: auto; }
+.csv-import { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem; margin: -1rem 0 2rem; padding: 1.15rem; border: 1px solid var(--border); border-radius: .55rem; background: var(--surface); }
+.csv-import h3 { font-size: 1.05rem; }
+.csv-import .csv-help, .csv-import > p { grid-column: 1 / -1; font-size: .8rem; color: var(--muted); }
+.csv-import a { color: #bcaeff; text-decoration: underline; }
+.csv-import code { overflow-wrap: anywhere; }
+.upload-button { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .65rem .9rem; border: 1px solid var(--field-border); border-radius: .4rem; cursor: pointer; }
+.upload-button:hover { background: var(--surface-alt); }
+.upload-button:focus-within { outline: 3px solid #b6a6ff; outline-offset: 3px; }
+.upload-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.calculate-action { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; background: var(--surface); padding: 1rem; border: 1px solid var(--border); border-radius: .6rem; box-shadow: 0 -8px 30px #0003; }
+.calculate-action p { color: var(--muted); font-size: .9rem; }
+.dashboard-heading { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.dashboard-heading h1 { margin-bottom: .5rem; }
+.dashboard-heading .hero-secondary { flex-shrink: 0; }
+.dashboard-charts { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1rem; align-items: stretch; }
+.dashboard-charts .results-card { margin-block: .75rem; }
+.dashboard-charts .spend-row { margin-top: 1.4rem; }
+.dashboard-charts .preview-track { height: 1.15rem; }
+.donut-chart { display: grid; place-items: center; width: min(100%, 12rem); aspect-ratio: 1; margin: 1.4rem auto; border-radius: 50%; }
+.donut-chart > div { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 70%; height: 70%; border-radius: 50%; background: var(--surface); text-align: center; }
+.donut-chart span { font-size: .72rem; color: var(--muted); }
+.donut-chart strong { font-variant-numeric: tabular-nums; font-size: clamp(.8rem, 2vw, 1.2rem); overflow-wrap: anywhere; max-width: 95%; }
+.chart-dot { display: inline-block; width: .75rem; height: .75rem; border-radius: .2rem; margin-right: .4rem; }
+.model-rating { display: inline-flex; align-items: center; gap: .45rem; color: #d9d0ff; background: var(--accent-soft); padding: .3rem .55rem; border-radius: .35rem; font-size: .78rem; font-weight: 600; text-transform: capitalize; white-space: nowrap; }
+.rating-dots { display: inline-flex; gap: .18rem; }
+.rating-dots i { width: .48rem; height: .48rem; border-radius: 50%; background: #595768; }
+.rating-dots i.filled { background: #bcaeff; }
+.catalog-ratings { margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid var(--border); }
+.catalog-ratings .table-wrap { margin-top: .75rem; }
+.model-options { grid-template-columns: repeat(auto-fit,minmax(min(100%, 16rem),1fr)); }
+.results-card, .headline-metrics > div, .toolkit-grid article { transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease; }
+.hero-action:active, .header-cta:active, button:active:enabled { transform: translateY(1px); }
+@media (hover: hover) { .model-option:hover, .headline-metrics > div:hover { border-color: var(--field-border); } }
+@media (max-width: 680px) {
+  .site-header { flex-wrap: nowrap; position: relative; gap: .4rem; padding-block: .6rem; min-height: 68px; }
+  .site-header .desktop-navigation { display: none; }
+  .site-header .header-cta { margin-left: auto; font-size: .74rem; padding-inline: .55rem; }
+  .mobile-navigation { display: block; position: relative; }
+  .mobile-navigation summary { display: grid; place-items: center; list-style: none; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: .45rem; font-size: 1.25rem; }
+  .mobile-navigation summary::-webkit-details-marker { display: none; }
+  .mobile-navigation nav { display: grid; position: absolute; right: 0; top: calc(100% + .5rem); z-index: 10; width: 12rem; background: var(--surface); border: 1px solid var(--border); border-radius: .5rem; padding: .45rem; box-shadow: 0 12px 24px #0008; }
+  .mobile-navigation nav a { display: flex; padding-inline: .75rem; border-radius: .3rem; }
+  .mobile-navigation nav a:hover { background: var(--surface-alt); }
+  .site-header .brand-mark { width: 2rem; height: 2rem; flex-basis: 2rem; }
+  .brand-name { font-size: 1rem; }
+  .brand-name small { font-size: .64rem; }
+  .dashboard-charts, .csv-import { grid-template-columns: 1fr; }
+  .upload-button { justify-self: start; }
+  .calculate-action { flex-direction: column; align-items: stretch; }
+  .calculate-action p { text-align: center; }
+  .calculator-intro { margin-bottom: 2rem; padding-top: 0; }
+}
+@media (max-width: 350px) { .site-header .header-cta { display: none; } .mobile-navigation { margin-left: auto; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+@keyframes result-entrance { from { opacity: .75; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.dashboard-heading, .dashboard-charts, .headline-metrics, .capture-dialog[open] { animation: result-entrance 220ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .dashboard-heading, .dashboard-charts, .headline-metrics, .capture-dialog[open] { animation: none; } }

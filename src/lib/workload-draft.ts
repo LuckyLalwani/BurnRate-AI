@@ -2,6 +2,8 @@ import { z } from 'zod';
 import { MODEL_CATALOG } from '@/lib/cost-engine/pricing';
 import { intakeSchema, reviewFields, type IntakeWorkload } from '@/lib/llm/intake-schema';
 import { PROVIDERS, QUALITY_REQUIREMENTS, TASK_TYPES } from '@/types/workload';
+import type { WorkloadLine } from '@/types/workload';
+import { storageKey } from './workload-storage-key';
 
 export const numberFields = {
   requestsPerMonth: 'Requests per month',
@@ -45,4 +47,37 @@ export function validateDraft(draft: Draft) {
   return intakeSchema.safeParse({ lines: [{ ...numbers, id: draft.id,
     model: { provider: draft.provider, modelId: draft.modelId }, taskType: draft.taskType,
     qualityRequirement: draft.qualityRequirement, inferredFields: draft.inferredFields }] });
+}
+
+let sessionDraft: Draft[] | undefined;
+
+export function persistDraft(lines: Draft[]) {
+  sessionDraft = lines;
+  localStorage.setItem(storageKey, JSON.stringify(lines));
+  sessionDraft = undefined;
+}
+
+export function restoreDraft() {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    const lines = sessionDraft ?? (raw ? savedLines.parse(JSON.parse(raw)) : []);
+    return { lines: lines.map(line => line.confirmed && (!validateDraft(line).success || line.inferredFields.length > 0)
+      ? { ...line, confirmed: false } : line), warning: '' };
+  } catch {
+    return { lines: sessionDraft ?? [], warning: 'The saved draft could not be loaded.' };
+  }
+}
+
+export function confirmedWorkload(lines: Draft[]): WorkloadLine[] | null {
+  if (!lines.length) return null;
+  const confirmed: WorkloadLine[] = [];
+  for (const line of lines) {
+    if (!line.confirmed || line.inferredFields.length) return null;
+    const result = validateDraft(line);
+    if (!result.success) return null;
+    const { inferredFields, ...workloadLine } = result.data.lines[0];
+    if (inferredFields.length) return null;
+    confirmed.push(workloadLine);
+  }
+  return confirmed;
 }

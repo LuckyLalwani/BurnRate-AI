@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         device: [mobile, desktop]
-        page: [landing, calculator, pricing, faq, report]
+        page: [landing, calculator, results, pricing, faq, report]
     steps:
       - uses: actions/setup-node@v4
         with:

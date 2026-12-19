@@ -1,0 +1,2 @@
+model,provider,request_count,input_tokens,output_tokens
+gpt-6.3-astra,openai,125000,125000000,25000000

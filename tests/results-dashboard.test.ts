@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, expect, test } from 'vitest';
 import WorkloadEditor from '@/components/workload-line-editor';
 import ResultsBreakdown from '@/components/results-breakdown';
+import ResultsDashboard from '@/components/results-dashboard';
 import { calculateWorkload } from '@/lib/cost-engine/calculate';
 import { newLine, storageKey } from '@/lib/workload-draft';
 import type { WorkloadLine } from '@/types/workload';
@@ -24,32 +25,35 @@ function saveDraft(confirmed: boolean, requests = '1000') {
   localStorage.setItem(storageKey, JSON.stringify([draft]));
 }
 
-test('shows the engine result only after every line is confirmed and hides stale totals after edits', () => {
+test('results link is available only after every line is confirmed and disappears after edits', () => {
   saveDraft(false);
   render(createElement(WorkloadEditor));
-  expect(screen.queryByRole('heading', { name: 'Your savings estimate' })).toBeNull();
+  expect(screen.queryByRole('link', { name: /See my savings/ })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Confirm line' }));
-  const results = screen.getByRole('region', { name: 'Your savings estimate' });
-  expect(within(results).getAllByText('$0.90').length).toBeGreaterThan(0);
+  expect(screen.getByRole('link', { name: /See my savings/ }).getAttribute('href')).toBe('/results');
+  expect(screen.queryByRole('region', { name: 'Your savings estimate' })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Add line manually' }));
-  expect(screen.queryByRole('region', { name: 'Your savings estimate' })).toBeNull();
+  expect(screen.queryByRole('link', { name: /See my savings/ })).toBeNull();
   fireEvent.click(within(screen.getByRole('group', { name: 'Line 2' })).getByRole('button', { name: 'Remove line' }));
-  expect(screen.getByRole('region', { name: 'Your savings estimate' })).toBeTruthy();
+  expect(screen.getByRole('link', { name: /See my savings/ })).toBeTruthy();
   fireEvent.change(screen.getByLabelText('Requests per month'), { target: { value: '2000' } });
-  expect(screen.queryByRole('region', { name: 'Your savings estimate' })).toBeNull();
+  expect(screen.queryByRole('link', { name: /See my savings/ })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Confirm line' }));
+  cleanup();
+  render(createElement(ResultsDashboard));
   expect(within(screen.getByRole('region', { name: 'Your savings estimate' })).getAllByText('$1.80').length).toBeGreaterThan(0);
+  expect(screen.getByText('All catalog model ratings for this task')).toBeTruthy();
 });
 
-test('restores valid confirmed results and requires reconfirmation of invalid persisted drafts', () => {
+test('dedicated results restores valid confirmed drafts and rejects invalid persisted drafts', () => {
   saveDraft(true);
-  const view = render(createElement(WorkloadEditor));
+  render(createElement(ResultsDashboard));
   expect(screen.getByRole('region', { name: 'Your savings estimate' })).toBeTruthy();
-  view.unmount();
+  cleanup();
   saveDraft(true, '-1');
-  render(createElement(WorkloadEditor));
+  render(createElement(ResultsDashboard));
   expect(screen.queryByRole('region', { name: 'Your savings estimate' })).toBeNull();
-  expect(screen.getByRole('button', { name: 'Confirm line' })).toBeTruthy();
+  expect(screen.getByRole('link', { name: 'Back to calculator' }).getAttribute('href')).toBe('/calculator');
 });
 
 test('renders every engine total, line, lever and top model comparison including source links', () => {

@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter } from '@/components/site-shell';
 
 const providerNames = { openai: 'OpenAI', anthropic: 'Anthropic', google: 'Google', mistral: 'Mistral', deepseek: 'DeepSeek', together: 'Together AI' };
 
-export const metadata = { title: 'Pricing · BurnRate AI' };
+export const metadata = { title: 'Pricing · BurnRate by Meterline' };
 const dollars = (value: number) => `$${value.toLocaleString('en-US', { maximumFractionDigits: 4, minimumFractionDigits: 2 })}`;
 
 export default function PricingPage() {
