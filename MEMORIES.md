@@ -6,4 +6,4 @@ The initial commit 6fb4732 contains the six-provider engine, 15 engine tests, SQ
 
 Use Node 24, npm and the committed lockfile. On Windows PowerShell use npm.cmd if script execution is restricted. Local engine tests need no credentials. Keep real integration values in ignored environment files or deployment secrets. See [.env.example](.env.example) and the [tool inventory](references/tooling.md).
 
-The assignment expects six honest daily entries and commits across at least five distinct calendar days. Hours were unrecorded on the first entry. Preserve evidence and actual dates. The next implementation slice is the workload editor for review and manual entry.
+The assignment expects six honest daily entries and commits across at least five distinct calendar days. Hours were unrecorded on the first entry. Preserve evidence and actual dates. The workload editor supports manual lines, validated extraction, inferred-field review, confirmation and localStorage drafts. The next slice is to calculate and display results from confirmed workloads.

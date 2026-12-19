@@ -10,4 +10,6 @@
 
 | Intake, 2026-12-16 | Reserve integer microdollars atomically before each provider call. Retain the reservation when billing is uncertain. | Concurrency can temporarily exhaust the budget. Visitors can enter their workload manually. |
 
+| Workload editor, 2026-12-19 | Persist editable numeric strings and confirmation state locally. Append validated AI lines so an intake request cannot erase existing edits. | Drafts are specific to the browser. Revalidate confirmed drafts when connecting them to the engine. |
+
 Record later revisions with the evidence that changed the decision, affected interfaces and verification results. [Engine details](ARCHITECTURE.md) · [Official prices](PRICING_SOURCES.md)

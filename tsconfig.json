@@ -3,6 +3,8 @@
     "target": "ES2022",
     "lib": ["dom", "dom.iterable", "esnext"],
     "strict": true,
+    "allowJs": false,
+    "incremental": true,
     "noEmit": true,
     "skipLibCheck": true,
     "esModuleInterop": true,

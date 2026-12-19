@@ -1,1 +1,5 @@
-// TODO: Public report view.
+import { notFound } from 'next/navigation';
+
+export default function ReportPage() {
+  notFound();
+}

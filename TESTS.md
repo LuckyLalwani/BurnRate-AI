@@ -35,3 +35,6 @@ npm test
 | `tests/intake-route.test.ts` | holds reservations across concurrent provider failures until the UTC budget resets | `npm test -- tests/intake-route.test.ts` |
 | `tests/intake-route.test.ts` | declines invalid model output, refusal, truncation and upstream errors | `npm test -- tests/intake-route.test.ts` |
 | `tests/intake-route.test.ts` | returns manual fallback on timeout and retains the unconfirmed charge | `npm test -- tests/intake-route.test.ts` |
+| `tests/workload-editor.test.ts` | Manual entry, validation, multiple lines, reload persistence and independent removal | `npm test -- tests/workload-editor.test.ts` |
+| `tests/workload-editor.test.ts` | AI extraction appends lines, marks inference and confirms edits | `npm test -- tests/workload-editor.test.ts` |
+| `tests/workload-editor.test.ts` | Three fallback cases: server manual response, network failure and invalid response | `npm test -- tests/workload-editor.test.ts` |

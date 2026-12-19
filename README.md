@@ -30,6 +30,8 @@ Run the engine suite locally with Node.js 24. It exercises model selection, cach
 npm test -- tests/cost-engine.test.ts
 ```
 
+The homepage now supports manual entry without credentials or AI-assisted extraction when the intake service is configured. Add multiple lines, edit or confirm inferred values, and reload to restore the browser draft. Results and report sharing are upcoming.
+
 ### Environment Variables
 
 All automated tests run without credentials. For live intake, set the server-side OpenAI key, pinned model and Upstash REST credentials in [.env.example](.env.example) via your local environment. Start Next.js with `npm run dev`.

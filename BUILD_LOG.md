@@ -1,6 +1,6 @@
 ## Day 1 — 2026-12-16
 **Hours worked:** Unrecorded
-**Shipped today:** Project scaffold, six-provider pricing snapshot, task-specific quality tiers, deterministic cost engine, and 15 engine tests. Added contributor governance, tool inventory, verified references, structure and dependency checks, and updated the OG dependency after the audit. Implemented the Zod workload contract and activated all three intake tests. Added the intake endpoint, bounded request parsing, IP limits, atomic daily reservations and seven route tests.
+**Shipped today:** Project scaffold, six-provider pricing snapshot, task-specific quality tiers, deterministic cost engine, and 15 engine tests. Added contributor governance, tool inventory, verified references, structure and dependency checks, and updated the OG dependency after the audit. Implemented the Zod workload contract and activated all three intake tests. Added the intake endpoint, bounded request parsing, IP limits, atomic daily reservations and seven route tests. Started the workload editor and its browser tests.
 **Learned:** On prefix-heavy traffic, standard processing with cache hits can cost less than sending every eligible request through batch.
 **Stuck on:** OpenAI's published long-context output rates differ between its central table and model pages. The snapshot follows the central table and records the discrepancy in PRICING_SOURCES.md.
 **Tomorrow:** Connect intake results and manual entry to the editable workload form.
@@ -19,12 +19,12 @@
 **Stuck on:** ...
 **Tomorrow:** ...
 
-## Day 4 — YYYY-MM-DD
-**Hours worked:** X
-**Shipped today:** ...
-**Learned:** ...
-**Stuck on:** ...
-**Tomorrow:** ...
+## Day 4 — 2026-12-19
+**Hours worked:** Unrecorded
+**Shipped today:** Resumed the workload editor, verified manual and extracted lines, and addressed production build issues.
+**Learned:** Persisting editable numeric strings preserves incomplete input across reloads.
+**Stuck on:** The local Turbopack CSS worker could not connect over loopback. Used the webpack build path for verification.
+**Tomorrow:** Connect confirmed workloads to the deterministic engine and results view.
 
 ## Day 5 — YYYY-MM-DD
 **Hours worked:** X

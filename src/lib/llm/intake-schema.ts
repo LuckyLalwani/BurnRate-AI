@@ -4,7 +4,7 @@ import { PROVIDERS, QUALITY_REQUIREMENTS, TASK_TYPES, type WorkloadLine } from '
 
 type ReviewField = Exclude<keyof WorkloadLine, 'id' | 'model'> | 'model.provider' | 'model.modelId';
 
-const reviewFields = [
+export const reviewFields = [
   'model.provider', 'model.modelId', 'requestsPerMonth', 'averageInputTokensPerRequest',
   'averageOutputTokensPerRequest', 'taskType', 'qualityRequirement', 'repeatedPrefixShare',
   'batchEligibleShare',

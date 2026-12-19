@@ -20,7 +20,7 @@ flowchart LR
 
 ## Data Flow From Plain-English Input to Final Report
 
-<!-- Cover extraction, schema validation, inferred values, user review, manual fallback, calculation, persistence, email, and the public report. -->
+The homepage offers manual entry and plain-English extraction through POST /api/intake. Both paths use the shared workload schema and catalog. Extracted lines append to existing drafts with generated local IDs, inferred labels and an explicit confirmation step. Edits invalidate the confirmation, and model context limits are checked at confirmation. Drafts persist as numeric strings in versioned localStorage, preserving partially entered fields. The description stays in component state. Results, report persistence, email and OG preview are upcoming.
 
 ## Stack Choices
 
