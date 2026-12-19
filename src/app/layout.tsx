@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata = {
-  title: 'Workload editor · BurnRate AI',
+  title: 'BurnRate AI · Understand and reduce your AI costs',
   description: 'Describe your LLM workload and review the assumptions behind your cost estimate.',
 };
 

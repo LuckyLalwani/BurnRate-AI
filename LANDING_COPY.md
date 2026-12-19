@@ -2,19 +2,19 @@
 
 ## Hero Headline
 
-Make every token count.
+Understand and reduce your AI costs.
 
 ## Hero Subheadline
 
-Find cheaper models, uncover missed discounts, and see how much your LLM workload could save each year. Free, no login required.
+BurnRate AI analyzes your workloads, simulates optimizations and shows how much you could save on LLM spending.
 
 ## Primary CTA
 
-Estimate my savings
+Try calculator
 
 ## Social Proof
 
-18 models compared across six billing providers and five optimization levers. The landing page lists the actual providers and shows an explicitly illustrative $1,400 current spend / $560 optimized monthly example. Customer testimonials remain pending real conversations.
+18 models compared across six billing providers and five optimization levers. The landing page lists the actual providers and shows an explicitly illustrative sample calculated by the cost engine. Customer testimonials remain pending real conversations.
 
 ## FAQ
 

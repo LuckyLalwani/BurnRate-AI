@@ -23,7 +23,19 @@ export default function ResultsBreakdown({ estimate }: { estimate: WorkloadEstim
       <div className="highlight"><dt>Monthly savings</dt><dd>{usd(estimate.monthlySavingsUsd)}</dd></div>
       <div className="highlight"><dt>Annual savings</dt><dd>{usd(estimate.annualSavingsUsd)}</dd></div>
     </dl>
-    <p className="muted">Before the illustrative {assumptions.committedCapacityDiscount * 100}% Meterline discount, optimized spend is {usd(estimate.monthlyCostBeforeCommitmentUsd)} per month and savings are {usd(estimate.monthlySavingsBeforeCommitmentUsd)} per month. Annual savings assume constant monthly usage.</p>
+    <section className="results-card" aria-labelledby="spend-comparison-heading">
+      <h3 id="spend-comparison-heading">Monthly spend comparison</h3>
+      {([
+        ['Current estimate', estimate.currentMonthlyCostUsd],
+        ['Self-serve optimized estimate', estimate.monthlyCostBeforeCommitmentUsd],
+        ['With illustrative commitment', estimate.optimizedMonthlyCostUsd],
+      ] as const).map(([label, amount], index) => <div className="spend-row" key={label}>
+        <div className="lever-label"><span>{label}</span><strong>{usd(amount)}</strong></div>
+        <div className="preview-track" aria-hidden="true"><div className={`preview-fill ${index === 0 ? 'current' : 'optimized'}`} style={{ width: `${estimate.currentMonthlyCostUsd > 0 ? Math.min(100, amount / estimate.currentMonthlyCostUsd * 100) : 0}%` }} /></div>
+      </div>)}
+      <p className="muted">Independent monthly savings: {usd(estimate.monthlySavingsBeforeCommitmentUsd)}. Annual savings assume constant monthly usage.</p>
+    </section>
+    <div className="commitment-panel"><strong>Optional Meterline commitment</strong><p>The illustrative {assumptions.committedCapacityDiscount * 100}% discount adds {usd(estimate.monthlySavingsByLeverUsd.committedCapacity)} in estimated monthly savings. Contract terms may vary.</p></div>
     {estimate.monthlySavingsUsd < 50 && <p className="results-note">Estimated savings are under $50 per month. Large changes may offer limited value for this workload.</p>}
     <SavingsChart savings={estimate.monthlySavingsByLeverUsd} />
     <h3 className="breakdown-heading">Workload breakdown</h3>

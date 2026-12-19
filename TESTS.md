@@ -65,3 +65,5 @@ On 2026-12-20 the deployed homepage returned HTTP 200 with the deferred editor. 
 The mobile Lighthouse workflow runs on demand or when its definition changes. It records the actual public URL and category scores, preserves the full JSON artifact, and checks the assignment thresholds. A separate PageSpeed Insights API request was blocked by its quota (HTTP 429).
 
 The independent GitHub-hosted mobile audit passed all three required thresholds on 2026-12-20 (Performance >=85, Accessibility >=90, Best Practices >=90). The exact category values and full JSON are available in the [successful workflow run](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50524457132). The main CI [also passed](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50524456928) for revision 4319795.
+
+The redesigned landing page tests verify dedicated calculator, pricing and FAQ links, draft restoration on /calculator, and source-linked catalog prices. The full suite contains 53 tests.

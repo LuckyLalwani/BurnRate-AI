@@ -6,6 +6,7 @@ import ResultsBreakdown from '@/components/results-breakdown';
 import { usd } from '@/components/savings-chart';
 import { getReport } from '@/lib/report-storage';
 import { reportUrl } from '@/lib/report-url';
+import { SiteHeader, SiteFooter } from '@/components/site-shell';
 
 export const dynamic = 'force-dynamic';
 const readReport = cache(getReport);
@@ -29,13 +30,13 @@ export default async function ReportPage({ params }: Props) {
   const report = await readReport(id);
   if (!report) notFound();
   return <main>
-    <header><Link href="/">BurnRate AI</Link></header>
+    <SiteHeader />
     <h1>Shared savings report</h1>
     <section aria-label="Workload volumes" className="results-card">
       <h2>Workload volumes</h2>
       {report.lines.map((line, index) => <p key={line.id}>Line {index + 1} · {line.model.modelId} · {line.requestsPerMonth.toLocaleString('en-US')} requests/month · {line.averageInputTokensPerRequest.toLocaleString('en-US')} input / {line.averageOutputTokensPerRequest.toLocaleString('en-US')} output tokens per request</p>)}
     </section>
     <ResultsBreakdown estimate={report.estimate} />
-    <Link className="share-link" href="/">Calculate your own savings</Link>
+    <Link className="share-link" href="/calculator">Calculate your own savings</Link><SiteFooter />
   </main>;
 }

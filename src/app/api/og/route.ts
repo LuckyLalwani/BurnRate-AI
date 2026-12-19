@@ -12,13 +12,13 @@ export async function GET(request: Request) {
     if (!report) return new Response('Report not found', { status: 404 });
     const amount = usd(report.estimate.annualSavingsUsd);
     return new ImageResponse(h('div', { style: {
-      display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#1b493c',
-      color: '#ffffff', width: '100%', height: '100%', padding: 64, fontSize: 36,
+      display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#0b0b0f',
+      color: '#f7f7f8', width: '100%', height: '100%', padding: 64, fontSize: 36,
     } },
-    h('div', { style: { color: '#d5f58a', fontSize: 34 } }, 'BurnRate AI'),
+    h('div', { style: { color: '#bcaeff', fontSize: 34 } }, 'BurnRate AI'),
     h('div', { style: { display: 'flex', flexDirection: 'column' } },
       h('div', { style: { fontSize: 36 } }, 'Estimated annual LLM savings'),
-      h('div', { style: { fontSize: amount.length > 17 ? 60 : 94, fontWeight: 700, color: '#d5f58a' } }, amount)),
+      h('div', { style: { fontSize: amount.length > 17 ? 60 : 94, fontWeight: 700, color: '#79e6a3' } }, amount)),
     h('div', { style: { fontSize: 28 } }, 'Model choices · Caching · Batch · Routing · Commitment')),
     { width: 1200, height: 630, headers: { 'Cache-Control': 'public, max-age=3600' } });
   } catch {
