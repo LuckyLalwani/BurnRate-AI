@@ -28,7 +28,7 @@
 
 ## Day 5 — 2026-12-20
 **Hours worked:** Unrecorded
-**Shipped today:** Confirmed the live Neon lookup and Upstash validation path. Created a sending-only Resend key and stored the test sender in Vercel. Repeated mobile Lighthouse on the deployed site. The live manual calculator and reload passed, the hosted API created a public report with a PNG preview, and Resend accepted the report-link email. Added an independent mobile Lighthouse workflow and confirmed that its hosted audit passed all three assignment thresholds.
+**Shipped today:** Confirmed the live Neon lookup and Upstash validation path. Created a sending-only Resend key and stored the test sender in Vercel. Repeated mobile Lighthouse on the deployed site. The live manual calculator and reload passed, the hosted API created a public report with a PNG preview, and Resend accepted the report-link email. Added an independent mobile Lighthouse workflow and confirmed that its hosted audit passed all three assignment thresholds. Refreshed the landing design with a blue and teal palette, bold sans-serif headings, an illustrative cost chart, provider list, explainer section and footer.
 **Learned:** Lazy-loading the workload editor reduces initial JavaScript, but the repeat mobile audit still showed blocking time above the performance target.
 **Stuck on:** Resend needs a verified sender domain for arbitrary users, and AI intake requires a dedicated OpenAI key.
 **Tomorrow:** Verify hosted report email and sharing, configure a verified sender and AI intake credentials, and finish the remaining submission materials.

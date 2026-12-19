@@ -14,7 +14,7 @@ Estimate my savings
 
 ## Social Proof
 
-18 models compared across 6 billing providers and 5 optimization levers. Published pricing, task-specific model tiers and transparent calculations. Verified scope of the tool, with customer testimonials pending real conversations.
+18 models compared across six billing providers and five optimization levers. The landing page lists the actual providers and shows an explicitly illustrative $1,400 current spend / $560 optimized monthly example. Customer testimonials remain pending real conversations.
 
 ## FAQ
 

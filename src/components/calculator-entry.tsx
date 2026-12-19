@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { lazy, Suspense, useState, useSyncExternalStore } from 'react';
 import { storageKey } from '@/lib/workload-storage-key';
 
@@ -21,23 +22,29 @@ export default function CalculatorEntry() {
   function start() { setStarted(true); }
   return <>
     <header className="site-header">
-      <div className="brand"><span className="brand-mark" aria-hidden="true">▥</span> BurnRate AI</div>
-      <nav aria-label="Main navigation"><a href="#calculator" onClick={start}>Calculator</a><a href="#faq">FAQ</a></nav>
+      <Link className="brand" href="/"><span className="brand-mark" aria-hidden="true">▥</span> BurnRate AI</Link>
+      <nav aria-label="Main navigation"><a href="#calculator" onClick={start}>Calculator</a><a href="#how-it-works">How it works</a><a href="#faq">FAQ</a></nav>
     </header>
     <section className="hero">
       <div>
-        <p className="eyebrow">LLM COST OPTIMIZER</p>
-        <h1>Make every token <em>count.</em></h1>
+        <h1>Make every token <span>count.</span></h1>
         <p className="intro">Find cheaper models, uncover missed discounts, and see how much your LLM workload could save each year. Free, no login required.</p>
-        <a className="hero-action" href="#calculator" onClick={start}>Estimate my savings <span aria-hidden="true">↘</span></a>
+        <div className="hero-actions"><a className="hero-action" href="#calculator" onClick={start}>Estimate my savings <span aria-hidden="true">→</span></a><a className="hero-secondary" href="#how-it-works">How it works <span aria-hidden="true">↓</span></a></div>
       </div>
-      <aside className="hero-details" aria-label="Estimator coverage">
-        <div className="hero-stat"><strong>18</strong><span>Models compared</span></div>
-        <div className="hero-stat"><strong>6</strong><span>Billing providers</span></div>
-        <div className="hero-stat"><strong>5</strong><span>Optimization levers</span></div>
-        <p>Published pricing. Task-specific model tiers. Transparent calculations.</p>
+      <aside className="hero-details" aria-label="Illustrative savings estimate">
+        <h2>See where your budget goes.</h2>
+        <p className="preview-label">Example monthly savings</p>
+        <div className="preview-total">$840 <span>/ month</span></div>
+        <div className="preview-row"><span>Current spend</span><strong>$1,400</strong></div>
+        <div className="preview-track"><div className="preview-fill current" /></div>
+        <div className="preview-row"><span>Optimized estimate</span><strong>$560</strong></div>
+        <div className="preview-track"><div className="preview-fill optimized" /></div>
+        <p className="preview-note">Illustrative only. Actual savings depend on your workload.</p>
       </aside>
     </section>
+    <div className="provider-strip" aria-label="Supported model providers">
+      <span>OpenAI</span><span>Anthropic</span><span>Google Gemini</span><span>Mistral</span><span>DeepSeek</span><span>Groq</span>
+    </div>
     <section id="calculator" className="calculator" aria-labelledby="calculator-heading">
       <h2 id="calculator-heading">Build your workload</h2>
       <p className="intro">Describe your traffic, or enter one line for each distinct workload.</p>
