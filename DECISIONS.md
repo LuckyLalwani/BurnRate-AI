@@ -16,4 +16,8 @@
 
 | Reports, 2026-12-19 | Recompute server-side from validated lines and store a versioned public snapshot with a private lead in one RPC transaction. Send email after commit. | A delivered email is an external side effect. If submission to Resend fails, keep the saved URL and expose the email status. Price-alert consent is captured for future delivery. |
 
+| Deployment, 2026-12-19 | Normalize Vercel Marketplace variables on the server, with explicit configuration taking precedence. | The same routes support manual credentials and native integrations without exposing service keys to the browser. |
+
+| Deployment, 2026-12-19 | Use Neon for production because the existing Supabase organization has exhausted its free database quota. Preserve the PostgreSQL schema and server-side Supabase adapter. | DATABASE_URL selects Neon. Both implementations call the same atomic function and read only the versioned public payload. |
+
 Record later revisions with the evidence that changed the decision, affected interfaces and verification results. [Engine details](ARCHITECTURE.md) · [Official prices](PRICING_SOURCES.md)

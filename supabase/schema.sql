@@ -27,9 +27,24 @@ alter table public.reports enable row level security;
 alter table public.leads enable row level security;
 
 -- Public report routes resolve a share UUID server-side and return public_payload.
-revoke all on table public.reports, public.leads from public, anon, authenticated, service_role;
-grant select, insert on table public.reports to service_role;
-grant insert on table public.leads to service_role;
+revoke all on table public.reports, public.leads from public;
+
+-- Supabase installs these roles. Neon uses the dedicated database owner.
+do $roles$
+declare
+  role_name text;
+begin
+  foreach role_name in array array['anon', 'authenticated', 'service_role'] loop
+    if exists (select 1 from pg_roles where rolname = role_name) then
+      execute format('revoke all on table public.reports, public.leads from %I', role_name);
+    end if;
+  end loop;
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant select, insert on table public.reports to service_role;
+    grant insert on table public.leads to service_role;
+  end if;
+end;
+$roles$;
 
 -- One transaction: a report and its private lead are created together.
 create or replace function public.save_report_with_lead(
@@ -50,9 +65,20 @@ begin
 end;
 $$;
 
-revoke all on function public.save_report_with_lead(jsonb, text, text, text, text, text)
-  from public, anon, authenticated;
-grant execute on function public.save_report_with_lead(jsonb, text, text, text, text, text)
-  to service_role;
+revoke all on function public.save_report_with_lead(jsonb, text, text, text, text, text) from public;
+do $roles$
+declare
+  role_name text;
+begin
+  foreach role_name in array array['anon', 'authenticated'] loop
+    if exists (select 1 from pg_roles where rolname = role_name) then
+      execute format('revoke all on function public.save_report_with_lead(jsonb, text, text, text, text, text) from %I', role_name);
+    end if;
+  end loop;
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant execute on function public.save_report_with_lead(jsonb, text, text, text, text, text) to service_role;
+  end if;
+end;
+$roles$;
 
 commit;

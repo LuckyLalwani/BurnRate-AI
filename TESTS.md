@@ -46,5 +46,13 @@ npm test
 | `tests/reports.test.ts` | Lead IP limits, Redis outage, storage failure, email failure, public OG metadata, public page volumes without contact fields and actual PNG generation | `npm test -- tests/reports.test.ts` |
 | `tests/lead-capture.test.ts` | Conditional CTA eligibility and report form consent, submission and saved link on email failure | `npm test -- tests/lead-capture.test.ts` |
 | `tests/report-integrations.test.ts` | Transactional RPC, strict public payload reading, missing report and Resend error/idempotency behavior | `npm test -- tests/report-integrations.test.ts` |
+| `tests/deployment-env.test.ts` | Vercel-generated origin, Supabase secret key and Redis marketplace variables, explicit value precedence | `npm test -- tests/deployment-env.test.ts` |
+| `tests/neon-storage.test.ts` | Neon adapter selection, parameterized atomic writes, public-only UUID reads and missing or invalid snapshots | `npm test -- tests/neon-storage.test.ts` |
 
 Local PostgreSQL 18 verification (2026-12-19) applied the SQL to an isolated instance with simulated Supabase roles. One valid transaction created a report and private lead, anonymous/authenticated access was denied, and an invalid lead rolled back its report insertion. Actual hosted Supabase, Redis and Resend credentials remain to be verified.
+
+A second isolated PostgreSQL 18 verification exercised the portable schema without Supabase-specific roles. The successful transaction, denied outsider access and rollback on invalid lead all passed.
+
+## Mobile Lighthouse
+
+Initial local production audit, Lighthouse 13.9.1, 2026-12-19, mobile: Performance 85, Accessibility 100, Best Practices 96, SEO 100. The only console error was a missing favicon, addressed by adding icon.png. A deployed audit is pending.

@@ -1,10 +1,10 @@
 import 'server-only';
 import { createClient } from '@supabase/supabase-js';
-import { serverEnvSchema } from './env';
+import { serverEnvSchema, deploymentEnv } from './env';
 import { publicReportSchema, reportIdSchema, type LeadRequest, type PublicReport } from './report-schema';
 
 function client() {
-  const config = serverEnvSchema.pick({ SUPABASE_URL: true, SUPABASE_SERVICE_ROLE_KEY: true }).parse(process.env);
+  const config = serverEnvSchema.pick({ SUPABASE_URL: true, SUPABASE_SERVICE_ROLE_KEY: true }).parse(deploymentEnv());
   return createClient(config.SUPABASE_URL, config.SUPABASE_SERVICE_ROLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: { fetch: (input, init) => fetch(input, { ...init, cache: 'no-store', signal: AbortSignal.timeout(8000) }) },

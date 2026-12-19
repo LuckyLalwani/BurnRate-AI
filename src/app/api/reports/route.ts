@@ -1,10 +1,10 @@
 import { Redis } from '@upstash/redis';
 import { calculateWorkload } from '@/lib/cost-engine/calculate';
-import { serverEnvSchema } from '@/lib/env';
+import { serverEnvSchema, deploymentEnv } from '@/lib/env';
 import { allowLead } from '@/lib/rate-limit';
 import { eligiblePurpose, leadRequestSchema, publicReportSchema } from '@/lib/report-schema';
 import { reportUrl } from '@/lib/report-url';
-import { saveReport } from '@/lib/supabase';
+import { saveReport } from '@/lib/report-storage';
 import { sendReportEmail } from '@/lib/email';
 
 export const runtime = 'nodejs';
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     const config = serverEnvSchema.pick({
       APP_URL: true, UPSTASH_REDIS_REST_URL: true, UPSTASH_REDIS_REST_TOKEN: true,
       LEAD_RATE_LIMIT_MAX_REQUESTS: true, LEAD_RATE_LIMIT_WINDOW_SECONDS: true,
-    }).parse(process.env);
+    }).parse(deploymentEnv());
     const redis = new Redis({ url: config.UPSTASH_REDIS_REST_URL, token: config.UPSTASH_REDIS_REST_TOKEN,
       retry: false, signal: () => AbortSignal.timeout(3000), enableAutoPipelining: false });
     if (!await allowLead(redis, request.headers, config.LEAD_RATE_LIMIT_MAX_REQUESTS, config.LEAD_RATE_LIMIT_WINDOW_SECONDS)) {

@@ -1,6 +1,6 @@
 import { ImageResponse } from '@vercel/og';
 import { createElement as h } from 'react';
-import { getReport } from '@/lib/supabase';
+import { getReport } from '@/lib/report-storage';
 import { usd } from '@/components/savings-chart';
 
 export const runtime = 'nodejs';

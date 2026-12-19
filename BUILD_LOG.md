@@ -21,7 +21,7 @@
 
 ## Day 4 — 2026-12-19
 **Hours worked:** Unrecorded
-**Shipped today:** Resumed the workload editor, verified manual and extracted lines, and addressed production build issues. Connected confirmed workloads to the cost engine and added the results dashboard, comparisons, assumptions and savings chart with four regression tests. Added purpose-based lead capture, transactional report persistence, Resend integration, shared report pages and actual PNG OG generation.
+**Shipped today:** Resumed the workload editor, verified manual and extracted lines, and addressed production build issues. Connected confirmed workloads to the cost engine and added the results dashboard, comparisons, assumptions and savings chart with four regression tests. Added purpose-based lead capture, transactional report persistence, Resend integration, shared report pages and actual PNG OG generation. Polished the landing page, mobile layout and FAQ, added marketplace environment aliases, and began production deployment. Supabase blocked an additional free database, so added the approved Neon adapter and verified its portable SQL locally. Attached dedicated free Neon and Upstash resources to Vercel.
 **Learned:** Persisting editable numeric strings preserves incomplete input across reloads.
 **Stuck on:** The local Turbopack CSS worker could not connect over loopback. Used the webpack build path for verification.
 **Tomorrow:** Configure production services, verify real email and public previews, and complete launch deliverables.

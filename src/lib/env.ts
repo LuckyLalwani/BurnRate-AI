@@ -30,6 +30,18 @@ export const intakeEnvSchema = serverEnvSchema.pick({
   INTAKE_RATE_LIMIT_MAX_REQUESTS: true, INTAKE_RATE_LIMIT_WINDOW_SECONDS: true,
 });
 
+// Marketplace integrations use their own variable names. Keep secrets server-side.
+export function deploymentEnv(env: Record<string, string | undefined> = process.env) {
+  return {
+    ...env,
+    APP_URL: env.APP_URL || (env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + env.VERCEL_PROJECT_PRODUCTION_URL : undefined),
+    SUPABASE_URL: env.SUPABASE_URL || env.NEXT_PUBLIC_SUPABASE_URL,
+    SUPABASE_SERVICE_ROLE_KEY: env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_SECRET_KEY,
+    UPSTASH_REDIS_REST_URL: env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL,
+    UPSTASH_REDIS_REST_TOKEN: env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN,
+  };
+}
+
 export function getServerEnv(): ServerEnv {
-  return serverEnvSchema.parse(process.env);
+  return serverEnvSchema.parse(deploymentEnv());
 }

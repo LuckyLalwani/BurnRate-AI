@@ -18,6 +18,7 @@
     "validate": "npm run check:structure && npm run lint && npm run typecheck && npm test && npm run check:security"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@supabase/supabase-js": "^2.0.0",
     "@upstash/ratelimit": "^2.0.0",
     "@upstash/redis": "^1.0.0",

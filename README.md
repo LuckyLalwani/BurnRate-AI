@@ -4,7 +4,7 @@ BurnRate AI helps engineers and founders estimate how much they could save on an
 
 ## Deployed URL
 
-<!-- Add the public deployment link. -->
+Vercel project: [burn-rate-ai](https://vercel.com/luckys-projects-3c9fb781/burn-rate-ai). Public deployment verification is pending.
 
 ## Screenshots and Demo Video
 
@@ -40,7 +40,7 @@ Send `POST /api/intake` with JSON such as `{"description":"Our support bot handl
 
 ### Deploy
 
-Create a Supabase project and run supabase/schema.sql in its SQL editor for a fresh database. For an existing database with the initial tables, apply the save_report_with_lead function and its grants from the new schema in a transaction. Set APP_URL to the public deployment origin, and supply the Supabase service role key, Upstash credentials, Resend key and verified sender via server environment variables. Deploy to Vercel from the main branch. Test an actual report email and share URL before publishing. For a local production compilation on Windows use npm run build -- --webpack.
+Production uses a dedicated Neon PostgreSQL project. In its production database SQL editor, apply `supabase/schema.sql` once for a fresh database. The schema is portable PostgreSQL and conditionally grants Supabase-specific roles when present. Set `DATABASE_URL` as a sensitive Vercel variable using the Neon integration. For an existing Supabase database with the initial tables, apply the function and grants from the new schema in a transaction. Set APP_URL to the public deployment origin or use the Vercel-provided VERCEL_PROJECT_PRODUCTION_URL. Supply `DATABASE_URL` (or Supabase service-role credentials for the alternative adapter), Upstash credentials, Resend key and verified sender via server environment variables. Marketplace KV_REST_API_URL and KV_REST_API_TOKEN are accepted automatically. [Vercel system variables](https://vercel.com/docs/environment-variables/system-environment-variables) · [Supabase marketplace](https://supabase.com/docs/guides/integrations/vercel-marketplace) · [Upstash marketplace](https://upstash.com/docs/redis/howto/vercelintegration). Deploy to Vercel from the main branch. Test an actual report email and share URL before publishing. For a local production compilation on Windows use npm run build -- --webpack.
 
 ## Decisions
 

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { cache } from 'react';
 import ResultsBreakdown from '@/components/results-breakdown';
 import { usd } from '@/components/savings-chart';
-import { getReport } from '@/lib/supabase';
+import { getReport } from '@/lib/report-storage';
 import { reportUrl } from '@/lib/report-url';
 
 export const dynamic = 'force-dynamic';

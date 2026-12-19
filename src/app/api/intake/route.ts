@@ -1,6 +1,6 @@
 import { Redis } from '@upstash/redis';
 import { z } from 'zod';
-import { intakeEnvSchema } from '@/lib/env';
+import { intakeEnvSchema, deploymentEnv } from '@/lib/env';
 import { manual } from '@/lib/llm/fallback';
 import { intakePrompt } from '@/lib/llm/intake-prompt';
 import { intakeSchema } from '@/lib/llm/intake-schema';
@@ -40,7 +40,7 @@ async function readDescription(request: Request, limit: number) {
 }
 
 export async function POST(request: Request) {
-  const config = intakeEnvSchema.safeParse(process.env);
+  const config = intakeEnvSchema.safeParse(deploymentEnv());
   if (!config.success) return manual('unavailable');
   const env = config.data;
   if (!env.OPENAI_API_KEY || env.LLM_INTAKE_MODEL !== INTAKE_MODEL) return manual('unavailable');
