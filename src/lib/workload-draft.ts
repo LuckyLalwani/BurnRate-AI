@@ -3,7 +3,7 @@ import { MODEL_CATALOG } from '@/lib/cost-engine/pricing';
 import { intakeSchema, reviewFields, type IntakeWorkload } from '@/lib/llm/intake-schema';
 import { PROVIDERS, QUALITY_REQUIREMENTS, TASK_TYPES } from '@/types/workload';
 import type { WorkloadLine } from '@/types/workload';
-import { storageKey } from './workload-storage-key';
+import { storageKey, getSessionDraft, setSessionDraft } from './workload-storage-key';
 
 export const numberFields = {
   requestsPerMonth: 'Requests per month',
@@ -49,22 +49,20 @@ export function validateDraft(draft: Draft) {
     qualityRequirement: draft.qualityRequirement, inferredFields: draft.inferredFields }] });
 }
 
-let sessionDraft: Draft[] | undefined;
-
 export function persistDraft(lines: Draft[]) {
-  sessionDraft = lines;
+  setSessionDraft(lines);
   localStorage.setItem(storageKey, JSON.stringify(lines));
-  sessionDraft = undefined;
+  setSessionDraft(undefined);
 }
 
 export function restoreDraft() {
   try {
     const raw = localStorage.getItem(storageKey);
-    const lines = sessionDraft ?? (raw ? savedLines.parse(JSON.parse(raw)) : []);
+    const lines = getSessionDraft() ?? (raw ? savedLines.parse(JSON.parse(raw)) : []);
     return { lines: lines.map(line => line.confirmed && (!validateDraft(line).success || line.inferredFields.length > 0)
       ? { ...line, confirmed: false } : line), warning: '' };
   } catch {
-    return { lines: sessionDraft ?? [], warning: 'The saved draft could not be loaded.' };
+    return { lines: getSessionDraft() ?? [], warning: 'The saved draft could not be loaded.' };
   }
 }
 

@@ -25,7 +25,7 @@ function saveDraft(confirmed: boolean, requests = '1000') {
   localStorage.setItem(storageKey, JSON.stringify([draft]));
 }
 
-test('results link is available only after every line is confirmed and disappears after edits', () => {
+test('results link is available only after every line is confirmed and disappears after edits', async () => {
   saveDraft(false);
   render(createElement(WorkloadEditor));
   expect(screen.queryByRole('link', { name: /See my savings/ })).toBeNull();
@@ -41,19 +41,19 @@ test('results link is available only after every line is confirmed and disappear
   fireEvent.click(screen.getByRole('button', { name: 'Confirm line' }));
   cleanup();
   render(createElement(ResultsDashboard));
-  expect(within(screen.getByRole('region', { name: 'Your savings estimate' })).getAllByText('$1.80').length).toBeGreaterThan(0);
+  expect(within(await screen.findByRole('region', { name: 'Your savings estimate' })).getAllByText('$1.80').length).toBeGreaterThan(0);
   expect(screen.getByText('All catalog model ratings for this task')).toBeTruthy();
 });
 
-test('dedicated results restores valid confirmed drafts and rejects invalid persisted drafts', () => {
+test('dedicated results restores valid confirmed drafts and rejects invalid persisted drafts', async () => {
   saveDraft(true);
   render(createElement(ResultsDashboard));
-  expect(screen.getByRole('region', { name: 'Your savings estimate' })).toBeTruthy();
+  expect(await screen.findByRole('region', { name: 'Your savings estimate' })).toBeTruthy();
   cleanup();
   saveDraft(true, '-1');
   render(createElement(ResultsDashboard));
   expect(screen.queryByRole('region', { name: 'Your savings estimate' })).toBeNull();
-  expect(screen.getByRole('link', { name: 'Back to calculator' }).getAttribute('href')).toBe('/calculator');
+  expect((await screen.findByRole('link', { name: 'Back to calculator' })).getAttribute('href')).toBe('/calculator');
 });
 
 test('renders every engine total, line, lever and top model comparison including source links', () => {

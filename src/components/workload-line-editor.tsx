@@ -97,5 +97,5 @@ function Editor() {
 const subscribe = () => () => {};
 export default function WorkloadEditor() {
   const browserReady = useSyncExternalStore(subscribe, () => true, () => false);
-  return browserReady ? <Editor /> : <p>Loading workload editor…</p>;
+  return browserReady ? <Editor /> : <div className="editor-loading"><p role="status">Loading workload editor…</p></div>;
 }

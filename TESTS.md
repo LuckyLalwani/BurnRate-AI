@@ -81,3 +81,5 @@ The production webpack build completed and includes the separate /results route.
 The workload editor has regression tests for sample insertion without replacing an existing line and actual file-input import with inferred-field review and navigation to /results.
 
 The sample and file-input additions passed all 61 tests, lint, strict type-check and 58-path structure verification before deployment.
+
+Live 1440px desktop and 390px mobile CSV upload used the downloaded sample file, confirmed the imported line and produced matching results (,000 current and  optimized monthly spend with the existing sample). The original draft was restored. Load sample was also verified live, and the menu target measured 54px. Initial hosted Lighthouse run passed nine of twelve jobs; local desktop calculator audit identified CLS 0.541 with accessibility, best practices and SEO all 100. Reserved loading space and deferred the populated results bundle for empty visits; the next hosted run will verify the adjustment.
