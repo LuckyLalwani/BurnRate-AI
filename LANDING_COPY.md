@@ -2,15 +2,15 @@
 
 ## Hero Headline
 
-Understand and reduce your AI costs.
+Make every token earn its keep.
 
 ## Hero Subheadline
 
-BurnRate AI analyzes your workloads, simulates optimizations and shows how much you could save on LLM spending.
+Compare model prices, caching and batch strategies against your workload. See where your AI budget could go further.
 
 ## Primary CTA
 
-Try calculator
+Check my AI bill
 
 ## Social Proof
 

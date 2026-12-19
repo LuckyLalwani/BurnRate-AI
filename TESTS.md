@@ -67,3 +67,5 @@ The mobile Lighthouse workflow runs on demand or when its definition changes. It
 The independent GitHub-hosted mobile audit passed all three required thresholds on 2026-12-20 (Performance >=85, Accessibility >=90, Best Practices >=90). The exact category values and full JSON are available in the [successful workflow run](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50524457132). The main CI [also passed](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50524456928) for revision 4319795.
 
 The redesigned landing page tests verify dedicated calculator, pricing and FAQ links, draft restoration on /calculator, and source-linked catalog prices. The full suite contains 53 tests.
+
+On 2026-12-20, a pre-polish browser check verified landing, calculator, pricing, FAQ and the saved public report at 1440px and 390px without page-level horizontal overflow. Landing and calculator also passed at 320px before the browser navigation timed out. The production Lighthouse workflow now audits all five routes at desktop and mobile sizes and preserves a report per job. The post-polish audit is pending deployment.

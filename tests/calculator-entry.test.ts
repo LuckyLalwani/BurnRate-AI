@@ -13,7 +13,7 @@ afterEach(() => { cleanup(); localStorage.clear(); });
 
 test('landing links to dedicated routes without loading the editor', () => {
   render(createElement(LandingPage));
-  expect(screen.getByRole('link', { name: /Try calculator/ }).getAttribute('href')).toBe('/calculator');
+  expect(screen.getByRole('link', { name: /Check my AI bill/ }).getAttribute('href')).toBe('/calculator');
   expect(screen.getAllByRole('link', { name: 'Pricing' })[0].getAttribute('href')).toBe('/pricing');
   expect(screen.getByRole('link', { name: /View all FAQs/ }).getAttribute('href')).toBe('/faq');
   expect(screen.queryByRole('button', { name: 'Add line manually' })).toBeNull();

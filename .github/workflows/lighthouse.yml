@@ -1,10 +1,10 @@
-name: Mobile Lighthouse
+name: Production Lighthouse
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/lighthouse.yml']
+    paths: ['.github/workflows/lighthouse.yml', 'src/app/**', 'src/components/**', 'src/asset/**']
 
 permissions:
   contents: read
@@ -13,7 +13,12 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, desktop]
+        page: [landing, calculator, pricing, faq, report]
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -23,21 +28,31 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for attempt in {1..24}; do
+          for attempt in {1..30}; do
             state="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/status" --jq '.statuses[] | select(.context == "Vercel") | .state' | head -n1)"
             if [ "$state" = "success" ]; then exit 0; fi
             if [ "$state" = "failure" ] || [ "$state" = "error" ]; then exit 1; fi
             sleep 10
           done
           exit 1
-      - name: Audit production with mobile Lighthouse
+      - name: Audit production page
+        env:
+          DEVICE: ${{ matrix.device }}
+          PAGE: ${{ matrix.page }}
         run: |
-          npm exec --yes --package=lighthouse@13.9.1 -- lighthouse https://burn-rate-ai.vercel.app/ --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=lighthouse-mobile.json --chrome-flags="--headless --no-sandbox --no-first-run" --quiet
-          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("lighthouse-mobile.json","utf8")); const scores=Object.fromEntries(Object.entries(r.categories).map(([name, category])=>[name,Math.round(category.score*100)])); console.log(JSON.stringify({url:r.finalDisplayedUrl,mobile:r.configSettings.formFactor,scores})); fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "| Category | Score |\n| --- | --- |\n"+Object.entries(scores).map(([name,score])=>"| "+name+" | "+score+" |").join("\n")+"\n"); if(scores.performance<85||scores.accessibility<90||scores["best-practices"]<90) process.exitCode=1;'
+          case "$PAGE" in
+            landing) path="/" ;;
+            report) path="/report/0faa1d74-a1d7-486b-8e4a-21fcbb5618f0" ;;
+            *) path="/$PAGE" ;;
+          esac
+          flags=()
+          if [ "$DEVICE" = desktop ]; then flags+=(--preset=desktop); fi
+          npm exec --yes --package=lighthouse@13.9.1 -- lighthouse "https://burn-rate-ai.vercel.app$path" "${flags[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=lighthouse.json --chrome-flags="--headless --no-sandbox --no-first-run" --quiet
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("lighthouse.json","utf8")); const scores=Object.fromEntries(Object.entries(r.categories).map(([name,category])=>[name,Math.round(category.score*100)])); console.log(JSON.stringify({url:r.finalDisplayedUrl,device:r.configSettings.formFactor,scores})); fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"| Category | Score |\n| --- | --- |\n"+Object.entries(scores).map(([name,score])=>"| "+name+" | "+score+" |\n").join("")); if(scores.performance<85||scores.accessibility<90||scores["best-practices"]<90) process.exitCode=1;'
       - name: Preserve the complete report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lighthouse-mobile
-          path: lighthouse-mobile.json
+          name: lighthouse-${{ matrix.page }}-${{ matrix.device }}
+          path: lighthouse.json
           if-no-files-found: ignore
