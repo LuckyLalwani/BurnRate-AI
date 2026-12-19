@@ -14,4 +14,6 @@
 
 | Results, 2026-12-19 | Calculate the full workload only when all lines are confirmed. Display the engine contribution amounts directly and distinguish provider-only savings from the illustrative commitment. | Editing hides totals until confirmation, ensuring a partial workload cannot masquerade as a complete estimate. |
 
+| Reports, 2026-12-19 | Recompute server-side from validated lines and store a versioned public snapshot with a private lead in one RPC transaction. Send email after commit. | A delivered email is an external side effect. If submission to Resend fails, keep the saved URL and expose the email status. Price-alert consent is captured for future delivery. |
+
 Record later revisions with the evidence that changed the decision, affected interfaces and verification results. [Engine details](ARCHITECTURE.md) · [Official prices](PRICING_SOURCES.md)

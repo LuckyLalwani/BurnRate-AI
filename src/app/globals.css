@@ -62,3 +62,10 @@ small { color: #614610; background: #fff0c2; padding: .1rem .4rem; border-radius
 .assumptions { padding-left: 1.2rem; list-style: disc; margin-top: .8rem; }
 .assumptions li { margin-bottom: .4rem; }
 summary { cursor: pointer; font-weight: 650; }
+.lead-cta { border-top: 1px solid #bbc2b8; padding-top: 1rem; margin-top: 1rem; }
+.lead-cta p, [aria-label="Save and share"] > p { margin-block: .5rem .8rem; }
+.capture-dialog { margin: auto; width: min(92vw, 32rem); max-height: 88vh; overflow: auto; padding: 1.5rem; border: 1px solid #bbc2b8; border-radius: .6rem; background: white; color: #232b26; }
+.capture-dialog::backdrop { background: #17251ddb; }
+.capture-dialog form { display: grid; gap: .9rem; margin-top: 1rem; }
+.capture-dialog h2 { font-size: 1.5rem; }
+.share-link { display: inline-block; color: #1b493c; font-weight: 650; text-decoration: underline; margin-top: .8rem; }

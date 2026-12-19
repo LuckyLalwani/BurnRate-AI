@@ -1,4 +1,5 @@
 import type { WorkloadEstimate, LineEstimate } from '@/lib/cost-engine/calculate';
+import type { PublicReport } from '@/lib/report-schema';
 import SavingsChart, { usd } from './savings-chart';
 
 function recommendationText(recommendation: LineEstimate['recommendation']) {
@@ -9,7 +10,7 @@ function recommendationText(recommendation: LineEstimate['recommendation']) {
   }
 }
 
-export default function ResultsBreakdown({ estimate }: { estimate: WorkloadEstimate }) {
+export default function ResultsBreakdown({ estimate }: { estimate: WorkloadEstimate | PublicReport['estimate'] }) {
   const { assumptions } = estimate;
   return <section className="results" aria-labelledby="results-heading">
     <div className="results-heading">

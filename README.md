@@ -30,7 +30,7 @@ Run the engine suite locally with Node.js 24. It exercises model selection, cach
 npm test -- tests/cost-engine.test.ts
 ```
 
-The homepage now supports manual entry without credentials or AI-assisted extraction when the intake service is configured. Add multiple lines, edit or confirm inferred values, and reload to restore the browser draft. Confirm every line to see current and optimized monthly spend, monthly and annual savings, per-line recommendations, sourced model comparisons and a lever chart. The totals include the illustrative 20% commitment discount, with the pre-commitment scenario shown separately. Report sharing is upcoming.
+The homepage now supports manual entry without credentials or AI-assisted extraction when the intake service is configured. Add multiple lines, edit or confirm inferred values, and reload to restore the browser draft. Confirm every line to see current and optimized monthly spend, monthly and annual savings, per-line recommendations, sourced model comparisons and a lever chart. The totals include the illustrative 20% commitment discount, with the pre-commitment scenario shown separately. Save a confirmed report by email, request a Meterline call for savings over $1,000/month, or register price-alert interest for savings below $50/month or already-efficient provider workloads. The share URL displays the saved model, workload volumes and savings, with a dynamic social preview. Contact details remain in private lead storage.
 
 ### Environment Variables
 
@@ -40,7 +40,7 @@ Send `POST /api/intake` with JSON such as `{"description":"Our support bot handl
 
 ### Deploy
 
-<!-- Document the hosting setup, Supabase schema application, and environment configuration. -->
+Create a Supabase project and run supabase/schema.sql in its SQL editor for a fresh database. For an existing database with the initial tables, apply the save_report_with_lead function and its grants from the new schema in a transaction. Set APP_URL to the public deployment origin, and supply the Supabase service role key, Upstash credentials, Resend key and verified sender via server environment variables. Deploy to Vercel from the main branch. Test an actual report email and share URL before publishing. For a local production compilation on Windows use npm run build -- --webpack.
 
 ## Decisions
 

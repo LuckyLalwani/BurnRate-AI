@@ -31,4 +31,28 @@ revoke all on table public.reports, public.leads from public, anon, authenticate
 grant select, insert on table public.reports to service_role;
 grant insert on table public.leads to service_role;
 
+-- One transaction: a report and its private lead are created together.
+create or replace function public.save_report_with_lead(
+  payload jsonb, lead_email text, lead_company text, lead_role text,
+  lead_spend text, lead_purpose text
+) returns uuid
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+declare
+  new_id uuid;
+begin
+  insert into public.reports (public_payload) values (payload) returning id into new_id;
+  insert into public.leads (report_id, email, company_name, role, monthly_llm_spend_band, purpose, marketing_opt_in)
+  values (new_id, lead_email, lead_company, lead_role, lead_spend, lead_purpose, lead_purpose = 'price_alert');
+  return new_id;
+end;
+$$;
+
+revoke all on function public.save_report_with_lead(jsonb, text, text, text, text, text)
+  from public, anon, authenticated;
+grant execute on function public.save_report_with_lead(jsonb, text, text, text, text, text)
+  to service_role;
+
 commit;

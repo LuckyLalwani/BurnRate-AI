@@ -6,6 +6,7 @@ import { PROVIDERS, QUALITY_REQUIREMENTS, TASK_TYPES } from '@/types/workload';
 import { fromIntake, newLine, numberFields, savedLines, storageKey, validateDraft, type Draft } from '@/lib/workload-draft';
 import IntakeBox from './intake-box';
 import ResultsBreakdown from './results-breakdown';
+import LeadCapture from './lead-capture-modal';
 import { calculateWorkload } from '@/lib/cost-engine/calculate';
 import type { WorkloadLine } from '@/types/workload';
 
@@ -105,7 +106,7 @@ function Editor() {
         update={next => setLines(current => current.map(l => l.id === line.id ? next : l))}
         remove={() => setLines(current => current.filter(l => l.id !== line.id))} />)}
     </section>
-    {estimate ? <ResultsBreakdown estimate={estimate} /> : lines.length > 0 &&
+    {estimate ? <><ResultsBreakdown estimate={estimate} /><LeadCapture lines={confirmed} estimate={estimate} /></> : lines.length > 0 &&
       <p role="status" className="results-note">Confirm all workload lines to see your savings estimate.</p>}
   </>;
 }

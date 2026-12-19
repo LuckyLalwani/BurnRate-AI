@@ -42,3 +42,9 @@ npm test
 | `tests/results-dashboard.test.ts` | Valid and invalid restored confirmed drafts | `npm test -- tests/results-dashboard.test.ts` |
 | `tests/results-dashboard.test.ts` | Exact displayed totals, per-line options with evidence links and all lever contributions | `npm test -- tests/results-dashboard.test.ts` |
 | `tests/results-dashboard.test.ts` | Zero-volume results and zero-width chart bars | `npm test -- tests/results-dashboard.test.ts` |
+| `tests/reports.test.ts` | Server-calculated snapshot, private fields, invalid inputs, payload caps and purpose eligibility | `npm test -- tests/reports.test.ts` |
+| `tests/reports.test.ts` | Lead IP limits, Redis outage, storage failure, email failure, public OG metadata, public page volumes without contact fields and actual PNG generation | `npm test -- tests/reports.test.ts` |
+| `tests/lead-capture.test.ts` | Conditional CTA eligibility and report form consent, submission and saved link on email failure | `npm test -- tests/lead-capture.test.ts` |
+| `tests/report-integrations.test.ts` | Transactional RPC, strict public payload reading, missing report and Resend error/idempotency behavior | `npm test -- tests/report-integrations.test.ts` |
+
+Local PostgreSQL 18 verification (2026-12-19) applied the SQL to an isolated instance with simulated Supabase roles. One valid transaction created a report and private lead, anonymous/authenticated access was denied, and an invalid lead rolled back its report insertion. Actual hosted Supabase, Redis and Resend credentials remain to be verified.
