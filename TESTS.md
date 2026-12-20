@@ -123,3 +123,16 @@ Mobile performance optimization: disabled speculative CTA route prefetching on l
 Live mobile report smoke test at 375px confirmed the optimized logo loaded, the 18-row ratings table opened successfully, scroll reveals ran, and the document had no horizontal overflow.
 
 [Fourth production audit](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50671548540) measured mobile landing 97/100/100/100 (TBT 190 ms, LCP 0.9 s) and report 82/96/100/100 (TBT 730 ms, LCP 1.0 s, CLS 0). Ten of twelve jobs and [CI](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50671548574) passed. Fifth pass isolates the offscreen report recommendation group and footer. Lighthouse now records three independent navigation measurements for mobile landing and shared report, applies the unchanged 85 performance gate to their median, and applies the accessibility and best practices gates to the lowest sample. All raw reports remain artifacts.
+
+### December 21 mobile performance follow-up
+
+[Production Lighthouse run 50672162715](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50672162715), revision `b8c21ee`:
+
+| Page | Device | Performance | Accessibility | Best practices | SEO |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Landing | Mobile, median | 100 | 100 | 100 | 100 |
+| Shared report | Mobile, median | 99 | 96 | 100 | 100 |
+| Landing | Desktop | 100 | 100 | 100 | 100 |
+| Shared report | Desktop | 97 | 96 | 100 | 100 |
+
+The landing mobile performance samples were 81, 100 and 100 (TBT 770, 40 and 40 ms). The shared report mobile samples were 94, 99 and 100 (TBT 290, 100 and 80 ms). All six samples had CLS 0. The original performance threshold remains 85; both focused mobile routes passed on the median. One landing sample was below target, so variability remains. All six desktop audits passed, as did mobile pricing. Mobile results (81), FAQ (73) and calculator (72) missed the performance gate, giving nine of twelve passing jobs. Each raw audit is preserved in the linked workflow. [CI](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50672162656), lint, strict type-check, all 67 tests and all 58 required paths passed.

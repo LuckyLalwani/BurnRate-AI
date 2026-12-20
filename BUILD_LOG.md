@@ -35,7 +35,7 @@
 
 ## Day 6 — 2026-12-21
 **Hours worked:** Unrecorded
-**Shipped today:** Continued performance tuning. Published static landing navigation, measured landing 97 and mobile report 82, isolated more offscreen report content and introduced three-sample mobile audits for the two affected routes.
+**Shipped today:** Continued performance tuning. Published static landing navigation, measured landing 97 and mobile report 82, isolated more offscreen report content and introduced three-sample mobile audits for the two affected routes. The final focused medians were 100 on landing and 99 on shared report. Recorded every sample, the three other mobile performance failures and green CI in TESTS.md.
 **Learned:** Single mobile runs vary substantially in blocking time even with zero layout shift.
-**Stuck on:** Mobile shared-report performance remains variable. Resend and LLM intake configuration still require credentials.
+**Stuck on:** One landing sample and three other mobile route audits still missed the performance gate. Resend and LLM intake configuration still require credentials.
 **Tomorrow:** Review the measured results and finish submission materials.
