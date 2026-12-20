@@ -529,12 +529,24 @@ button, .header-cta, .hero-action, .hero-secondary { min-height: 34px; font-size
 @media (min-width: 761px) { .toolkit-showcase article { display: grid; grid-row: span 2; grid-template-rows: subgrid; } }
 .toolkit-options small { background: transparent; padding: 0; font-weight: 400; }
 
-/* Reveal landing sections once as they enter the viewport. */
+/* Reveal sections once as they enter the viewport. */
 @keyframes section-reveal {
   from { opacity: .3; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .landing-main .scroll-revealed { animation: section-reveal 550ms cubic-bezier(.2,.7,.3,1); }
-  .landing-main .scroll-revealed:focus-within { animation: none; }
+  main .scroll-revealed { animation: section-reveal 550ms cubic-bezier(.2,.7,.3,1); }
+  main .scroll-revealed:focus-within { animation: none; }
 }
+
+/* Workload-to-report product preview. */
+.workflow-inputs { display: grid; gap: .5rem; margin-top: .75rem; }
+.workflow-inputs > div { display: flex; justify-content: space-between; gap: .75rem; padding: .7rem .8rem; border: 1px solid var(--border); background: var(--surface-alt); border-radius: .45rem; font-size: .82rem; }
+.workflow-inputs dt { color: var(--muted); }
+.workflow-inputs dd { text-align: right; font-weight: 600; overflow-wrap: anywhere; }
+.workflow-confirmation { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; color: var(--positive); font-size: .85rem; }
+.workflow-bars { display: grid; gap: .65rem; margin-top: 1rem; }
+.workflow-bars > span { height: .6rem; border-radius: .5rem; background: var(--surface-alt); overflow: hidden; }
+.workflow-bars i { display: block; height: 100%; border-radius: inherit; background: #777; }
+.workflow-bars > span:last-child i { background: var(--ink); }
+.workflow-showcase .hero-action { margin-top: 1rem; }

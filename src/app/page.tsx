@@ -5,7 +5,7 @@ import { sampleWorkload } from '@/lib/sample-workload';
 import { calculateWorkload } from '@/lib/cost-engine/calculate';
 import { usd } from '@/components/savings-chart';
 import HeroDemo from '@/components/hero-demo';
-import LandingReveal from '@/components/landing-reveal';
+
 
 const sample = calculateWorkload({ lines: [sampleWorkload] });
 const levers = [
@@ -59,12 +59,30 @@ function Hero() {
 }
 
 export default function Page() {
-  return <><SiteHeader /><main className="landing-main"><LandingReveal /><div className="landing-inner"><Hero /></div>
+  return <><SiteHeader /><main className="landing-main"><div className="landing-inner"><Hero /></div>
     <div data-scroll-reveal className="provider-strip" aria-label="Supported model providers"><span>OpenAI</span><span>Anthropic</span><span>Google Gemini</span><span>Mistral</span><span>DeepSeek</span><span>Together AI</span></div>
     <div className="landing-inner">
     <Toolkit />
-    <section data-scroll-reveal id="how-it-works" className="how-it-works" aria-labelledby="how-heading"><h2 id="how-heading">Your workload, from input to insight.</h2><p className="intro">Three steps to an estimate you can put to work.</p><ol className="steps-grid"><li><h3>Analyze</h3><p>Enter models, token volumes and task types.</p></li><li><h3>Optimize</h3><p>Review quality and compare eligible savings levers.</p></li><li><h3>Save</h3><p>Review estimates and share a report.</p></li></ol></section>
-    <section data-scroll-reveal className="analysis-showcase"><div><h2>Know the numbers before you switch.</h2><p className="intro">This example uses the same cost engine as your own report, with savings shown before any commitment discount.</p><Link className="hero-action" href="/calculator">Run a cost check →</Link></div><dl className="showcase-metrics"><div><dt>Monthly spend today</dt><dd>{usd(sample.currentMonthlyCostUsd)}</dd></div><div><dt>Self-serve optimized</dt><dd>{usd(sample.monthlyCostBeforeCommitmentUsd)}</dd></div><div className="highlight"><dt>Estimated annual savings before commitment</dt><dd>{usd(sample.monthlySavingsBeforeCommitmentUsd * 12)}</dd></div></dl></section>
+    <section id="how-it-works" className="how-it-works" aria-labelledby="how-heading">
+      <div data-scroll-reveal className="section-intro toolkit-intro"><h2 id="how-heading">Your workload, from input to insight.<span>Know the numbers before you switch.</span></h2></div>
+      <div className="toolkit-showcase workflow-showcase">
+        <article data-scroll-reveal>
+          <div className="toolkit-preview"><div className="toolkit-window workflow-window">
+            <h3>Sample workload</h3>
+            <dl className="workflow-inputs"><div><dt>Model</dt><dd>{sample.lines[0].currentModel.name}</dd></div><div><dt>Monthly requests</dt><dd>{sampleWorkload.requestsPerMonth.toLocaleString('en-US')}</dd></div><div><dt>Input tokens / request</dt><dd>{sampleWorkload.averageInputTokensPerRequest.toLocaleString('en-US')}</dd></div><div><dt>Output tokens / request</dt><dd>{sampleWorkload.averageOutputTokensPerRequest.toLocaleString('en-US')}</dd></div><div><dt>Required quality</dt><dd>Frontier</dd></div></dl>
+            <div className="workflow-confirmation"><span aria-hidden="true">✓</span> Review workload details</div>
+          </div></div><div className="toolkit-caption"><h3>Analyze and optimize your workload.</h3><p>Enter usage, confirm the details and compare alternatives that meet your quality needs.</p></div>
+        </article>
+        <article data-scroll-reveal>
+          <div className="toolkit-preview"><div className="toolkit-window workflow-window">
+            <h3>Illustrative cost estimate</h3>
+            <div className="toolkit-savings"><span>Estimated annual savings before commitment</span><strong>{usd(sample.monthlySavingsBeforeCommitmentUsd * 12)}</strong></div>
+            <dl className="workflow-inputs"><div><dt>Monthly spend today</dt><dd>{usd(sample.currentMonthlyCostUsd)}</dd></div><div><dt>Self-serve optimized</dt><dd>{usd(sample.monthlyCostBeforeCommitmentUsd)}</dd></div></dl>
+            <div className="workflow-bars" aria-hidden="true"><span><i style={{width:'100%'}} /></span><span><i style={{width:`${sample.monthlyCostBeforeCommitmentUsd / sample.currentMonthlyCostUsd * 100}%`}} /></span></div>
+          </div></div><div className="toolkit-caption"><h3>Save and share your findings.</h3><p>Review your estimated savings and assumptions, then create a shareable report.</p><Link className="hero-action" href="/calculator">Run a cost check →</Link></div>
+        </article>
+      </div>
+    </section>
     <section data-scroll-reveal id="faq" className="faq" aria-labelledby="faq-heading"><div><h2 id="faq-heading">Frequently asked questions</h2><p>Understand the numbers and how your data is handled.</p><Link className="share-link" href="/faq">View all FAQs →</Link></div><div>{faq.slice(0, 4).map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
     <section data-scroll-reveal className="conversion-panel"><h2>Give your budget more room.</h2><Link className="hero-action" href="/calculator">Find my savings →</Link></section><SiteFooter /></div></main></>;
 }

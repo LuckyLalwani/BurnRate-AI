@@ -111,3 +111,5 @@ Hero preview regression: at 1440px all four tabs retained a 716 x 512px frame an
 Toolkit showcase: local desktop 1440px and mobile 375px checks showed two and one columns respectively with no horizontal overflow. Example values match the existing engine sample. Page entrance uses a 350ms CSS opacity animation only when reduced motion is not requested.
 
 Scroll reveal verification: desktop at 1440px and mobile at 375px triggered each landing section and footer on entry; sections remained revealed on return. The CSS animation is gated by reduced-motion preference and leaves content visible without JavaScript.
+
+Cross-page scroll reveal: local desktop 1440px and mobile 375px checks verified calculator, results, pricing and FAQ sections, with asynchronously mounted report content and no horizontal overflow. The updated workload showcase uses the existing sample estimate. Production Lighthouse rerun is triggered by the publishing commit; scores will be recorded after it finishes.

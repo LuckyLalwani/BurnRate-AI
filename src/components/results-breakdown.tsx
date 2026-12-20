@@ -27,15 +27,15 @@ export default function ResultsBreakdown({ estimate, workloadLines }: { estimate
   const ledger = [ ['Model downgrade', savings.downgrade], ['Smart routing', savings.routing], ['Batch pricing', savings.batch], ['Prompt caching', savings.caching] ] as const;
   return <section className="results report-results" aria-labelledby="results-heading">
     <div className="results-heading"><h2 id="results-heading">Your savings estimate</h2><p className="muted">USD · Pricing snapshot {assumptions.pricingCheckedOn}</p></div>
-    <dl className="headline-metrics report-summary">
+    <dl data-scroll-reveal className="headline-metrics report-summary">
       <div><dt>Current monthly spend</dt><dd>{usd(estimate.currentMonthlyCostUsd)}<span className="period">/mo</span></dd></div>
       <div><dt>Self-serve optimized spend</dt><dd>{usd(estimate.monthlyCostBeforeCommitmentUsd)}<span className="period">/mo</span></dd></div>
       <div className="highlight"><dt>Independent monthly savings</dt><dd>{usd(independent)}<span className="period">/mo</span></dd><p className="summary-caption">{usd(independent * 12)}/yr · {reduction}% reduction</p></div>
     </dl>
-    <section className="commitment-panel" aria-labelledby="commitment-heading"><h3 id="commitment-heading">Optional Meterline offer estimate</h3><p>The illustrative {assumptions.committedCapacityDiscount * 100}% commitment discount applies to the self-serve optimized bill. Contract terms may vary.</p>
+    <section data-scroll-reveal className="commitment-panel" aria-labelledby="commitment-heading"><h3 id="commitment-heading">Optional Meterline offer estimate</h3><p>The illustrative {assumptions.committedCapacityDiscount * 100}% commitment discount applies to the self-serve optimized bill. Contract terms may vary.</p>
       <dl className="commitment-metrics"><div><dt>Additional monthly discount</dt><dd>{usd(savings.committedCapacity)}</dd></div><div><dt>Optimized monthly spend</dt><dd>{usd(estimate.optimizedMonthlyCostUsd)}</dd></div><div><dt>Total monthly savings</dt><dd>{usd(estimate.monthlySavingsUsd)}</dd></div><div><dt>Annual savings</dt><dd>{usd(estimate.annualSavingsUsd)}</dd></div></dl>
     </section>
-    <section className="results-card savings-ledger" aria-labelledby="ledger-heading"><h3 id="ledger-heading">How your savings are calculated</h3><p className="muted">We start with your estimated list-price bill and subtract each eligible saving once. These are monthly USD estimates.</p><dl>
+    <section data-scroll-reveal className="results-card savings-ledger" aria-labelledby="ledger-heading"><h3 id="ledger-heading">How your savings are calculated</h3><p className="muted">We start with your estimated list-price bill and subtract each eligible saving once. These are monthly USD estimates.</p><dl>
       <div><dt>Current estimated spend</dt><dd>{usd(estimate.currentMonthlyCostUsd)}</dd></div>
       {ledger.map(([label, amount]) => <div key={label}><dt>{label}</dt><dd className={amount > 0 ? 'saving-value' : ''}>{amount > 0 ? '−' : ''}{usd(amount)}</dd></div>)}
       <div className="ledger-total"><dt>Self-serve optimized spend</dt><dd>{usd(estimate.monthlyCostBeforeCommitmentUsd)}</dd></div><div className="saving-value"><dt>Independent savings</dt><dd>{usd(independent)}</dd></div>
@@ -44,7 +44,7 @@ export default function ResultsBreakdown({ estimate, workloadLines }: { estimate
     {estimate.lines.map((line, index) => {
       const workload = workloadLines?.[index];
       const recommendation = line.recommendation;
-      return <article key={line.id} className="results-card line-result">
+      return <article data-scroll-reveal key={line.id} className="results-card line-result">
         <div className="recommendation-summary"><p className="muted">Workload line {index + 1}{workload ? ` · ${workload.taskType.replaceAll('-', ' ')}` : ''}</p>
           <div className="current-model"><span>{line.currentModel.name} · {line.currentModel.provider}</span><ModelRating tier={line.currentModel.qualityTier} /></div>
           <div className="option-heading"><h4>{recommendation.kind !== 'keep' && <span aria-hidden="true">→ </span>}{recommendationText(recommendation)}</h4>{recommendation.kind !== 'keep' && <ModelRating tier={recommendation.kind === 'downgrade' ? recommendation.model.qualityTier : recommendation.easyRequestModel.qualityTier} />}</div>
@@ -62,7 +62,7 @@ export default function ResultsBreakdown({ estimate, workloadLines }: { estimate
         </div>
       </article>;
     })}<p className="muted">Quality tiers are provisional estimates. Evaluate representative prompts before switching. <Link className="share-link" href="/pricing" prefetch={false}>Pricing sources</Link></p></section>
-    <div className="dashboard-charts"><SavingsChart savings={savings} /><section className="results-card honest-take"><h3>Honest take</h3><p>{independent < 50 ? 'Estimated independent savings are under $50 per month. Large changes may offer limited value for this workload.' : 'There is a meaningful estimated savings opportunity. Confirm model quality, cache eligibility and batch suitability before making changes.'}</p><h4>Live model comparisons</h4><p className="muted">Live prompt testing requires provider access and is currently unavailable. Compare estimated costs, quality tiers and trade-offs above.</p></section></div>
-    <details className="results-card"><summary>Calculation assumptions</summary><ul className="assumptions"><li>Baseline uses published standard prices and supplied billable token counts.</li><li>Replacement and routing are alternative plans. Routing assumes {assumptions.easyRequestShare * 100}% easy requests can be identified.</li><li>Caching assumes one write per {assumptions.cachedRequestsPerWrite} requests, subject to provider limits.</li><li>The optional commitment reduces the remaining provider bill by {assumptions.committedCapacityDiscount * 100}%.</li><li>Evaluate quality and latency on representative traffic before switching.</li></ul></details>
+    <div data-scroll-reveal className="dashboard-charts"><SavingsChart savings={savings} /><section className="results-card honest-take"><h3>Honest take</h3><p>{independent < 50 ? 'Estimated independent savings are under $50 per month. Large changes may offer limited value for this workload.' : 'There is a meaningful estimated savings opportunity. Confirm model quality, cache eligibility and batch suitability before making changes.'}</p><h4>Live model comparisons</h4><p className="muted">Live prompt testing requires provider access and is currently unavailable. Compare estimated costs, quality tiers and trade-offs above.</p></section></div>
+    <details data-scroll-reveal className="results-card"><summary>Calculation assumptions</summary><ul className="assumptions"><li>Baseline uses published standard prices and supplied billable token counts.</li><li>Replacement and routing are alternative plans. Routing assumes {assumptions.easyRequestShare * 100}% easy requests can be identified.</li><li>Caching assumes one write per {assumptions.cachedRequestsPerWrite} requests, subject to provider limits.</li><li>The optional commitment reduces the remaining provider bill by {assumptions.committedCapacityDiscount * 100}%.</li><li>Evaluate quality and latency on representative traffic before switching.</li></ul></details>
   </section>;
 }

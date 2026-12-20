@@ -1,12 +1,17 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
-export default function LandingReveal() {
+const selector = '[data-scroll-reveal], .site-footer';
+
+export default function ScrollReveal() {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const sections = document.querySelectorAll('.landing-main [data-scroll-reveal], .landing-main .site-footer');
+    const observed = new WeakSet<Element>();
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -15,9 +20,28 @@ export default function LandingReveal() {
       }
     }, { rootMargin: '0px 0px -32px 0px', threshold: 0 });
 
-    sections.forEach(section => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+    function observe(element: Element) {
+      if (observed.has(element) || element.classList.contains('scroll-revealed')) return;
+      observed.add(element);
+      observer.observe(element);
+    }
+
+    function observeTree(element: Element) {
+      if (element.matches(selector)) observe(element);
+      element.querySelectorAll(selector).forEach(observe);
+    }
+
+    document.querySelectorAll('main').forEach(observeTree);
+    const changes = new MutationObserver(records => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node instanceof Element && node.closest('main')) observeTree(node);
+        }
+      }
+    });
+    changes.observe(document.body, { childList: true, subtree: true });
+    return () => { changes.disconnect(); observer.disconnect(); };
+  }, [pathname]);
 
   return null;
 }

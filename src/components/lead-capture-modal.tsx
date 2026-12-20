@@ -93,7 +93,7 @@ function CaptureDialog({ purpose, lines, onClose }: { purpose: LeadPurpose; line
 export default function LeadCapture({ lines, estimate }: { lines: WorkloadLine[]; estimate: WorkloadEstimate }) {
   const [purpose, setPurpose] = useState<LeadPurpose | null>(null);
   const [savingReport, setSavingReport] = useState(false);
-  return <section className="results-card" aria-label="Save and share">
+  return <section data-scroll-reveal className="results-card" aria-label="Save and share">
     <h3>Save this report</h3>
     <p>Save a shareable report link and receive it by email when delivery is available.</p>
     <div hidden={Boolean(purpose)}><CaptureForm purpose="report_email" lines={lines} onBusyChange={setSavingReport} /></div>

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import './globals.css';
+import ScrollReveal from '@/components/landing-reveal';
 
 export const metadata = {
   title: 'BurnRate by Meterline · Understand and reduce your AI costs',
@@ -7,5 +8,5 @@ export const metadata = {
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body>{children}<ScrollReveal /></body></html>;
 }

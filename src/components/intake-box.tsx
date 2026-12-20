@@ -35,7 +35,7 @@ export default function IntakeBox({ onExtract }: { onExtract: (data: IntakeWorkl
       setBusy(false);
     }
   }
-  return <form className="intake" onSubmit={submit}>
+  return <form data-scroll-reveal className="intake" onSubmit={submit}>
     <label htmlFor="description">Describe your workload</label>
     <textarea id="description" maxLength={4000} value={description} onChange={e => setDescription(e.target.value)}
       placeholder="We run a support bot on GPT models, about 40k chats a month, with a long shared system prompt." />
