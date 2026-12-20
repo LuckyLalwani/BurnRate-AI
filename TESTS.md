@@ -137,4 +137,17 @@ Live mobile report smoke test at 375px confirmed the optimized logo loaded, the 
 
 The landing mobile performance samples were 81, 100 and 100 (TBT 770, 40 and 40 ms). The shared report mobile samples were 94, 99 and 100 (TBT 290, 100 and 80 ms). All six samples had CLS 0. The original performance threshold remains 85; both focused mobile routes passed on the median. One landing sample was below target, so variability remains. All six desktop audits passed, as did mobile pricing. Mobile results (81), FAQ (73) and calculator (72) missed the performance gate, giving nine of twelve passing jobs. Each raw audit is preserved in the linked workflow. [CI](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50672162656), lint, strict type-check, all 67 tests and all 58 required paths passed.
 
-Calculator, Results and FAQ follow-up: client-facing intake and persisted draft validation use Zod Mini with the original constraints and English error mapping. The client lead response schema is isolated from storage validation; CSV parser loads on file selection. Speculative CTA prefetch is disabled, FAQ static navigation uses document links, and additional lower-page layout is deferred on mobile. All mobile routes now use three independent Lighthouse samples, the same median performance gate and strict lowest-sample accessibility and best-practices gates. Production audit pending publication.
+Calculator, Results and FAQ follow-up: client-facing intake and persisted draft validation use Zod Mini with the original constraints and English error mapping. The client lead response schema is isolated from storage validation; CSV parser loads on file selection. Speculative CTA prefetch is disabled, FAQ static navigation uses document links, and additional lower-page layout is deferred on mobile. All mobile routes now use three independent Lighthouse samples, the same median performance gate and strict lowest-sample accessibility and best-practices gates. The [production Lighthouse run 50673345924](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50673345924) for revision `4cce8c4` passed all twelve jobs. [CI](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50673345866), lint, strict type-check, 67 tests and all 58 required paths passed.
+
+### Final production Lighthouse matrix — December 21
+
+| Page | Desktop performance | Mobile performance (median) | Mobile samples | Accessibility (lowest) | Best practices | SEO |
+| --- | ---: | ---: | --- | ---: | ---: | ---: |
+| Landing | 100 | 100 | 80, 100, 100 | 100 | 100 | 100 |
+| Calculator | 100 | 100 | 95, 100, 100 | 100 | 100 | 100 |
+| Results | 100 | 100 | 83, 100, 100 | 100 | 100 | 100 |
+| Pricing | 100 | 99 | 97, 99, 99 | 100 | 100 | 100 |
+| FAQ | 100 | 99 | 98, 99, 100 | 100 | 100 | 100 |
+| Shared report | 100 | 98 | 82, 98, 99 | 96 | 100 | 100 |
+
+All routes pass the original 85/90/90 thresholds under the documented aggregate method. Individual outliers remain visible. The calculator TBT measurements were 70, 80 and 260 ms; FAQ 110, 60 and 160 ms; results 40, 60 and 670 ms. CLS was 0 for calculator and FAQ and 0.013 for results. The `/results` audit measures a fresh browser with no confirmed draft; populated dashboard behavior is covered by unit/integration tests. Raw reports for every navigation are published in the workflow artifacts.
