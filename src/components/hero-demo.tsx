@@ -20,7 +20,6 @@ export default function HeroDemo({ initialEstimate }: { initialEstimate: Workloa
   const [line, setLine] = useState<WorkloadLine>(sampleWorkload);
   const [substitution, setSubstitution] = useState(true);
   const [routing, setRouting] = useState(true);
-  const [engaged, setEngaged] = useState(false);
   const [transfer, setTransfer] = useState('');
   const [transferring, setTransferring] = useState(false);
   const [engine, setEngine] = useState<{ calculate: typeof import('@/lib/cost-engine/calculate')['calculateWorkload']; catalog: readonly CatalogModel[] } | null>(null);
@@ -50,7 +49,7 @@ export default function HeroDemo({ initialEstimate }: { initialEstimate: Workloa
     } catch { setLoadError(true); }
     finally { loadingEngine.current = false; }
   }
-  function selectTab(next: Tab) { setTab(next); setEngaged(true); if (next !== 'Overview') void loadEngine(); }
+  function selectTab(next: Tab) { setTab(next); if (next !== 'Overview') void loadEngine(); }
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const shift = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0;
     if (!shift && event.key !== 'Home' && event.key !== 'End') return;
@@ -76,7 +75,7 @@ export default function HeroDemo({ initialEstimate }: { initialEstimate: Workloa
   function numberInput(key: 'requestsPerMonth' | 'averageInputTokensPerRequest' | 'averageOutputTokensPerRequest', label: string) {
     return <label>{label}<input type="number" min="0" step="1" value={line[key]} onChange={event => update({ [key]: Number(event.target.value) })} /></label>;
   }
-  return <div className="hero-stage"><div className={`hero-details demo-screen${engaged ? ' demo-engaged' : ''}`} aria-label="Interactive workload example">
+  return <div className="hero-stage"><div className="hero-details demo-screen" aria-label="Interactive workload example">
     <aside className="preview-sidebar"><strong>BurnRate</strong><div role="tablist" aria-label="Product demo views">{tabs.map((name, index) => <button key={name} ref={element => { tabRefs.current[index] = element; }} id={`demo-tab-${index}`} role="tab" type="button" aria-selected={tab === name} aria-controls="demo-panel" tabIndex={tab === name ? 0 : -1} className={tab === name ? 'selected' : ''} onClick={() => selectTab(name)} onKeyDown={event => navigateTabs(event, index)}>{name}</button>)}</div></aside>
     <div className="preview-body" role="tabpanel" id="demo-panel" aria-labelledby={`demo-tab-${tabs.indexOf(tab)}`} tabIndex={0}>
       <h2>{tab === 'Overview' ? 'Cost overview' : tab === 'Workloads' ? 'Sample workload' : tab === 'Models' ? 'Compare models' : 'Optimization assumptions'}</h2>
