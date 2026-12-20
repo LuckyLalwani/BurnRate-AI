@@ -35,3 +35,5 @@ The central OpenAI table now agrees with the model pages on the 1.5× long-conte
 Use CSS color-scheme and semantic light-dark tokens for system appearance. A saved explicit selection is applied before paint, with native accessible controls in desktop navigation and the mobile menu. Use the supplied transparent logo for the header, footer and updated favicon; invert the monochrome mark for light backgrounds.
 
 Contrast follow-up: use stronger neutral field boundaries for secondary actions, model controls, theme selectors and mobile menu. The selected preview tab also receives a contrasting inset border. Decorative card dividers retain their subtle appearance.
+
+Apply explicit theme foreground and background atomically by temporarily suppressing CSS transitions, then restore ordinary hover and feedback transitions.

@@ -232,3 +232,7 @@ All twelve jobs passed the established aggregate thresholds. Individual low-perf
 
 ### Contrast follow-up — December 21
 Measured palette pairs using WCAG relative luminance: muted text against interactive surfaces 5.80:1 (light) and 6.09:1 (dark); control borders against interactive surfaces 3.60:1 and 3.52:1; positive text against its tinted surface 6.23:1 and 9.68:1; error text against secondary surfaces 6.34:1 and 8.64:1. Strengthened outline and placeholder states in both themes.
+
+The existing appearance-control regression also checks that the temporary no-transition marker is cleared, preventing a low-contrast intermediate state during explicit theme changes.
+
+The [production contrast audit](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50684334431) for 91f0969 passed all twelve desktop/mobile jobs, and [CI](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50684334359) passed. Browser screenshots were captured from this deployed revision with actual confirmed workload and saved public report.

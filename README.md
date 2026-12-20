@@ -12,9 +12,11 @@ Appearance follows the system setting by default. Choose Light, Dark or System i
 
 [Demo video (48-second screenshot walkthrough)](https://github.com/LuckyLalwani/BurnRate-AI/blob/main/docs/demo.mp4) · [Download MP4](https://raw.githubusercontent.com/LuckyLalwani/BurnRate-AI/main/docs/demo.mp4)
 
-Screenshots captured from the deployed product on 2026-12-21, using an illustrative workload and the then-live December 16 snapshot. The later December 21 rate correction affects long OpenAI contexts only.
+Screenshots refreshed on 2026-12-21 with the current logo, contrast improvements and both appearances. Calculator and results use the illustrative workload with the December 21 pricing snapshot. The saved public report retains its original December 16 snapshot. The earlier walkthrough video predates the appearance refresh.
 
-![Landing page](docs/screenshots/landing.jpg)
+![Landing page — dark appearance](docs/screenshots/landing.jpg)
+
+![Landing page — light appearance](docs/screenshots/landing-light.jpg)
 
 ![Calculator and workload inputs](docs/screenshots/workload-fields.jpg)
 
@@ -22,7 +24,7 @@ Screenshots captured from the deployed product on 2026-12-21, using an illustrat
 
 ![Public shareable report](docs/screenshots/shared-report.jpg)
 
-[Mobile landing screenshot](docs/screenshots/mobile-landing.jpg) · [Lead capture screenshot](docs/screenshots/lead-capture.jpg)
+[Mobile dark appearance](docs/screenshots/mobile-landing.jpg) · [Mobile light appearance](docs/screenshots/mobile-landing-light.jpg) · [Light public report](docs/screenshots/shared-report-light.jpg) · [Lead capture screenshot](docs/screenshots/lead-capture.jpg)
 
 ## Quick Start
 

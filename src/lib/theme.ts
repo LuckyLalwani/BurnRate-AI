@@ -5,9 +5,16 @@ export function normalizeTheme(value: unknown): ThemePreference {
   return value === 'light' || value === 'dark' ? value : 'system';
 }
 
+let transitionReset: ReturnType<typeof setTimeout>;
+
 export function applyTheme(theme: ThemePreference) {
-  if (theme === 'system') delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = theme;
+  const root = document.documentElement;
+  // Change foreground and background together so theme switches never cross-fade through low contrast.
+  root.dataset.themeChanging = '';
+  if (theme === 'system') delete root.dataset.theme;
+  else root.dataset.theme = theme;
+  clearTimeout(transitionReset);
+  transitionReset = setTimeout(() => { delete root.dataset.themeChanging; }, 100);
 }
 
 // Apply an explicit saved preference before the first paint. System mode is CSS-driven.

@@ -667,3 +667,4 @@ button, .header-cta, .hero-action, .hero-secondary { min-height: 34px; font-size
 .hero-secondary, .demo-model, .demo-transfer-button, .mobile-navigation summary { border-color: var(--field-border); }
 textarea::placeholder, input::placeholder { color: var(--muted); opacity: 1; }
 .demo-screen [role='tab'].selected { box-shadow: inset 0 0 0 1px var(--field-border); }
+:root[data-theme-changing], :root[data-theme-changing] * { transition-property: none !important; }
