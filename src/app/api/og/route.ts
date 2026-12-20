@@ -12,7 +12,7 @@ export async function GET(request: Request) {
     if (!report) return new Response('Report not found', { status: 404 });
     const amount = usd(report.estimate.annualSavingsUsd);
     return new ImageResponse(h('div', { style: {
-      display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#0b0b0f',
+      display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#08090a',
       color: '#f7f7f8', width: '100%', height: '100%', padding: 64, fontSize: 36,
     } },
     h('div', { style: { color: '#d4d4d4', fontSize: 34 } }, 'BurnRate by Meterline'),
