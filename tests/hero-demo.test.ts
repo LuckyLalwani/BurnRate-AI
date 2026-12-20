@@ -14,11 +14,11 @@ afterEach(() => { cleanup(); localStorage.clear(); push.mockClear(); });
 const clickTab = (name: string) => fireEvent.click(screen.getByRole('tab', { name }));
 const panel = () => within(screen.getByRole('tabpanel'));
 
-test('demo shares workload, models and assumption state and recalculates through the engine', () => {
-  render(createElement(HeroDemo));
+test('demo shares workload, models and assumption state and recalculates through the engine', async () => {
+  render(createElement(HeroDemo, { initialEstimate: calculateWorkload({ lines: [sampleWorkload] }) }));
   expect(panel().getByText('$1,250.00')).toBeTruthy();
   clickTab('Workloads');
-  fireEvent.change(panel().getByLabelText('Monthly requests'), { target: { value: '250000' } });
+  fireEvent.change(await panel().findByLabelText('Monthly requests'), { target: { value: '250000' } });
   clickTab('Overview');
   expect(panel().getByText('$2,500.00')).toBeTruthy();
   clickTab('Assumptions');
@@ -35,7 +35,7 @@ test('demo shares workload, models and assumption state and recalculates through
 });
 
 test('demo tabs support keyboard navigation and preserve focus', () => {
-  render(createElement(HeroDemo));
+  render(createElement(HeroDemo, { initialEstimate: calculateWorkload({ lines: [sampleWorkload] }) }));
   const overview = screen.getByRole('tab', { name: 'Overview' });
   overview.focus();
   fireEvent.keyDown(overview, { key: 'ArrowRight' });
@@ -49,9 +49,9 @@ test('demo tabs support keyboard navigation and preserve focus', () => {
 test('demo transfers a configured sample into calculator without replacing existing drafts', async () => {
   const existing = newLine();
   localStorage.setItem(storageKey, JSON.stringify([existing]));
-  render(createElement(HeroDemo));
+  render(createElement(HeroDemo, { initialEstimate: calculateWorkload({ lines: [sampleWorkload] }) }));
   clickTab('Workloads');
-  fireEvent.change(panel().getByLabelText('Monthly requests'), { target: { value: '10000' } });
+  fireEvent.change(await panel().findByLabelText('Monthly requests'), { target: { value: '10000' } });
   fireEvent.click(panel().getByRole('button', { name: /Analyse my own workload/ }));
   await waitFor(() => expect(push).toHaveBeenCalledWith('/calculator'));
   const saved = JSON.parse(localStorage.getItem(storageKey)!);

@@ -2,8 +2,8 @@
 
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { calculateWorkload } from '@/lib/cost-engine/calculate';
-import { MODEL_CATALOG } from '@/lib/cost-engine/pricing';
+import type { WorkloadEstimate } from '@/lib/cost-engine/calculate';
+import type { CatalogModel } from '@/lib/cost-engine/pricing';
 import { sampleWorkload } from '@/lib/sample-workload';
 import { QUALITY_REQUIREMENTS, TASK_TYPES, type WorkloadLine } from '@/types/workload';
 import { usd } from './savings-chart';
@@ -14,7 +14,7 @@ const qualityLabels = { 'must-stay-frontier': 'Must stay frontier', 'good-enough
 const taskLabels = { chat: 'Chat / assistant', 'classification-extraction': 'Classification / extraction', summarisation: 'Summarisation', 'code-generation': 'Code generation', 'rag-qa': 'RAG / Q&A', 'agentic-multi-step': 'Agentic / multi-step' };
 const modelKey = (provider: string, modelId: string) => `${provider}:${modelId}`;
 
-export default function HeroDemo() {
+export default function HeroDemo({ initialEstimate }: { initialEstimate: WorkloadEstimate }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>('Overview');
   const [line, setLine] = useState<WorkloadLine>(sampleWorkload);
@@ -23,11 +23,15 @@ export default function HeroDemo() {
   const [engaged, setEngaged] = useState(false);
   const [transfer, setTransfer] = useState('');
   const [transferring, setTransferring] = useState(false);
+  const [engine, setEngine] = useState<{ calculate: typeof import('@/lib/cost-engine/calculate')['calculateWorkload']; catalog: readonly CatalogModel[] } | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const loadingEngine = useRef(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const estimate = useMemo(() => {
-    try { return calculateWorkload({ lines: [line] }, { modelSubstitution: substitution, routing }); }
+    if (!engine) return initialEstimate;
+    try { return engine.calculate({ lines: [line] }, { modelSubstitution: substitution, routing }); }
     catch { return null; }
-  }, [line, substitution, routing]);
+  }, [engine, initialEstimate, line, substitution, routing]);
   const current = estimate?.currentMonthlyCostUsd ?? 0;
   const optimized = estimate?.monthlyCostBeforeCommitmentUsd ?? 0;
   const savings = estimate?.monthlySavingsBeforeCommitmentUsd ?? 0;
@@ -36,7 +40,17 @@ export default function HeroDemo() {
   const active = estimate?.monthlySavingsByLeverUsd;
   const methods = [active?.downgrade ? 'Model choice' : '', active?.routing ? 'Routing' : '', active?.batch ? 'Batch' : '', active?.caching ? 'Caching' : ''].filter(Boolean);
   function update(patch: Partial<WorkloadLine>) { setLine(current => ({ ...current, ...patch })); }
-  function selectTab(next: Tab) { setTab(next); setEngaged(true); }
+  async function loadEngine() {
+    if (engine || loadingEngine.current) return;
+    loadingEngine.current = true;
+    setLoadError(false);
+    try {
+      const [cost, pricing] = await Promise.all([import('@/lib/cost-engine/calculate'), import('@/lib/cost-engine/pricing')]);
+      setEngine({ calculate: cost.calculateWorkload, catalog: pricing.MODEL_CATALOG });
+    } catch { setLoadError(true); }
+    finally { loadingEngine.current = false; }
+  }
+  function selectTab(next: Tab) { setTab(next); setEngaged(true); if (next !== 'Overview') void loadEngine(); }
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const shift = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0;
     if (!shift && event.key !== 'Home' && event.key !== 'End') return;
@@ -67,9 +81,10 @@ export default function HeroDemo() {
     <div className="preview-body" role="tabpanel" id="demo-panel" aria-labelledby={`demo-tab-${tabs.indexOf(tab)}`} tabIndex={0}>
       <h2>{tab === 'Overview' ? 'Cost overview' : tab === 'Workloads' ? 'Sample workload' : tab === 'Models' ? 'Compare models' : 'Optimization assumptions'}</h2>
       {tab === 'Overview' && <div className="preview-panel"><p className="preview-label">Estimated monthly savings</p><div className="preview-total" aria-live="polite" aria-atomic="true"><strong className="demo-number" key={savings}>{estimate ? usd(savings) : '—'}</strong> <span>/mo</span></div><p className="muted">{line.requestsPerMonth.toLocaleString('en-US')} monthly requests · before commitment</p><div className="preview-chart"><div className="preview-row"><span>Current spend</span><strong>{estimate ? usd(current) : '—'}</strong></div><div className="preview-track"><div className="preview-fill current" style={{ width: current > 0 ? '100%' : '0%' }} /></div><div className="preview-row"><span>Optimized estimate</span><strong>{estimate ? usd(optimized) : '—'}</strong></div><div className="preview-track"><div className="preview-fill optimized" style={{ width: `${width}%` }} /></div></div><div className="preview-bottom"><span>{methods.join(' · ') || 'No eligible savings levers'}</span><strong>−{percent}%</strong></div></div>}
-      {tab === 'Workloads' && <div className="demo-fields">{numberInput('requestsPerMonth', 'Monthly requests')}{numberInput('averageInputTokensPerRequest', 'Avg. input tokens')}{numberInput('averageOutputTokensPerRequest', 'Avg. output tokens')}<label>Workload category<select value={line.taskType} onChange={event => update({ taskType: event.target.value as WorkloadLine['taskType'] })}>{TASK_TYPES.map(task => <option key={task} value={task}>{taskLabels[task]}</option>)}</select></label><label>Required quality<select value={line.qualityRequirement} onChange={event => update({ qualityRequirement: event.target.value as WorkloadLine['qualityRequirement'] })}>{QUALITY_REQUIREMENTS.map(quality => <option key={quality} value={quality}>{qualityLabels[quality]}</option>)}</select></label></div>}
-      {tab === 'Models' && <div className="demo-models"><label>Current model<select value={modelKey(line.model.provider, line.model.modelId)} onChange={event => { const model = MODEL_CATALOG.find(item => modelKey(item.provider, item.modelId) === event.target.value); if (model) update({ model: { provider: model.provider, modelId: model.modelId } }); }}>{MODEL_CATALOG.map(model => <option key={modelKey(model.provider, model.modelId)} value={modelKey(model.provider, model.modelId)}>{model.name}</option>)}</select></label><p className="muted">Quality-eligible alternatives before commitment. Select one to compare it as your current model.</p>{estimate?.lines[0].modelOptions.map(option => <button className="demo-model" type="button" key={modelKey(option.provider, option.modelId)} onClick={() => update({ model: { provider: option.provider, modelId: option.modelId } })}><span><strong>{option.name}</strong><small>{option.qualityTier} tier · {usd(Math.max(0, current - option.monthlyCostBeforeCommitmentUsd))}/mo potential savings</small></span><strong>{usd(option.monthlyCostBeforeCommitmentUsd)}/mo</strong></button>)}{estimate?.lines[0].modelOptions.length === 0 && <p className="muted">No catalog model matches this quality and token volume.</p>}</div>}
-      {tab === 'Assumptions' && <div className="demo-assumptions"><label>Repeated prompt prefix <strong>{Math.round(line.repeatedPrefixShare * 100)}%</strong><input aria-label="Demo repeated prefix" type="range" min="0" max="1" step="0.01" value={line.repeatedPrefixShare} onChange={event => update({ repeatedPrefixShare: Number(event.target.value) })} /></label><label>Batchable requests <strong>{Math.round(line.batchEligibleShare * 100)}%</strong><input aria-label="Demo batchable requests" type="range" min="0" max="1" step="0.01" value={line.batchEligibleShare} onChange={event => update({ batchEligibleShare: Number(event.target.value) })} /></label><label className="demo-switch"><input type="checkbox" checked={substitution} onChange={event => setSubstitution(event.target.checked)} />Allow model substitution</label><label className="demo-switch"><input type="checkbox" checked={routing} onChange={event => setRouting(event.target.checked)} />Allow smart routing</label><p className="muted">Caching depends on provider minimum prefix lengths. Routing assumes 30% easy requests and is unavailable for frontier-only or complex tasks. The full calculator evaluates both model strategies.</p></div>}
+      {tab !== 'Overview' && !engine && (loadError ? <button type="button" onClick={() => void loadEngine()}>Try loading the demo again</button> : <p role="status">Loading interactive controls…</p>)}
+      {tab === 'Workloads' && engine && <div className="demo-fields">{numberInput('requestsPerMonth', 'Monthly requests')}{numberInput('averageInputTokensPerRequest', 'Avg. input tokens')}{numberInput('averageOutputTokensPerRequest', 'Avg. output tokens')}<label>Workload category<select value={line.taskType} onChange={event => update({ taskType: event.target.value as WorkloadLine['taskType'] })}>{TASK_TYPES.map(task => <option key={task} value={task}>{taskLabels[task]}</option>)}</select></label><label>Required quality<select value={line.qualityRequirement} onChange={event => update({ qualityRequirement: event.target.value as WorkloadLine['qualityRequirement'] })}>{QUALITY_REQUIREMENTS.map(quality => <option key={quality} value={quality}>{qualityLabels[quality]}</option>)}</select></label></div>}
+      {tab === 'Models' && engine && <div className="demo-models"><label>Current model<select value={modelKey(line.model.provider, line.model.modelId)} onChange={event => { const model = engine.catalog.find(item => modelKey(item.provider, item.modelId) === event.target.value); if (model) update({ model: { provider: model.provider, modelId: model.modelId } }); }}>{engine.catalog.map(model => <option key={modelKey(model.provider, model.modelId)} value={modelKey(model.provider, model.modelId)}>{model.name}</option>)}</select></label><p className="muted">Quality-eligible alternatives before commitment. Select one to compare it as your current model.</p>{estimate?.lines[0].modelOptions.map(option => <button className="demo-model" type="button" key={modelKey(option.provider, option.modelId)} onClick={() => update({ model: { provider: option.provider, modelId: option.modelId } })}><span><strong>{option.name}</strong><small>{option.qualityTier} tier · {usd(Math.max(0, current - option.monthlyCostBeforeCommitmentUsd))}/mo potential savings</small></span><strong>{usd(option.monthlyCostBeforeCommitmentUsd)}/mo</strong></button>)}{estimate?.lines[0].modelOptions.length === 0 && <p className="muted">No catalog model matches this quality and token volume.</p>}</div>}
+      {tab === 'Assumptions' && engine && <div className="demo-assumptions"><label>Repeated prompt prefix <strong>{Math.round(line.repeatedPrefixShare * 100)}%</strong><input aria-label="Demo repeated prefix" type="range" min="0" max="1" step="0.01" value={line.repeatedPrefixShare} onChange={event => update({ repeatedPrefixShare: Number(event.target.value) })} /></label><label>Batchable requests <strong>{Math.round(line.batchEligibleShare * 100)}%</strong><input aria-label="Demo batchable requests" type="range" min="0" max="1" step="0.01" value={line.batchEligibleShare} onChange={event => update({ batchEligibleShare: Number(event.target.value) })} /></label><label className="demo-switch"><input type="checkbox" checked={substitution} onChange={event => setSubstitution(event.target.checked)} />Allow model substitution</label><label className="demo-switch"><input type="checkbox" checked={routing} onChange={event => setRouting(event.target.checked)} />Allow smart routing</label><p className="muted">Caching depends on provider minimum prefix lengths. Routing assumes 30% easy requests and is unavailable for frontier-only or complex tasks. The full calculator evaluates both model strategies.</p></div>}
       {!estimate && <p role="alert">Enter non-negative usage within the selected model’s token limits.</p>}
       {tab !== 'Overview' && estimate && <p className="demo-result" aria-live="polite">Estimated savings <strong>{usd(savings)}/mo</strong></p>}
       <div className="demo-transfer"><button type="button" className="demo-transfer-button" disabled={!estimate || transferring} onClick={transferWorkload}>{transferring ? 'Opening calculator…' : 'Analyse my own workload →'}</button>{transfer && <p role="status">{transfer}</p>}</div>
