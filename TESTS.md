@@ -229,3 +229,6 @@ Revision `baa91fc` deployed successfully. At 1440×900 and 390×844, the supplie
 | Shared report | 100 | 98 | 76, 98, 100 | 96 | 100 | 100 |
 
 All twelve jobs passed the established aggregate thresholds. Individual low-performance outliers are retained above. Lighthouse used fresh browser system appearance; explicit theme switching was verified separately.
+
+### Contrast follow-up — December 21
+Measured palette pairs using WCAG relative luminance: muted text against interactive surfaces 5.80:1 (light) and 6.09:1 (dark); control borders against interactive surfaces 3.60:1 and 3.52:1; positive text against its tinted surface 6.23:1 and 9.68:1; error text against secondary surfaces 6.34:1 and 8.64:1. Strengthened outline and placeholder states in both themes.
