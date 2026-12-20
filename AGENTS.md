@@ -27,3 +27,5 @@ Run the checks in WORKFLOW.md. Price changes require dated official citations, t
 Target WCAG 2.2 AA. Test visible focus, keyboard-only completion, descriptive form labels, associated errors, contrast, reflow, and modal focus restoration. Provide a textual equivalent of the savings chart. Validate mobile Lighthouse on the deployed URL with Performance ≥85, Accessibility ≥90 and Best Practices ≥90. Record results and manual findings.
 
 Before release, verify the production build, manual fallback with AI disabled, budget exhaustion under concurrency, IP limits, private lead isolation, email delivery, report links and OG previews. Record rollback steps and observe service errors without logging raw prompts, credentials or lead addresses.
+
+Submission evidence must be traceable to actual dated work, verified test results, official pricing and genuine customer notes. Record missing evidence and credential limitations in the relevant Markdown files before publication.

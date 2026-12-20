@@ -27,3 +27,6 @@ Record later revisions with the evidence that changed the decision, affected int
 ## Mobile performance, 2026-12-21
 
 Use the existing Zod Mini entry point for shared client validation, preserving refinements and English error messages. Keep server report persistence schemas out of the results client bundle. Regression tests exercise schema and draft compatibility and report capture. CSV parsing loads when a file is selected.
+
+## Submission pricing review, 2026-12-21
+The central OpenAI table now agrees with the model pages on the 1.5× long-context output multiplier. Updated the three affected catalog entries, the snapshot date and the independent spend-guard expectations. Historic public report amounts remain stored and reproducible.

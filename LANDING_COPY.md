@@ -37,3 +37,6 @@ Yes. Add multiple lines and confirm each one to calculate combined savings acros
 ### What does the committed capacity discount mean?
 
 The calculator models an illustrative 20% discount on the remaining provider bill, and also shows the amount before that assumption.
+
+## Live illustrative proof
+Example from the actual engine: USD 2,000 monthly baseline, USD 750 self-serve optimized cost and USD 1,250 potential monthly savings, using a sample 125,000-request workload. This is an illustrative calculation, not a customer testimonial. The mobile and desktop versions use the same values.

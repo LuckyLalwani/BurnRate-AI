@@ -4,11 +4,23 @@ BurnRate by Meterline helps engineers and founders estimate how much they could 
 
 ## Deployed URL
 
-[BurnRate by Meterline](https://burn-rate-ai.vercel.app/) — Vercel production deployment verified HTTP 200 on 2026-12-19.
+[BurnRate by Meterline](https://burn-rate-ai.vercel.app/) — Vercel production deployment verified HTTP 200 on 2026-12-21. [Sample public report](https://burn-rate-ai.vercel.app/report/0faa1d74-a1d7-486b-8e4a-21fcbb5618f0).
 
 ## Screenshots and Demo Video
 
-<!-- Add at least three screenshots and link to the demo video. -->
+[Demo video (48-second screenshot walkthrough)](https://github.com/LuckyLalwani/BurnRate-AI/blob/main/docs/demo.mp4) · [Download MP4](https://raw.githubusercontent.com/LuckyLalwani/BurnRate-AI/main/docs/demo.mp4)
+
+Screenshots captured from the deployed product on 2026-12-21, using an illustrative workload and the then-live December 16 snapshot. The later December 21 rate correction affects long OpenAI contexts only.
+
+![Landing page](docs/screenshots/landing.jpg)
+
+![Calculator and workload inputs](docs/screenshots/workload-fields.jpg)
+
+![Results summary](docs/screenshots/results-summary.jpg)
+
+![Public shareable report](docs/screenshots/shared-report.jpg)
+
+[Mobile landing screenshot](docs/screenshots/mobile-landing.jpg) · [Lead capture screenshot](docs/screenshots/lead-capture.jpg)
 
 ## Quick Start
 
@@ -34,13 +46,13 @@ The dedicated `/calculator` page supports manual entry without credentials or AI
 
 ### Environment Variables
 
-All automated tests run without credentials. For live intake, set the server-side OpenAI key, pinned model and Upstash REST credentials in [.env.example](.env.example) via your local environment. Start Next.js with `npm run dev`.
+All automated tests run without credentials. For live intake, set the server-side OpenAI key, pinned model and Upstash REST credentials in [.env.example](.env.example) via your local environment. Start Next.js with `npm run dev` and open `http://localhost:3000`. Copy `.env.example` to `.env.local` and supply only the services you want to exercise. Manual calculations work with empty credentials.
 
 Send `POST /api/intake` with JSON such as `{"description":"Our support bot handles 40k chats a month."}`. Success returns `mode: "review"` and editable workload lines with inference markers. On a non-2xx response, read `mode: "manual"`, `reason` and `message` to present manual entry.
 
 ### Deploy
 
-Production uses a dedicated Neon PostgreSQL project. Vercel production builds initialize a fresh connected database from `supabase/schema.sql` under an advisory transaction lock. The initializer checks for all three required objects and stops on a partial schema. For other deployment environments, run the schema in the dedicated database SQL editor. The schema is portable PostgreSQL and conditionally grants Supabase-specific roles when present. Set `DATABASE_URL` as a sensitive Vercel variable using the Neon integration. For an existing Supabase database with the initial tables, apply the function and grants from the new schema in a transaction. Set APP_URL to the public deployment origin or use the Vercel-provided VERCEL_PROJECT_PRODUCTION_URL. Supply `DATABASE_URL` (or Supabase service-role credentials for the alternative adapter), Upstash credentials, Resend key and verified sender via server environment variables. Marketplace KV_REST_API_URL and KV_REST_API_TOKEN are accepted automatically. [Vercel system variables](https://vercel.com/docs/environment-variables/system-environment-variables) · [Supabase marketplace](https://supabase.com/docs/guides/integrations/vercel-marketplace) · [Upstash marketplace](https://upstash.com/docs/redis/howto/vercelintegration). Deploy to Vercel from the main branch. Verify an actual report email and share URL after deployment. Production currently uses the Resend test sender onboarding@resend.dev, which can deliver only to the account owner. A verified domain sender must be configured for arbitrary-recipient delivery. AI extraction requires the dedicated OpenAI key and pinned model. The automated [production Lighthouse workflow](.github/workflows/lighthouse.yml) audits the landing, calculator, pricing, FAQ and sample report on desktop and mobile. For a local production compilation on Windows use npm run build -- --webpack.
+Production uses a dedicated Neon PostgreSQL project. Vercel production builds initialize a fresh connected database from `supabase/schema.sql` under an advisory transaction lock. The initializer checks for all three required objects and stops on a partial schema. For other deployment environments, run the schema in the dedicated database SQL editor. The schema is portable PostgreSQL and conditionally grants Supabase-specific roles when present. Set `DATABASE_URL` as a sensitive Vercel variable using the Neon integration. For an existing Supabase database with the initial tables, apply the function and grants from the new schema in a transaction. Set APP_URL to the public deployment origin or use the Vercel-provided VERCEL_PROJECT_PRODUCTION_URL. Supply `DATABASE_URL` (or Supabase service-role credentials for the alternative adapter), Upstash credentials, Resend key and verified sender via server environment variables. Marketplace KV_REST_API_URL and KV_REST_API_TOKEN are accepted automatically. [Vercel system variables](https://vercel.com/docs/environment-variables/system-environment-variables) · [Supabase marketplace](https://supabase.com/docs/guides/integrations/vercel-marketplace) · [Upstash marketplace](https://upstash.com/docs/redis/howto/vercelintegration). Deploy to Vercel from the main branch. Verify an actual report email and share URL after deployment. Production currently uses the Resend test sender onboarding@resend.dev, which can deliver only to the account owner. A verified domain sender must be configured for arbitrary-recipient delivery. AI extraction requires the dedicated OpenAI key and pinned model. The automated [production Lighthouse workflow](.github/workflows/lighthouse.yml) audits landing, calculator, results, pricing, FAQ and the sample report on desktop and mobile. For a local production compilation on Windows use npm run build -- --webpack.
 
 ## Decisions
 
@@ -49,3 +61,11 @@ Production uses a dedicated Neon PostgreSQL project. Vercel production builds in
 3. Compare full replacement and partial routing as alternative plans so each request receives one model price.
 4. Count cache writes and evaluate batch eligibility per traffic stream so repeated prefixes receive the applicable discount.
 5. Report the pre-commitment bill separately so users can see the value attributable to the assumed Meterline contract. [Calculation details](ARCHITECTURE.md)
+
+## Submission verification
+
+- [Production Lighthouse](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50673345924): 12/12 jobs passed at the measured revision; all six desktop Performance scores were 100 and mobile medians ranged from 98 to 100.
+- [Automated tests](TESTS.md): 67 tests, strict type checking and lint. See the exact checks and public route verification.
+- [Assignment checklist](TESTS.md#assignment-verification): remaining manual requirements and known limitations.
+
+Current deployment supports manual, sample and CSV workflows. Live AI parsing requires a funded dedicated OpenAI key; Resend test delivery is restricted to the account owner until a sender domain is verified. Three genuine customer conversations and the fifth distinct commit date remain outstanding assignment requirements. DeepSeek currently offers only two distinct direct API models; the catalogue separately includes a hosted predecessor on Together. See [pricing sources](PRICING_SOURCES.md).

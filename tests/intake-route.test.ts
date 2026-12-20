@@ -82,7 +82,7 @@ test('holds reservations across concurrent provider failures until the UTC budge
   const replies = await Promise.all(Array.from({ length: 16 }, () => post()));
   expect(provider).toHaveBeenCalledTimes(9);
   expect(replies.filter(r => r.status === 429)).toHaveLength(7);
-  expect(Number(await store.hget('burnrate:intake:daily-spend:v1', 'spent'))).toBe(9 * 526200);
+  expect(Number(await store.hget('burnrate:intake:daily-spend:v1', 'spent'))).toBe(9 * 525900);
   await store.hincrby('burnrate:intake:daily-spend:v1', 'day', -1);
   expect((await post()).status).toBe(503);
   expect(provider).toHaveBeenCalledTimes(10);
@@ -105,5 +105,5 @@ test('returns manual fallback on timeout and retains the unconfirmed charge', as
   vi.spyOn(AbortSignal, 'timeout').mockReturnValue(AbortSignal.abort());
   provider.mockRejectedValueOnce(new DOMException('Timed out', 'TimeoutError'));
   expect((await (await post()).json()).reason).toBe('timeout');
-  expect(Number(await store.hget('burnrate:intake:daily-spend:v1', 'spent'))).toBe(526200);
+  expect(Number(await store.hget('burnrate:intake:daily-spend:v1', 'spent'))).toBe(525900);
 });

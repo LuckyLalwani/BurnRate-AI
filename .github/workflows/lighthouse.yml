@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/lighthouse.yml', 'src/app/**', 'src/components/**', 'src/asset/**']
+    paths: ['.github/workflows/lighthouse.yml', 'src/app/**', 'src/components/**', 'src/asset/**', 'src/lib/**', 'src/types/**', 'package.json', 'package-lock.json']
 
 permissions:
   contents: read

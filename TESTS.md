@@ -8,26 +8,33 @@ npm test
 
 ## Automated Test Inventory
 
-| File | Coverage | How to run |
+| File | Test case | How to run |
 | --- | --- | --- |
-| `tests/cost-engine.test.ts` | Baseline input and output costs | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Per-task quality filters and frontier routing exclusion | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Compatible batch and cache rates on the replacement model with independent writes | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Batch discounts apply to eligible traffic only | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Cache discounts apply only to standard traffic without a verified batch cache rate | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Cached standard can beat uncached batch for an eligible cohort | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Routing keeps the original model on the rest and applies batch once per traffic stream | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Cache write charges, prefix minimum, and single-use handling | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Two cold requests for direct DeepSeek common-prefix detection | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Commitment applied once after provider savings with a separate pre-commitment total | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Long-context rate thresholds and whole-request billing | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Model context limits filter replacement options | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Multi-line reconciliation, deterministic output, and zero usage | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Six billing providers and correct attribution of hosted pricing | `npm test -- tests/cost-engine.test.ts` |
-| `tests/cost-engine.test.ts` | Invalid counts, shares, and current-model context limits | `npm test -- tests/cost-engine.test.ts` |
-| `tests/intake-schema.test.ts` | Accepts valid structured lines with inferred-field markers | `npm test -- tests/intake-schema.test.ts` |
-| `tests/intake-schema.test.ts` | Rejects malformed lines and invalid counts or shares | `npm test -- tests/intake-schema.test.ts` |
-| `tests/intake-schema.test.ts` | Rejects unsupported model and provider combinations | `npm test -- tests/intake-schema.test.ts` |
+| `tests/calculator-entry.test.ts` | landing links to dedicated routes without loading the editor | `npm test -- tests/calculator-entry.test.ts` |
+| `tests/calculator-entry.test.ts` | dedicated calculator automatically restores a saved browser draft | `npm test -- tests/calculator-entry.test.ts` |
+| `tests/calculator-entry.test.ts` | pricing displays the free plan and each catalog model with its official source | `npm test -- tests/calculator-entry.test.ts` |
+| `tests/calculator-entry.test.ts` | FAQ provides privacy and accuracy answers on a dedicated page | `npm test -- tests/calculator-entry.test.ts` |
+| `tests/cost-engine.test.ts` | prices both input and output at the original standard rate for the baseline | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | filters full-model options by task and quality requirement | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | applies compatible batch and cache rates only after pricing the replacement model | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | prices only the eligible share at batch rates | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | caches only standard traffic when batch has no verified cache rate | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | keeps traffic on standard when its warm-cache price beats the batch list price | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | routes only the easy share, keeps the original model on the rest, and batches each stream once | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | counts cache writes and rejects short or single-use prefixes | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | charges two cold requests before taking a direct DeepSeek common-prefix discount | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | applies commitment once to the remaining bill and reports pre-commitment savings separately | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | uses the long-context rate for the entire request only above the published threshold | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | excludes replacements that cannot fit the workload context | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | reconciles multiple lines and leaves an empty or zero-volume workload at zero | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | catalogue has six billing providers and never treats hosted rates as direct-provider rates | `npm test -- tests/cost-engine.test.ts` |
+| `tests/cost-engine.test.ts` | rejects malformed numeric inputs and contexts the current model cannot serve | `npm test -- tests/cost-engine.test.ts` |
+| `tests/deployment-env.test.ts` | accepts the server-only marketplace variable names and derives the production origin | `npm test -- tests/deployment-env.test.ts` |
+| `tests/deployment-env.test.ts` | explicit deployment values take precedence over marketplace aliases | `npm test -- tests/deployment-env.test.ts` |
+| `tests/hero-demo.test.ts` | demo shares workload, models and assumption state and recalculates through the engine | `npm test -- tests/hero-demo.test.ts` |
+| `tests/hero-demo.test.ts` | demo tabs support keyboard navigation and preserve focus | `npm test -- tests/hero-demo.test.ts` |
+| `tests/hero-demo.test.ts` | demo transfers a configured sample into calculator without replacing existing drafts | `npm test -- tests/hero-demo.test.ts` |
+| `tests/hero-demo.test.ts` | demo optimization policy keeps standard defaults and can disable model replacement and routing | `npm test -- tests/hero-demo.test.ts` |
 | `tests/intake-route.test.ts` | returns validated editable lines with inferred fields and settles confirmed usage | `npm test -- tests/intake-route.test.ts` |
 | `tests/intake-route.test.ts` | rejects empty, malformed, oversized and chunked bodies before paid calls | `npm test -- tests/intake-route.test.ts` |
 | `tests/intake-route.test.ts` | isolates trusted IP buckets and ignores user IP headers outside Vercel | `npm test -- tests/intake-route.test.ts` |
@@ -35,20 +42,41 @@ npm test
 | `tests/intake-route.test.ts` | holds reservations across concurrent provider failures until the UTC budget resets | `npm test -- tests/intake-route.test.ts` |
 | `tests/intake-route.test.ts` | declines invalid model output, refusal, truncation and upstream errors | `npm test -- tests/intake-route.test.ts` |
 | `tests/intake-route.test.ts` | returns manual fallback on timeout and retains the unconfirmed charge | `npm test -- tests/intake-route.test.ts` |
-| `tests/workload-editor.test.ts` | Manual entry, validation, multiple lines, reload persistence and independent removal | `npm test -- tests/workload-editor.test.ts` |
-| `tests/workload-editor.test.ts` | AI extraction appends lines, marks inference and confirms edits | `npm test -- tests/workload-editor.test.ts` |
-| `tests/workload-editor.test.ts` | Three fallback cases: server manual response, network failure and invalid response | `npm test -- tests/workload-editor.test.ts` |
-| `tests/results-dashboard.test.ts` | Confirmation gate, multiple lines, invalidation and recalculation after edits | `npm test -- tests/results-dashboard.test.ts` |
-| `tests/results-dashboard.test.ts` | Valid and invalid restored confirmed drafts | `npm test -- tests/results-dashboard.test.ts` |
-| `tests/results-dashboard.test.ts` | Exact displayed totals, per-line options with evidence links and all lever contributions | `npm test -- tests/results-dashboard.test.ts` |
-| `tests/results-dashboard.test.ts` | Zero-volume results and zero-width chart bars | `npm test -- tests/results-dashboard.test.ts` |
-| `tests/reports.test.ts` | Server-calculated snapshot, private fields, invalid inputs, payload caps and purpose eligibility | `npm test -- tests/reports.test.ts` |
-| `tests/reports.test.ts` | Lead IP limits, Redis outage, storage failure, email failure, public OG metadata, public page volumes without contact fields and actual PNG generation | `npm test -- tests/reports.test.ts` |
-| `tests/lead-capture.test.ts` | Conditional CTA eligibility and report form consent, submission and saved link on email failure | `npm test -- tests/lead-capture.test.ts` |
-| `tests/report-integrations.test.ts` | Transactional RPC, strict public payload reading, missing report and Resend error/idempotency behavior | `npm test -- tests/report-integrations.test.ts` |
-| `tests/deployment-env.test.ts` | Vercel-generated origin, Supabase secret key and Redis marketplace variables, explicit value precedence | `npm test -- tests/deployment-env.test.ts` |
-| `tests/neon-storage.test.ts` | Neon adapter selection, parameterized atomic writes, public-only UUID reads and missing or invalid snapshots | `npm test -- tests/neon-storage.test.ts` |
-| `tests/calculator-entry.test.ts` | Deferred editor CTA and automatic restoration of saved drafts | `npm test -- tests/calculator-entry.test.ts` |
+| `tests/intake-schema.test.ts` | accepts valid structured lines with inferred-field markers | `npm test -- tests/intake-schema.test.ts` |
+| `tests/intake-schema.test.ts` | rejects malformed lines and invalid counts or shares | `npm test -- tests/intake-schema.test.ts` |
+| `tests/intake-schema.test.ts` | rejects unsupported model and provider combinations | `npm test -- tests/intake-schema.test.ts` |
+| `tests/lead-capture.test.ts` | shows low-savings price alert and high-savings call only for qualifying workloads | `npm test -- tests/lead-capture.test.ts` |
+| `tests/lead-capture.test.ts` | consented email submit exposes saved link even when delivery fails | `npm test -- tests/lead-capture.test.ts` |
+| `tests/lead-capture.test.ts` | inline save form submits the report-email purpose without opening a dialog | `npm test -- tests/lead-capture.test.ts` |
+| `tests/neon-storage.test.ts` | selects Neon when DATABASE_URL is configured and uses parameterized atomic writes | `npm test -- tests/neon-storage.test.ts` |
+| `tests/neon-storage.test.ts` | Neon reads only public columns by UUID and handles missing or invalid reports | `npm test -- tests/neon-storage.test.ts` |
+| `tests/report-integrations.test.ts` | storage adapter uses the single transactional RPC and reads only public columns by UUID | `npm test -- tests/report-integrations.test.ts` |
+| `tests/report-integrations.test.ts` | Resend adapter uses a transaction-specific idempotency key and reports provider errors | `npm test -- tests/report-integrations.test.ts` |
+| `tests/reports.test.ts` | server recomputes a versioned public snapshot and sends private contact only to storage and email | `npm test -- tests/reports.test.ts` |
+| `tests/reports.test.ts` | rejects tampered totals, invalid workload, oversized input and inappropriate CTA | `npm test -- tests/reports.test.ts` |
+| `tests/reports.test.ts` | rate limits by IP and fails closed when Redis is unavailable | `npm test -- tests/reports.test.ts` |
+| `tests/reports.test.ts` | storage failure sends no email and email failure retains a shareable report | `npm test -- tests/reports.test.ts` |
+| `tests/reports.test.ts` | public metadata has canonical URL, OG and Twitter image with only saved public savings | `npm test -- tests/reports.test.ts` |
+| `tests/reports.test.ts` | OG returns a real PNG for a stored report and 404 for missing reports | `npm test -- tests/reports.test.ts` |
+| `tests/reports.test.ts` | public report page renders saved volumes and results without private contact information | `npm test -- tests/reports.test.ts` |
+| `tests/results-dashboard.test.ts` | results link is available only after every line is confirmed and disappears after edits | `npm test -- tests/results-dashboard.test.ts` |
+| `tests/results-dashboard.test.ts` | dedicated results restores valid confirmed drafts and rejects invalid persisted drafts | `npm test -- tests/results-dashboard.test.ts` |
+| `tests/results-dashboard.test.ts` | renders every engine total, line, lever and top model comparison including source links | `npm test -- tests/results-dashboard.test.ts` |
+| `tests/results-dashboard.test.ts` | zero-volume workloads show honest zero savings and valid zero-width chart bars | `npm test -- tests/results-dashboard.test.ts` |
+| `tests/usage-csv.test.ts` | CSV imports totals as per-request averages and flags assumptions for review | `npm test -- tests/usage-csv.test.ts` |
+| `tests/usage-csv.test.ts` | CSV rejects missing headings and malformed quotes | `npm test -- tests/usage-csv.test.ts` |
+| `tests/usage-csv.test.ts` | CSV rejects invalid or unknown rows — unknown model | `npm test -- tests/usage-csv.test.ts` |
+| `tests/usage-csv.test.ts` | CSV rejects invalid or unknown rows — zero requests | `npm test -- tests/usage-csv.test.ts` |
+| `tests/usage-csv.test.ts` | CSV rejects invalid or unknown rows — negative token count | `npm test -- tests/usage-csv.test.ts` |
+| `tests/usage-csv.test.ts` | CSV rejects invalid or unknown rows — extra CSV column | `npm test -- tests/usage-csv.test.ts` |
+| `tests/workload-editor.test.ts` | sample workload adds the homepage example without replacing an existing line | `npm test -- tests/workload-editor.test.ts` |
+| `tests/workload-editor.test.ts` | percentage sliders preserve fractional shares and require reconfirmation after edits | `npm test -- tests/workload-editor.test.ts` |
+| `tests/workload-editor.test.ts` | CSV file selection imports editable usage and enables results after confirmation | `npm test -- tests/workload-editor.test.ts` |
+| `tests/workload-editor.test.ts` | manual lines validate, persist through remount, and can be removed independently | `npm test -- tests/workload-editor.test.ts` |
+| `tests/workload-editor.test.ts` | extracted lines append to manual edits and expose estimates until edited or confirmed | `npm test -- tests/workload-editor.test.ts` |
+| `tests/workload-editor.test.ts` | manual intake failure preserves existing lines and allows manual entry | `npm test -- tests/workload-editor.test.ts` |
+| `tests/workload-editor.test.ts` | offline intake failure preserves existing lines and allows manual entry | `npm test -- tests/workload-editor.test.ts` |
+| `tests/workload-editor.test.ts` | invalid intake failure preserves existing lines and allows manual entry | `npm test -- tests/workload-editor.test.ts` |
 
 Local PostgreSQL 18 verification (2026-12-19) applied the SQL to an isolated instance with simulated Supabase roles. One valid transaction created a report and private lead, anonymous/authenticated access was denied, and an invalid lead rolled back its report insertion. Actual hosted Supabase, Redis and Resend credentials remain to be verified.
 
@@ -151,3 +179,22 @@ Calculator, Results and FAQ follow-up: client-facing intake and persisted draft 
 | Shared report | 100 | 98 | 82, 98, 99 | 96 | 100 | 100 |
 
 All routes pass the original 85/90/90 thresholds under the documented aggregate method. Individual outliers remain visible. The calculator TBT measurements were 70, 80 and 260 ms; FAQ 110, 60 and 160 ms; results 40, 60 and 670 ms. CLS was 0 for calculator and FAQ and 0.013 for results. The `/results` audit measures a fresh browser with no confirmed draft; populated dashboard behavior is covered by unit/integration tests. Raw reports for every navigation are published in the workflow artifacts.
+
+## Assignment verification
+
+Production audit of the original requirements, 2026-12-21. The [live site](https://burn-rate-ai.vercel.app/) and [public sample report](https://burn-rate-ai.vercel.app/report/0faa1d74-a1d7-486b-8e4a-21fcbb5618f0) were checked directly.
+
+| Requirement | Status and evidence |
+| --- | --- |
+| Workload input | Pass: six billing providers, 18 distinct catalog entries, multiple manual or CSV lines, all required fields, inferred labels and persistence across reload. Live sample draft restored and adding/removing a manual line preserved its original line. DeepSeek direct has two distinct models, so the three-per-provider criterion is partial for that provider. |
+| Plain-English intake | Partial: route, Zod validation, editable review, inference markers, IP and atomic daily spend guard tested with mocked provider output. Live POST returned HTTP 503 and `mode: manual`, reason `unavailable`; a dedicated funded OpenAI key is required for live successful parsing. |
+| Deterministic engine | Pass: pure TypeScript, five interacting levers, non-double-counting tests, task-specific model tiers, official pricing sources and dated updates. Sample baseline USD 2,000, self-serve optimized USD 750, independent savings USD 1,250/month and USD 15,000/year. Optional commitment adds USD 150/month. |
+| Results | Pass: dedicated results view, monthly and annual summary, recommendation and model comparison with quality/evidence, chart and reconciled ledger, conditional call CTA and price-alert option. |
+| Lead capture and storage | Partial: real Neon persistence and private contact separation verified earlier in controlled production email test. Resend accepted one authorized test email. Arbitrary recipient email remains restricted by the unverified sender domain. Rate-limit, cap, storage failure and transactional tests pass. |
+| Shareable result | Pass: existing production report HTTP 200, no email/company fields in public HTML, OG and Twitter metadata present, PNG endpoint HTTP 200 image/png. |
+| Accessibility and deployment | Pass: all six live paths returned 200 and all twelve Lighthouse jobs passed at the prior measured revision. Pricing refresh will receive a new CI and hosted audit. |
+| Submission artifacts | 13 exact root Markdown files, screenshots, 48-second screenshot-based walkthrough MP4, live URL and public repository. Retrospective is an evidence-based draft. Three real customers and fifth distinct Git calendar date are outstanding; December 17/18 have no recorded work evidence. |
+
+The public preview uses the historical December 16 report snapshot. A pricing refresh on December 21 updates OpenAI's long-context output rates to the official revised table and leaves prior saved totals intact. The spend reservation regression now independently expects 525,900 microdollars at the full Luna context and 1,200 output tokens.
+
+Final local checks after the rate refresh: structure (58 paths), lint, strict type-check, 67 tests and registry security audit (0 vulnerabilities) passed. The first webpack build hit a Windows output-directory permission error; the retry with approved filesystem access completed successfully and generated all eleven App Router entries. The 48-second MP4 was checked with ffprobe. The hosted audit trigger now includes library and contract changes.

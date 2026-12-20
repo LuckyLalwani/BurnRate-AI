@@ -26,3 +26,6 @@ Assume fully loaded acquisition spend of $12.10 per report before sales labor an
 ## Path to $1M ARR in 18 Months
 
 At $30,000 ARR per active customer, 34 active customers produce $1.02M ARR. Assume 80% of acquired customers remain active at month 18 and that contract value remains stable. Acquire 43 customers, giving approximately 34.4 active customers in expectation. At the 1% report-to-customer rate, this needs 4,300 reports over 18 months, averaging 239 per month. At $12.10 per report plus $400 per converted customer, expected acquisition spend is $69,230. The required volume is much higher than the first-month 100-report plan. Growth would depend on reproducible educational distribution and gateway-based referrals. If observed booking rates decline as traffic expands, adjust the channel mix before assuming the model scales.
+
+## Operating cost sensitivity
+The live intake service has a separate maximum of USD 5 per UTC day, or USD 150 over 30 days if fully used. At 100 completed reports this ceiling alone could represent USD 1.50 per report, well above the assumed USD 0.10 marginal cost. Under that pessimistic scenario, blended first-month acquisition cost would rise from USD 1,610 to about USD 1,750, assuming one conversion and the same labor. Measure actual intake requests per report and fallbacks before using the lower cost assumption.

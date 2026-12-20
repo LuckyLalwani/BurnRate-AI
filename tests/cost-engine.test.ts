@@ -189,7 +189,7 @@ test('uses the long-context rate for the entire request only above the published
   }));
 
   expect(atThreshold.currentMonthlyCostUsd).toBeCloseTo(2.216, 10);
-  expect(overThreshold.currentMonthlyCostUsd).toBeCloseTo(4.432016, 10);
+  expect(overThreshold.currentMonthlyCostUsd).toBeCloseTo(4.412016, 10);
   expect(longHaiku.currentMonthlyCostUsd).toBeCloseTo(0.0525005, 10);
 });
 

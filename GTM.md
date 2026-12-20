@@ -23,3 +23,6 @@ Meterline's fictional routing gateway could offer a workload-specific savings re
 ## Good Week-1 Numbers
 
 Target 150 qualified landing visitors, 25 completed reports, five leads with over $1,000 in estimated monthly savings, and two booked calls. Track actual bookings separately from CTA clicks. If fewer than 15% complete a report, investigate workload entry friction before expanding outreach. If completion is healthy but qualified bookings are absent, interview report viewers about the offer and its credibility.
+
+## Launch readiness
+The current product demonstration uses an illustrative workload and publicly shareable results. Before outreach, validate the landing message and savings assumptions through the required three conversations. The first campaign should use manual entry and CSV import as the dependable path until funded intake and verified email delivery are available. A live launch is still planned; the numbers above are targets.

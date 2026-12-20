@@ -1,6 +1,6 @@
 import type { ModelReference, ModelTier, WorkloadLine } from '@/types/workload';
 
-export const PRICING_CHECKED_ON = '2026-12-16';
+export const PRICING_CHECKED_ON = '2026-12-21';
 
 export interface TokenRates {
   /** USD per million billable tokens. */
@@ -92,19 +92,19 @@ const catalog = [
     provider: 'openai', modelId: 'gpt-6.3-astra', name: 'GPT-6.3 Astra', modelTier: 'flagship',
     pricingSource: openAI, ...openAILimits,
     rates: openAIRates(8, 40, 0.4),
-    longContext: { aboveInputTokens: 272_000, rates: openAIRates(16, 80, 0.8) },
+    longContext: { aboveInputTokens: 272_000, rates: openAIRates(16, 60, 0.8) },
   },
   {
     provider: 'openai', modelId: 'gpt-6.2-sol', name: 'GPT-6.2 Sol', modelTier: 'mid-tier',
     pricingSource: openAI, ...openAILimits,
     rates: openAIRates(2, 10, 0.1),
-    longContext: { aboveInputTokens: 272_000, rates: openAIRates(4, 20, 0.2) },
+    longContext: { aboveInputTokens: 272_000, rates: openAIRates(4, 15, 0.2) },
   },
   {
     provider: 'openai', modelId: 'gpt-6-luna', name: 'GPT-6 Luna', modelTier: 'smallest',
     pricingSource: openAI, maxContextTokens: 1_050_000, maxOutputTokens: 128_000,
     rates: openAIRates(0.1, 0.5, 0.01),
-    longContext: { aboveInputTokens: 272_000, rates: openAIRates(0.2, 1, 0.02) },
+    longContext: { aboveInputTokens: 272_000, rates: openAIRates(0.2, 0.75, 0.02) },
   },
   {
     provider: 'anthropic', modelId: 'claude-fable-5-2', name: 'Claude Fable 5.2', modelTier: 'flagship',

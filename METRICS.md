@@ -17,3 +17,6 @@ Start with anonymous session identifiers and event timestamps for calculator sta
 ## Threshold for Changing Direction
 
 After 100 calculator starts, investigate entry friction if completed-report rate is below 15%. If at least 20 qualified reports have been completed and fewer than two result in booked calls, review CTA placement, user trust and qualification assumptions through interviews before increasing distribution. Compare ratios weekly and label small samples. Daily active users are a poor fit for a calculator used when invoices change or teams revisit model choices.
+
+## Measurement status
+The current application stores report and lead outcomes but has no production analytics event pipeline or confirmed call-booking integration. The initial report and CTA signals are measurable from the private backend after consent. Conversion rates in this document remain proposed targets until observed. Verify the booking event against a genuine call confirmation.

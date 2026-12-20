@@ -37,3 +37,6 @@ Public scores vary by harness, thinking effort, and context. The weakest cross-p
 DeepSeek's direct catalogue lists two distinct models. The 1017 revision remains separately available on Together. It is billed by Together and has its own assessment because it predates the 1214 revision. [DeepSeek direct catalogue](https://api-docs.deepseek.com/quick_start/pricing/) · [Together's 1017 model](https://www.together.ai/models/deepseek-v4-1-flash-1017)
 
 The results dashboard displays the existing task tiers as an ordinal quality rating: frontier 3/3, balanced 2/3, economy 1/3. Unrated indicates insufficient evidence, and is shown without a numeric score. This is a presentation of existing evidence-backed tiers, never a measured benchmark score.
+
+## Submission review (2026-12-21)
+The billing-provider catalogue and direct DeepSeek availability were rechecked. The source lists two distinct model versions, and retired aliases are mapped to Flash 1214. The hosted Flash 1017 is a separate Together billing record. The documented quality scores remain task-level judgments and require representative prompt evaluation before any production migration. [Official model catalogue](https://api-docs.deepseek.com/quick_start/pricing/)

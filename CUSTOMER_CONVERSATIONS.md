@@ -1,6 +1,6 @@
 # Customer Conversations
 
-<!-- Record three real 10–15 minute conversations with people who pay for LLM APIs. Write 150–300 words per conversation. -->
+**Status at handover (2026-12-21): 0 of 3 conversations documented with supplied evidence.** The following sections are reserved for three actual 10–15 minute interviews. Quotes, spend estimates, and product changes must come from the participants. The required 150–300 words per interview are pending verified notes.
 
 ## Conversation 1
 

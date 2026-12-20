@@ -17,3 +17,6 @@ Start with a minimal failing workload, the exact command and expected result. Fo
 Once the app routes are implemented, run `npm run build` and test a preview with production-shaped data. Configure server-only credentials from .env.example through the host's secret manager. Apply reviewed SQL to staging first. Verify public/private access using separate roles. Verify the report email with a controlled address and fetch the public report and OG image in a fresh session.
 
 Run the accessibility and mobile Lighthouse checks in AGENTS.md on the deployed URL. Record the revision, URL, results and outstanding issues. For a failed release, restore the last verified deployment and verify its schema compatibility. Roll back database changes only with a reviewed recovery plan.
+
+## Submission handover
+Use the final assignment checklist in TESTS.md, ensure README screenshot and demo paths work, and verify the current hosted test revision. Record missing interview evidence, live credentials or Git-day requirements accurately. Keep the actual four-day Git history and dated build-log gaps visible.

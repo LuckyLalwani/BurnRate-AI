@@ -26,3 +26,13 @@ The catalog constrains model IDs. Field-level inference markers let visitors rev
 ## Attempts That Did Not Work
 
 Tests simulate invalid JSON, an empty lines array, refusal and truncation. Each selects manual entry. Live prompt trials are pending.
+
+## Regression example
+
+The test fixtures simulate model output rather than a funded provider call. A description such as `Demo support bot, 40000 chats per month, 1000 input and 200 output tokens per request` still leaves the exact model, quality requirement and eligible shares ambiguous. The final prompt requires those fields and tags inferred choices for review. A representative shape is:
+
+```json
+{"lines":[{"id":"support","model":{"provider":"openai","modelId":"gpt-6-luna"},"requestsPerMonth":40000,"averageInputTokensPerRequest":1000,"averageOutputTokensPerRequest":200,"taskType":"chat","qualityRequirement":"good-enough-is-fine","repeatedPrefixShare":0,"batchEligibleShare":0,"inferredFields":["model.provider","model.modelId","qualityRequirement","repeatedPrefixShare","batchEligibleShare"]}]}
+```
+
+Tests of `{"lines":[]}` and malformed JSON prove that the endpoint returns manual fallback. The December 21 live request returned HTTP 503 with `mode: manual`, reason `unavailable`, because funded provider access is not configured. No live extraction quality claim is made.

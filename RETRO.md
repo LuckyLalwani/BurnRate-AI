@@ -1,21 +1,41 @@
 # Retro
 
-<!-- Answer each question in 150–400 words. -->
+These reflections are drafted from the actual project history and the decisions made during the build, with AI assistance disclosed below. Self-ratings are my retrospective estimates.
 
 ## 1. The hardest bug you hit, and how you found it: what you suspected, what you tried, what worked.
 
+The hardest bug to diagnose was the mobile performance regression after introducing a richer landing preview and dedicated results. The page looked responsive on my desktop, but Lighthouse repeatedly reported unacceptable total blocking time on mobile. The deployed landing initially scored 71 for Performance with 2,880 ms of blocking time, even though its largest contentful paint was under one second and layout shift was zero. That pointed toward script execution and layout work instead of an oversized hero image or unstable dimensions.
+
+I first deferred the calculation and catalog imports until the visitor interacted with the preview. I then disabled speculative navigation requests, restricted the page entrance animation to visible content, and applied deferred rendering to offscreen elements. The shared report still fluctuated below the mobile threshold, so I moved the complete model-ratings table behind its native disclosure and reduced unnecessary hydration in the navigation. The calculator and results used a smaller Zod entry point while retaining validation. I tested the actual deployed routes and recorded all Lighthouse measurements, including individual failures. Repeated runs showed why a single favorable score was insufficient evidence. The final matrix passed all twelve jobs under a documented sampling method. The lesson was to inspect timing breakdowns and preserve the user experience while targeting unnecessary browser work.
+
 ## 2. A decision you reversed during the week, and what changed your mind.
+
+I initially planned to use Supabase for report and lead persistence, with a single SQL transaction and a service role on the server. It fit the assignment and gave the app a straightforward way to keep the public report snapshot separate from private lead fields. When deployment began, the available Supabase organization already had its free project quota occupied. A second free resource could not be created through Vercel either. Paying for infrastructure solely to finish a short take-home was unnecessary when the schema could run on ordinary PostgreSQL.
+
+I looked at the persistence boundary and realized the core requirement was transactional, private storage with a public lookup by UUID. The user approved a free Neon database. I kept the portable schema and the existing adapter, added a Neon adapter behind the same storage contract, and used the dedicated DATABASE_URL on Vercel. The production initializer checks the required objects and uses a transaction-level advisory lock. Both implementations retain a server-mediated public payload and call the same database function, so a failed lead insert rolls back the associated report. The decision changed because of a real deployment constraint, and the result remained testable without vendor credentials. I would start with a verified free resource and explicit adapter boundaries on future projects.
 
 ## 3. How your intake prompt evolved: show one input that broke an early version and how you fixed it.
 
+The central challenge of plain-English intake was ambiguity. For example, the sample description of a support bot handling about 40,000 chats a month with a long shared system prompt gives volume but does not specify average token counts, the exact provider model, or batch eligibility. An unconstrained parser could return plausible numbers that look authoritative. I designed the final prompt to return a fixed JSON object, name only catalog IDs, record each inferred field, express volume in monthly integers and use proportions between zero and one. The review step makes those guesses visible and requires confirmation before computation.
+
+I could not run paid live prompt iterations because the dedicated OpenAI key is unavailable. Instead, I exercised failure cases through deterministic provider-response fixtures. The intake test uses the mocked response `{"lines":[]}` and expects `invalid_output`; another fixture returns malformed JSON. Those cases expose why syntactically valid JSON alone is insufficient. The schema rejects an empty workload, unknown or mismatched model IDs, duplicate line IDs, invalid shares and token counts that exceed supported context. The endpoint sends the manual-entry response when any check fails, and the UI remains usable. I also separated prompt instructions from the user description and documented the exact final prompt in PROMPTS.md. A real funded trial remains necessary to assess extraction quality and refine token inference using observed outputs.
+
 ## 4. How you used AI coding tools: which ones, for what, what you didn't trust them with, and one time they were wrong and you caught it.
+
+I used Codex throughout the assignment as an implementation and review partner. It assisted with the repository scaffold, typed cost engine, API contracts, UI components, test fixtures, deployment configuration, accessibility refinements and the documentation. I gave successive instructions about the product direction and design, reviewed the browser output, and requested targeted corrections such as separate calculator and results pages, neutral colors, stable demo geometry, responsive navigation and performance tuning. I used its ability to read build output, inspect files and run tests to shorten the iteration cycle.
+
+The parts I treated as needing independent evidence were provider rates, model quality claims, spend limits, report privacy, and the assignment's real-world deliverables. AI cannot supply genuine user interview quotes or reconstruct work that was not recorded. One concrete issue surfaced when a generated hero implementation removed the preview's tilt after the first tab interaction and allowed the frame to resize. I spotted the behavior in the live interface and requested a fixed-size preview with a consistent transform. Browser verification then measured identical desktop dimensions across all four tabs. Another important check was the final pricing audit, which found OpenAI's central long-context rates had changed since the original snapshot. I revised the arithmetic tests. Those examples reinforced that generated code and documentation require human direction, current sources and reproducible verification.
 
 ## 5. Self-rating from 1 to 10 on discipline, code quality, design sense, problem-solving, and product thinking, with one sentence of reasoning each.
 
+The following ratings reflect the evidence available at handover, including the areas still incomplete. I value the working deployment and repeated validation, but the commit history and missing research matter just as much as the engineering work. The scores are intentionally conservative because the assignment assesses the whole product, and the live AI and verified-domain email path still need credentials.
+
 | Area | Rating (1–10) | Reason |
 | --- | --- | --- |
-| Discipline | | |
-| Code quality | | |
-| Design sense | | |
-| Problem-solving | | |
-| Product thinking | | |
+| Discipline | 6 | The repository contains many meaningful commits and dated work records, but Git records only four distinct days and hours were not consistently tracked. |
+| Code quality | 8 | The pure, typed engine, shared validation contracts and automated tests provide strong regression protection, with further work needed on live provider integration and operational observability. |
+| Design sense | 8 | Iteration produced a distinct monochrome interface, useful demo preview, responsive layout and results hierarchy with accessibility scores above the required thresholds. |
+| Problem-solving | 8 | I worked through storage quota constraints, cost-guard concurrency, mobile performance variability and changing provider rates with measurable fixes. |
+| Product thinking | 7 | The no-login results-first flow, explainable model options and distinct lead paths address a real user problem, while the absence of three verified interviews limits confidence in the positioning. |
+
+I would improve discipline first by separating daily progress notes from the code log and recording the actual hours while the work happens. I would then prioritize customer conversations and funded intake experiments before pursuing additional features or promotion.

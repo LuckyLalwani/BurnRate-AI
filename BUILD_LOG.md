@@ -5,19 +5,19 @@
 **Stuck on:** OpenAI's published long-context output rates differ between its central table and model pages. The snapshot follows the central table and records the discrepancy in PRICING_SOURCES.md.
 **Tomorrow:** Connect intake results and manual entry to the editable workload form.
 
-## Day 2 — YYYY-MM-DD
-**Hours worked:** X
-**Shipped today:** ...
-**Learned:** ...
-**Stuck on:** ...
-**Tomorrow:** ...
+## Day 2 — 2026-12-17
+**Hours worked:** Unrecorded
+**Shipped today:** No commit or contemporaneous work record is available for this date.
+**Learned:** The project work completed on Day 1 remained the documented baseline.
+**Stuck on:** Activity and hours are not independently recorded.
+**Tomorrow:** Resume the workload editor and integration work.
 
-## Day 3 — YYYY-MM-DD
-**Hours worked:** X
-**Shipped today:** ...
-**Learned:** ...
-**Stuck on:** ...
-**Tomorrow:** ...
+## Day 3 — 2026-12-18
+**Hours worked:** Unrecorded
+**Shipped today:** No commit or contemporaneous work record is available for this date.
+**Learned:** The next confirmed work appears in Day 4's commits.
+**Stuck on:** Activity and hours are not independently recorded.
+**Tomorrow:** Continue the calculator, results and persistence implementation.
 
 ## Day 4 — 2026-12-19
 **Hours worked:** Unrecorded
@@ -35,7 +35,7 @@
 
 ## Day 6 — 2026-12-21
 **Hours worked:** Unrecorded
-**Shipped today:** Continued performance tuning. Published static landing navigation, measured landing 97 and mobile report 82, isolated more offscreen report content and introduced three-sample mobile audits for the two affected routes. The final focused medians were 100 on landing and 99 on shared report. Recorded every sample, the three other mobile performance failures and green CI in TESTS.md. Continued with Calculator, Results and FAQ: converted shared client validation to Zod Mini while retaining the same schema checks and English messages, deferred CSV code and isolated lower-page layout. Disabled speculative action prefetch and used static navigation on FAQ. Extended repeat-sample audit coverage to all mobile routes. The final 12-job production Lighthouse matrix and CI passed, including mobile Calculator 100, Results 100 and FAQ 99 median Performance. Recorded individual scores in TESTS.md.
+**Shipped today:** Continued performance tuning. Published static landing navigation, measured landing 97 and mobile report 82, isolated more offscreen report content and introduced three-sample mobile audits for the two affected routes. The final focused medians were 100 on landing and 99 on shared report. Recorded every sample, the three other mobile performance failures and green CI in TESTS.md. Continued with Calculator, Results and FAQ: converted shared client validation to Zod Mini while retaining the same schema checks and English messages, deferred CSV code and isolated lower-page layout. Disabled speculative action prefetch and used static navigation on FAQ. Extended repeat-sample audit coverage to all mobile routes. The final 12-job production Lighthouse matrix and CI passed, including mobile Calculator 100, Results 100 and FAQ 99 median Performance. Recorded individual scores in TESTS.md. Audited the six MVP requirements, captured live screenshots and assembled the visual demo video, rechecked official pricing, updated OpenAI long-context rates and completed the evidence-based submission drafts.
 **Learned:** Single mobile runs vary substantially in blocking time even with zero layout shift.
 **Stuck on:** All final Lighthouse jobs passed; individual mobile performance samples still vary. Resend and LLM intake configuration still require credentials.
 **Tomorrow:** Review the measured results and finish submission materials.
