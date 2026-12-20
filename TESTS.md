@@ -107,3 +107,5 @@ Final on-demand-demo [Lighthouse rerun](https://github.com/LuckyLalwani/BurnRate
 Navigation and provider strip refinement: lint, strict type-check and all 67 tests passed. Browser checks at 1440px and 375px confirmed full-width provider names, no horizontal overflow, and rounded action controls. Desktop navigation sits 24px from the CTA.
 
 Hero preview regression: at 1440px all four tabs retained a 716 x 512px frame and identical 3D transform. At 375px all tabs and a changed slider retained a 328 x 576px frame, with internal scrolling for longer content and no page overflow. Lint, strict type-check and all 67 tests passed.
+
+Toolkit showcase: local desktop 1440px and mobile 375px checks showed two and one columns respectively with no horizontal overflow. Example values match the existing engine sample. Page entrance uses a 350ms CSS opacity animation only when reduced motion is not requested.
