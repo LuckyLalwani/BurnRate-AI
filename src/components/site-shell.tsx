@@ -1,25 +1,30 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import brandIcon from '@/asset/icon.webp';
 import MobileNavigation from './mobile-navigation';
 
-export function Brand({ priority = false }: { priority?: boolean }) {
-  return <Link prefetch={false} className="brand" href="/" aria-label="BurnRate by Meterline home"><span className="brand-mark"><Image src={brandIcon} width={48} height={48} alt="" priority={priority} /></span><span className="brand-name">BurnRate <small>by Meterline</small></span></Link>;
+export function Brand({ priority = false, documentNavigation = false }: { priority?: boolean; documentNavigation?: boolean }) {
+  const NavigationLink = documentNavigation ? 'a' : Link;
+  const { props } = getImageProps({ src: brandIcon, width: 48, height: 48, alt: '', loading: priority ? 'eager' : 'lazy', fetchPriority: priority ? 'high' : undefined });
+  // eslint-disable-next-line @next/next/no-img-element -- getImageProps supplies Next's optimized responsive image URLs without a client image component.
+  return <NavigationLink prefetch={documentNavigation ? undefined : false} className="brand" href="/" aria-label="BurnRate by Meterline home"><span className="brand-mark"><img {...props} alt="" /></span><span className="brand-name">BurnRate <small>by Meterline</small></span></NavigationLink>;
 }
 
-export function SiteHeader({ active }: { active?: 'calculator' | 'pricing' | 'faq' }) {
+export function SiteHeader({ active, documentNavigation = false }: { active?: 'calculator' | 'pricing' | 'faq'; documentNavigation?: boolean }) {
+  const NavigationLink = documentNavigation ? 'a' : Link;
   return <header className="site-header">
-    <Brand priority />
-    <nav className="desktop-navigation" aria-label="Main navigation"><Link prefetch={false} href="/#toolkit">Toolkit</Link><Link prefetch={false} href="/calculator" aria-current={active === 'calculator' ? 'page' : undefined}>Calculator</Link><Link prefetch={false} href="/pricing" aria-current={active === 'pricing' ? 'page' : undefined}>Pricing</Link><Link prefetch={false} href="/faq" aria-current={active === 'faq' ? 'page' : undefined}>FAQ</Link></nav>
-    <Link prefetch={false} className="header-cta" href="/calculator">Check my costs <span aria-hidden="true">↗</span></Link>
-    <MobileNavigation active={active} />
+    <Brand priority documentNavigation={documentNavigation} />
+    <nav className="desktop-navigation" aria-label="Main navigation"><NavigationLink prefetch={documentNavigation ? undefined : false} href="/#toolkit">Toolkit</NavigationLink><NavigationLink prefetch={documentNavigation ? undefined : false} href="/calculator" aria-current={active === 'calculator' ? 'page' : undefined}>Calculator</NavigationLink><NavigationLink prefetch={documentNavigation ? undefined : false} href="/pricing" aria-current={active === 'pricing' ? 'page' : undefined}>Pricing</NavigationLink><NavigationLink prefetch={documentNavigation ? undefined : false} href="/faq" aria-current={active === 'faq' ? 'page' : undefined}>FAQ</NavigationLink></nav>
+    <NavigationLink prefetch={documentNavigation ? undefined : false} className="header-cta" href="/calculator">Check my costs <span aria-hidden="true">↗</span></NavigationLink>
+    <MobileNavigation active={active} documentNavigation={documentNavigation} />
   </header>;
 }
 
-export function SiteFooter() {
+export function SiteFooter({ documentNavigation = false }: { documentNavigation?: boolean } = {}) {
+  const NavigationLink = documentNavigation ? 'a' : Link;
   return <footer className="site-footer">
-    <div><Brand /><p>Know what intelligence costs.</p></div>
-    <nav aria-label="Footer navigation"><Link prefetch={false} href="/calculator">Calculator</Link><Link prefetch={false} href="/pricing">Pricing</Link><Link prefetch={false} href="/faq">FAQ</Link></nav>
+    <div><Brand documentNavigation={documentNavigation} /><p>Know what intelligence costs.</p></div>
+    <nav aria-label="Footer navigation"><NavigationLink prefetch={documentNavigation ? undefined : false} href="/calculator">Calculator</NavigationLink><NavigationLink prefetch={documentNavigation ? undefined : false} href="/pricing">Pricing</NavigationLink><NavigationLink prefetch={documentNavigation ? undefined : false} href="/faq">FAQ</NavigationLink></nav>
     <p className="footer-note">Built for the Meterline assignment · Estimates are illustrative.</p>
   </footer>;
 }

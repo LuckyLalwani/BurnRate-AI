@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
+
 import { cache } from 'react';
 import ResultsBreakdown from '@/components/results-breakdown';
 import { usd } from '@/components/savings-chart';
@@ -30,13 +30,13 @@ export default async function ReportPage({ params }: Props) {
   const { id } = await params;
   const report = await readReport(id);
   if (!report) notFound();
-  return <><SiteHeader /><main className="shared-report-main">
+  return <><SiteHeader documentNavigation /><main className="shared-report-main">
     <h1>Shared savings report</h1>
     <section aria-label="Workload volumes" className="results-card">
       <h2>Workload volumes</h2>
       {report.lines.map((line, index) => <p key={line.id}>Line {index + 1} · {line.model.modelId} · {line.requestsPerMonth.toLocaleString('en-US')} requests/month · {line.averageInputTokensPerRequest.toLocaleString('en-US')} input / {line.averageOutputTokensPerRequest.toLocaleString('en-US')} output tokens per request</p>)}
     </section>
-    <ResultsBreakdown estimate={report.estimate} workloadLines={report.estimate.assumptions.pricingCheckedOn === PRICING_CHECKED_ON ? report.lines : undefined} />
-    <Link prefetch={false} className="share-link" href="/calculator">Calculate your own savings</Link><SiteFooter />
+    <ResultsBreakdown documentNavigation estimate={report.estimate} workloadLines={report.estimate.assumptions.pricingCheckedOn === PRICING_CHECKED_ON ? report.lines : undefined} />
+    <a className="share-link" href="/calculator">Calculate your own savings</a><SiteFooter documentNavigation />
   </main></>;
 }

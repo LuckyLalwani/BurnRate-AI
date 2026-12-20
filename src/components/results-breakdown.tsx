@@ -14,7 +14,8 @@ function recommendationText(recommendation: LineEstimate['recommendation']) {
   }
 }
 
-export default function ResultsBreakdown({ estimate, workloadLines }: { estimate: WorkloadEstimate | PublicReport['estimate']; workloadLines?: readonly WorkloadLine[] }) {
+export default function ResultsBreakdown({ estimate, workloadLines, documentNavigation = false }: { estimate: WorkloadEstimate | PublicReport['estimate']; workloadLines?: readonly WorkloadLine[]; documentNavigation?: boolean }) {
+  const NavigationLink = documentNavigation ? 'a' : Link;
   const { assumptions, monthlySavingsByLeverUsd: savings } = estimate;
   const independent = estimate.monthlySavingsBeforeCommitmentUsd;
   const reduction = estimate.currentMonthlyCostUsd > 0 ? Math.round(independent / estimate.currentMonthlyCostUsd * 100) : 0;
@@ -55,7 +56,7 @@ export default function ResultsBreakdown({ estimate, workloadLines }: { estimate
           {workload && <CatalogRatings taskType={workload.taskType} />}
         </div>
       </article>;
-    })}<p className="muted">Quality tiers are provisional estimates. Evaluate representative prompts before switching. <Link className="share-link" href="/pricing" prefetch={false}>Pricing sources</Link></p></section>
+    })}<p className="muted">Quality tiers are provisional estimates. Evaluate representative prompts before switching. <NavigationLink className="share-link" href="/pricing" prefetch={documentNavigation ? undefined : false}>Pricing sources</NavigationLink></p></section>
     <div data-scroll-reveal className="dashboard-charts"><SavingsChart savings={savings} /><section className="results-card honest-take"><h3>Honest take</h3><p>{independent < 50 ? 'Estimated independent savings are under $50 per month. Large changes may offer limited value for this workload.' : 'There is a meaningful estimated savings opportunity. Confirm model quality, cache eligibility and batch suitability before making changes.'}</p><h4>Live model comparisons</h4><p className="muted">Live prompt testing requires provider access and is currently unavailable. Compare estimated costs, quality tiers and trade-offs above.</p></section></div>
     <details data-scroll-reveal className="results-card"><summary>Calculation assumptions</summary><ul className="assumptions"><li>Baseline uses published standard prices and supplied billable token counts.</li><li>Replacement and routing are alternative plans. Routing assumes {assumptions.easyRequestShare * 100}% easy requests can be identified.</li><li>Caching assumes one write per {assumptions.cachedRequestsPerWrite} requests, subject to provider limits.</li><li>The optional commitment reduces the remaining provider bill by {assumptions.committedCapacityDiscount * 100}%.</li><li>Evaluate quality and latency on representative traffic before switching.</li></ul></details>
   </section>;

@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 
-export default function MobileNavigation({ active }: { active?: 'calculator' | 'pricing' | 'faq' }) {
+export default function MobileNavigation({ active, documentNavigation = false }: { active?: 'calculator' | 'pricing' | 'faq'; documentNavigation?: boolean }) {
+  const NavigationLink = documentNavigation ? 'a' : Link;
   const menu = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
   function close() { if (menu.current) menu.current.open = false; }
   return <details className="mobile-navigation" ref={menu} onKeyDown={event => {
     if (event.key === 'Escape') { close(); summary.current?.focus(); }
-  }}><summary ref={summary} aria-label="Navigation menu"><span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><Link prefetch={false} href="/" onClick={close}>Home</Link><Link prefetch={false} href="/#toolkit" onClick={close}>Toolkit</Link><Link prefetch={false} href="/calculator" aria-current={active === 'calculator' ? 'page' : undefined} onClick={close}>Calculator</Link><Link prefetch={false} href="/pricing" aria-current={active === 'pricing' ? 'page' : undefined} onClick={close}>Pricing</Link><Link prefetch={false} href="/faq" aria-current={active === 'faq' ? 'page' : undefined} onClick={close}>FAQ</Link></nav></details>;
+  }}><summary ref={summary} aria-label="Navigation menu"><span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><NavigationLink prefetch={documentNavigation ? undefined : false} href="/" onClick={close}>Home</NavigationLink><NavigationLink prefetch={documentNavigation ? undefined : false} href="/#toolkit" onClick={close}>Toolkit</NavigationLink><NavigationLink prefetch={documentNavigation ? undefined : false} href="/calculator" aria-current={active === 'calculator' ? 'page' : undefined} onClick={close}>Calculator</NavigationLink><NavigationLink prefetch={documentNavigation ? undefined : false} href="/pricing" aria-current={active === 'pricing' ? 'page' : undefined} onClick={close}>Pricing</NavigationLink><NavigationLink prefetch={documentNavigation ? undefined : false} href="/faq" aria-current={active === 'faq' ? 'page' : undefined} onClick={close}>FAQ</NavigationLink></nav></details>;
 }
