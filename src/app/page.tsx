@@ -1,4 +1,4 @@
-import Link from 'next/link';
+
 import { SiteHeader, SiteFooter } from '@/components/site-shell';
 import { faq } from '@/lib/faq';
 import { sampleWorkload } from '@/lib/sample-workload';
@@ -53,13 +53,13 @@ function Toolkit() {
 }
 
 function Hero() {
-  return <section className="hero"><div className="hero-copy"><h1>Make every token earn its keep.</h1><p className="intro">Compare model prices, caching and batch strategies against your workload. See where your AI budget could go further.</p><div className="hero-actions"><Link prefetch={false} className="hero-action" href="/calculator">Check my AI bill <span aria-hidden="true">→</span></Link><Link prefetch={false} className="hero-secondary" href="/#toolkit">Explore the toolkit <span aria-hidden="true">↓</span></Link></div><p className="hero-reassurance">Free to use · No login · Results first</p></div>
+  return <section className="hero"><div className="hero-copy"><h1>Make every token earn its keep.</h1><p className="intro">Compare model prices, caching and batch strategies against your workload. See where your AI budget could go further.</p><div className="hero-actions"><a className="hero-action" href="/calculator">Check my AI bill <span aria-hidden="true">→</span></a><a className="hero-secondary" href="#toolkit">Explore the toolkit <span aria-hidden="true">↓</span></a></div><p className="hero-reassurance">Free to use · No login · Results first</p></div>
   <HeroDemo initialEstimate={{ currentMonthlyCostUsd: sample.currentMonthlyCostUsd, monthlyCostBeforeCommitmentUsd: sample.monthlyCostBeforeCommitmentUsd, monthlySavingsBeforeCommitmentUsd: sample.monthlySavingsBeforeCommitmentUsd, monthlySavingsByLeverUsd: sample.monthlySavingsByLeverUsd }} />
   </section>;
 }
 
 export default function Page() {
-  return <><SiteHeader /><main className="landing-main"><div className="landing-inner"><Hero /></div>
+  return <><SiteHeader documentNavigation /><main className="landing-main"><div className="landing-inner"><Hero /></div>
     <div data-scroll-reveal className="provider-strip" aria-label="Supported model providers"><span>OpenAI</span><span>Anthropic</span><span>Google Gemini</span><span>Mistral</span><span>DeepSeek</span><span>Together AI</span></div>
     <div className="landing-inner">
     <Toolkit />
@@ -79,10 +79,10 @@ export default function Page() {
             <div className="toolkit-savings"><span>Estimated annual savings before commitment</span><strong>{usd(sample.monthlySavingsBeforeCommitmentUsd * 12)}</strong></div>
             <dl className="workflow-inputs"><div><dt>Monthly spend today</dt><dd>{usd(sample.currentMonthlyCostUsd)}</dd></div><div><dt>Self-serve optimized</dt><dd>{usd(sample.monthlyCostBeforeCommitmentUsd)}</dd></div></dl>
             <div className="workflow-bars" aria-hidden="true"><span><i style={{width:'100%'}} /></span><span><i style={{width:`${sample.monthlyCostBeforeCommitmentUsd / sample.currentMonthlyCostUsd * 100}%`}} /></span></div>
-          </div></div><div className="toolkit-caption"><h3>Save and share your findings.</h3><p>Review your estimated savings and assumptions, then create a shareable report.</p><Link prefetch={false} className="hero-action" href="/calculator">Run a cost check →</Link></div>
+          </div></div><div className="toolkit-caption"><h3>Save and share your findings.</h3><p>Review your estimated savings and assumptions, then create a shareable report.</p><a className="hero-action" href="/calculator">Run a cost check →</a></div>
         </article>
       </div>
     </section>
-    <section data-scroll-reveal id="faq" className="faq" aria-labelledby="faq-heading"><div><h2 id="faq-heading">Frequently asked questions</h2><p>Understand the numbers and how your data is handled.</p><Link prefetch={false} className="share-link" href="/faq">View all FAQs →</Link></div><div>{faq.slice(0, 4).map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
-    <section data-scroll-reveal className="conversion-panel"><h2>Give your budget more room.</h2><Link prefetch={false} className="hero-action" href="/calculator">Find my savings →</Link></section><SiteFooter /></div></main></>;
+    <section data-scroll-reveal id="faq" className="faq" aria-labelledby="faq-heading"><div><h2 id="faq-heading">Frequently asked questions</h2><p>Understand the numbers and how your data is handled.</p><a className="share-link" href="/faq">View all FAQs →</a></div><div>{faq.slice(0, 4).map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
+    <section data-scroll-reveal className="conversion-panel"><h2>Give your budget more room.</h2><a className="hero-action" href="/calculator">Find my savings →</a></section><SiteFooter documentNavigation /></div></main></>;
 }
