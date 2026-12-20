@@ -23,7 +23,7 @@ export default function SavingsChart({ savings }: { savings: LeverSavings }) {
   });
   return <section className="results-card" aria-labelledby="chart-heading">
     <h3 id="chart-heading">Where your savings come from</h3>
-    <p className="muted">Estimated monthly savings by lever</p>
+    <p className="muted">Estimated monthly savings by lever, including the optional commitment.</p>
     <div className="donut-chart" style={{ background: total > 0 ? `conic-gradient(${segments.join(',')})` : 'var(--surface-alt)' }} aria-hidden="true"><div><span>Total monthly</span><strong>{usd(total)}</strong></div></div>
     <ul className="lever-chart">
       {levers.map(([key, label], index) => <li key={key}>
@@ -33,5 +33,6 @@ export default function SavingsChart({ savings }: { savings: LeverSavings }) {
         </div>
       </li>)}
     </ul>
+    <p className="muted ledger-note">Savings reconcile to the estimated spend reduction. Replacement and routing are alternatives, so the same traffic receives credit only once.</p>
   </section>;
 }

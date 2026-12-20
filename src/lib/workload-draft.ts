@@ -3,7 +3,7 @@ import { MODEL_CATALOG } from '@/lib/cost-engine/pricing';
 import { intakeSchema, reviewFields, type IntakeWorkload } from '@/lib/llm/intake-schema';
 import { PROVIDERS, QUALITY_REQUIREMENTS, TASK_TYPES } from '@/types/workload';
 import type { WorkloadLine } from '@/types/workload';
-import { storageKey, getSessionDraft, setSessionDraft } from './workload-storage-key';
+import { storageKey, getSessionDraft } from './workload-storage-key';
 
 export const numberFields = {
   requestsPerMonth: 'Requests per month',
@@ -22,7 +22,7 @@ const draftSchema = z.object({
 });
 
 export type Draft = z.infer<typeof draftSchema>;
-export { storageKey } from './workload-storage-key';
+export { storageKey, persistDraft } from './workload-storage-key';
 export const savedLines = z.array(draftSchema).refine(lines => new Set(lines.map(l => l.id)).size === lines.length);
 
 export function newLine(): Draft {
@@ -47,12 +47,6 @@ export function validateDraft(draft: Draft) {
   return intakeSchema.safeParse({ lines: [{ ...numbers, id: draft.id,
     model: { provider: draft.provider, modelId: draft.modelId }, taskType: draft.taskType,
     qualityRequirement: draft.qualityRequirement, inferredFields: draft.inferredFields }] });
-}
-
-export function persistDraft(lines: Draft[]) {
-  setSessionDraft(lines);
-  localStorage.setItem(storageKey, JSON.stringify(lines));
-  setSessionDraft(undefined);
 }
 
 export function restoreDraft() {

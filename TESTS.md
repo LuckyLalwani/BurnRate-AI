@@ -91,3 +91,7 @@ Final rerun [50555574322](https://github.com/LuckyLalwani/BurnRate-AI/actions/ru
 The workload review slider regression checks numeric fraction persistence, readable percentages and invalidation of confirmation after editing a previously confirmed share.
 
 Grayscale and review panel changes passed lint, strict type-check and all 62 tests.
+
+The refined report layout verifies independent and optional commitment totals, recommendation evidence, zero savings, and inline report-email submission. All 63 tests, lint, strict type-check and 58-path structure verification passed.
+
+Local browser verification at 390px and 1440px rendered the three summary metrics, optional offer and savings ledger without page-level horizontal overflow. The workload card title is inside the fieldset, and the inline save form is present. The existing sample remained ,000 current,  self-serve optimized and ,250 independent savings per month.

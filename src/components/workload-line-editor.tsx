@@ -40,7 +40,7 @@ function Line({ line, index, update, remove }: { line: Draft; index: number; upd
       <span className="range-endpoints" aria-hidden="true"><span>0%</span><span>100%</span></span>
     </label>;
   }
-  return <fieldset className="workload-card" aria-label={`Line ${index + 1}`}><legend><span className="workload-marker" aria-hidden="true">▦</span> Workload line {index + 1}</legend>
+  return <fieldset className="workload-card" aria-label={`Line ${index + 1}`}><div className="workload-card-title"><span className="workload-marker" aria-hidden="true">▦</span> Workload line {index + 1}</div>
     <div className="fields">
       {field('model.provider', 'Provider', <select value={line.provider} onChange={e => {
         const model = MODEL_CATALOG.find(m => m.provider === e.target.value)!;

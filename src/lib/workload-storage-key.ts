@@ -6,6 +6,12 @@ let sessionDraft: Draft[] | undefined;
 export function getSessionDraft() { return sessionDraft; }
 export function setSessionDraft(lines: Draft[] | undefined) { sessionDraft = lines; }
 
+export function persistDraft(lines: Draft[]) {
+  setSessionDraft(lines);
+  localStorage.setItem(storageKey, JSON.stringify(lines));
+  setSessionDraft(undefined);
+}
+
 export function hasWorkloadDraft() {
   if (sessionDraft) return sessionDraft.length > 0;
   try {

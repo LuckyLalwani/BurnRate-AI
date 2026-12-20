@@ -60,12 +60,18 @@ test('renders every engine total, line, lever and top model comparison including
   const estimate = calculateWorkload({ lines: [workloadLine, { ...workloadLine, id: 'second', requestsPerMonth: 2000 }] });
   const money = (amount: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
   render(createElement(ResultsBreakdown, { estimate }));
+  const summary = within(document.querySelector('.report-summary') as HTMLElement);
   for (const [label, amount] of [
     ['Current monthly spend', estimate.currentMonthlyCostUsd],
+    ['Self-serve optimized spend', estimate.monthlyCostBeforeCommitmentUsd],
+    ['Independent monthly savings', estimate.monthlySavingsBeforeCommitmentUsd],
+  ] as const) expect(summary.getByText(label).nextElementSibling?.textContent).toBe(`${money(amount)}/mo`);
+  const offer = within(screen.getByRole('region', { name: 'Optional Meterline offer estimate' }));
+  for (const [label, amount] of [
     ['Optimized monthly spend', estimate.optimizedMonthlyCostUsd],
-    ['Monthly savings', estimate.monthlySavingsUsd],
+    ['Total monthly savings', estimate.monthlySavingsUsd],
     ['Annual savings', estimate.annualSavingsUsd],
-  ] as const) expect(screen.getByText(label).nextElementSibling?.textContent).toBe(money(amount));
+  ] as const) expect(offer.getByText(label).nextElementSibling?.textContent).toBe(money(amount));
   expect(screen.getAllByRole('article')).toHaveLength(2);
   const first = within(screen.getAllByRole('article')[0]);
   expect(first.getByText(estimate.lines[0].recommendation.reason)).toBeTruthy();
@@ -83,6 +89,6 @@ test('zero-volume workloads show honest zero savings and valid zero-width chart 
   const estimate = calculateWorkload({ lines: [{ ...workloadLine, requestsPerMonth: 0 }] });
   const view = render(createElement(ResultsBreakdown, { estimate }));
   expect(screen.getByText('Annual savings').nextElementSibling?.textContent).toBe('$0.00');
-  expect(screen.getByText(/Estimated savings are under/)).toBeTruthy();
+  expect(screen.getByText(/Estimated independent savings are under/)).toBeTruthy();
   expect(Array.from(view.container.querySelectorAll<HTMLElement>('.bar')).map(bar => bar.style.width)).toEqual(Array(5).fill('0%'));
 });

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createElement } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import LeadCapture from '@/components/lead-capture-modal';
 import { calculateWorkload } from '@/lib/cost-engine/calculate';
 import type { WorkloadLine } from '@/types/workload';
@@ -35,11 +35,23 @@ test('consented email submit exposes saved link even when delivery fails', async
   vi.stubGlobal('fetch', api);
   mount(1);
   fireEvent.click(screen.getByRole('button', { name: /Tell me when prices drop/ }));
-  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'person@example.com' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Save report and email link' }));
+  const dialog = within(screen.getByRole('dialog'));
+  fireEvent.change(dialog.getByLabelText('Email'), { target: { value: 'person@example.com' } });
+  fireEvent.click(dialog.getByRole('button', { name: 'Save report and email link' }));
   expect(await screen.findByRole('link', { name: 'Open shareable report' })).toBeTruthy();
   expect(screen.getByText(/Email delivery is currently unavailable/)).toBeTruthy();
   const body = JSON.parse(api.mock.calls[0][1].body);
   expect(body).toMatchObject({ purpose: 'price_alert', email: 'person@example.com' });
   expect(body).not.toHaveProperty('estimate');
+});
+
+test('inline save form submits the report-email purpose without opening a dialog', async () => {
+  const id = '8cae57f3-0e78-4c5c-84fc-bf197ff30766';
+  const api = vi.fn().mockResolvedValue(Response.json({ id, url: `https://burnrate.example/report/${id}`, emailSent: true }, { status: 201 }));
+  vi.stubGlobal('fetch', api);
+  mount(1);
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'person@example.com' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save report and email link' }));
+  expect(await screen.findByRole('link', { name: 'Open shareable report' })).toBeTruthy();
+  expect(JSON.parse(api.mock.calls[0][1].body)).toMatchObject({ purpose: 'report_email', email: 'person@example.com' });
 });
