@@ -272,7 +272,7 @@ summary { cursor: pointer; font-weight: 650; }
 .upload-button:hover { background: var(--surface-alt); }
 .upload-button:focus-within { outline: 3px solid #e5e5e5; outline-offset: 3px; }
 .upload-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.calculate-action { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; background: var(--surface); padding: 1rem; border: 1px solid var(--border); border-radius: .6rem; box-shadow: 0 -8px 30px #0003; }
+.calculate-action { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; background: var(--surface); padding: 1rem; border: 1px solid var(--border); border-radius: .6rem; }
 .calculate-action p { color: var(--muted); font-size: .9rem; }
 .dashboard-heading { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
 .dashboard-heading h1 { margin-bottom: .5rem; }

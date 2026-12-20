@@ -36,11 +36,11 @@ function Line({ line, index, update, remove }: { line: Draft; index: number; upd
     const percent = Number(line[key]) * 100;
     const display = Number.isFinite(percent) ? new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(percent) : '0';
     return <label className="share-field"><span>{label}: <strong>{display}%</strong> {line.inferredFields.includes(key) && <small>Inferred</small>}</span>
-      <input type="range" min="0" max="1" step="any" value={line[key]} aria-label={label + (line.inferredFields.includes(key) ? ' Inferred' : '')} aria-valuetext={`${display}%`} onChange={e => edit({ [key]: e.target.value }, key)} />
+      <input type="range" min="0" max="1" step="any" value={line[key]} aria-label={label + (line.inferredFields.includes(key) ? ' Inferred' : '')} aria-valuetext={`${display}%`} onChange={e => edit({ [key]: String(Math.round(Number(e.target.value) * 100) / 100) }, key)} />
       <span className="range-endpoints" aria-hidden="true"><span>0%</span><span>100%</span></span>
     </label>;
   }
-  return <fieldset className="workload-card"><legend><span className="workload-marker" aria-hidden="true">▦</span> Line {index + 1}</legend>
+  return <fieldset className="workload-card" aria-label={`Line ${index + 1}`}><legend><span className="workload-marker" aria-hidden="true">▦</span> Workload line {index + 1}</legend>
     <div className="fields">
       {field('model.provider', 'Provider', <select value={line.provider} onChange={e => {
         const model = MODEL_CATALOG.find(m => m.provider === e.target.value)!;
