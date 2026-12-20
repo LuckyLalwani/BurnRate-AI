@@ -15,7 +15,7 @@ export async function GET(request: Request) {
       display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#0b0b0f',
       color: '#f7f7f8', width: '100%', height: '100%', padding: 64, fontSize: 36,
     } },
-    h('div', { style: { color: '#bcaeff', fontSize: 34 } }, 'BurnRate by Meterline'),
+    h('div', { style: { color: '#d4d4d4', fontSize: 34 } }, 'BurnRate by Meterline'),
     h('div', { style: { display: 'flex', flexDirection: 'column' } },
       h('div', { style: { fontSize: 36 } }, 'Estimated annual LLM savings'),
       h('div', { style: { fontSize: amount.length > 17 ? 60 : 94, fontWeight: 700, color: '#79e6a3' } }, amount)),

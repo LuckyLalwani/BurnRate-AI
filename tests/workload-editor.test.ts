@@ -27,6 +27,24 @@ test('sample workload adds the homepage example without replacing an existing li
   expect(screen.getByRole('link', { name: /See my savings/ }).getAttribute('href')).toBe('/results');
 });
 
+test('percentage sliders preserve fractional shares and require reconfirmation after edits', () => {
+  mount();
+  click('Load sample workload');
+  const prefix = screen.getByRole('slider', { name: 'Repeated prefix share' });
+  const batch = screen.getByRole('slider', { name: 'Batchable share' });
+  expect(prefix.getAttribute('aria-valuetext')).toBe('20%');
+  expect(batch.getAttribute('aria-valuetext')).toBe('50%');
+  click('Confirm line');
+  fireEvent.change(prefix, { target: { value: '0.35' } });
+  expect(prefix.getAttribute('aria-valuetext')).toBe('35%');
+  expect(screen.queryByRole('link', { name: /See my savings/ })).toBeNull();
+  click('Confirm line');
+  const saved = JSON.parse(localStorage.getItem(storageKey)!)[0];
+  expect(saved.repeatedPrefixShare).toBe('0.35');
+  expect(saved.batchEligibleShare).toBe('0.5');
+  expect(saved.confirmed).toBe(true);
+});
+
 test('CSV file selection imports editable usage and enables results after confirmation', async () => {
   mount();
   const file = new File(['model,request_count,input_tokens,output_tokens\ngpt-6.3-astra,10,2000,500'], 'usage.csv', { type: 'text/csv' });

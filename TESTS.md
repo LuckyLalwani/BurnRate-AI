@@ -87,3 +87,7 @@ Live 1440px desktop and 390px mobile CSV upload used the downloaded sample file,
 The second hosted audit passed 11/12 jobs ([run 50555338067](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50555338067)). The remaining mobile calculator scored Performance 84, Accessibility 100, Best Practices 100, SEO 100, CLS 0, TBT 640 ms and LCP 0.9 s. Disabled speculative prefetch on shared navigation links to reduce initial main-thread work.
 
 Final rerun [50555574322](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50555574322) passed all desktop jobs, mobile landing and mobile calculator. Mobile results, report, FAQ and pricing scored Performance 83, 75, 77 and 80 respectively, with Accessibility 100, Best Practices 100 and SEO 100 in each. Their CLS values were 0.013, 0, 0 and 0. Results are recorded as measured; the performance gate remains red for those routes. CI passed at b63652f.
+
+The workload review slider regression checks numeric fraction persistence, readable percentages and invalidation of confirmation after editing a previously confirmed share.
+
+Grayscale and review panel changes passed lint, strict type-check and all 62 tests.
