@@ -68,7 +68,7 @@ Production uses a dedicated Neon PostgreSQL project. Vercel production builds in
 
 ## Submission verification
 
-- [Production Lighthouse](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50683607715): 12/12 jobs passed after the appearance and logo update; desktop Performance was 100 and mobile medians ranged from 98 to 100.
+- [Production Lighthouse](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50684721276): 12/12 jobs passed after the contrast and instantaneous appearance update; desktop Performance and mobile medians ranged from 99 to 100.
 - [Automated tests](TESTS.md): 68 tests, strict type checking and lint. See the exact checks and public route verification.
 - [Assignment checklist](TESTS.md#assignment-verification): remaining manual requirements and known limitations.
 
