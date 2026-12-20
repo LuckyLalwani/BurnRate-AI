@@ -33,9 +33,9 @@
 **Stuck on:** Resend needs a verified sender domain for arbitrary users, and AI intake requires a dedicated OpenAI key.
 **Tomorrow:** Verify hosted report email and sharing, configure a verified sender and AI intake credentials, and finish the remaining submission materials.
 
-## Day 6 — YYYY-MM-DD
-**Hours worked:** X
-**Shipped today:** ...
-**Learned:** ...
-**Stuck on:** ...
-**Tomorrow:** ...
+## Day 6 — 2026-12-21
+**Hours worked:** Unrecorded
+**Shipped today:** Continued performance tuning. Published static landing navigation, measured landing 97 and mobile report 82, isolated more offscreen report content and introduced three-sample mobile audits for the two affected routes.
+**Learned:** Single mobile runs vary substantially in blocking time even with zero layout shift.
+**Stuck on:** Mobile shared-report performance remains variable. Resend and LLM intake configuration still require credentials.
+**Tomorrow:** Review the measured results and finish submission materials.

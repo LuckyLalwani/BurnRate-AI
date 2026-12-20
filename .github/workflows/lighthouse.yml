@@ -47,12 +47,40 @@ jobs:
           esac
           flags=()
           if [ "$DEVICE" = desktop ]; then flags+=(--preset=desktop); fi
-          npm exec --yes --package=lighthouse@13.9.1 -- lighthouse "https://burn-rate-ai.vercel.app$path" "${flags[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=lighthouse.json --chrome-flags="--headless --no-sandbox --no-first-run" --quiet
-          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("lighthouse.json","utf8")); const scores=Object.fromEntries(Object.entries(r.categories).map(([name,category])=>[name,Math.round(category.score*100)])); console.log("::notice::Lighthouse "+JSON.stringify({url:r.finalDisplayedUrl,device:r.configSettings.formFactor,scores,TBT:r.audits["total-blocking-time"].displayValue,LCP:r.audits["largest-contentful-paint"].displayValue})); fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"| Category | Score |\n| --- | --- |\n"+Object.entries(scores).map(([name,score])=>"| "+name+" | "+score+" |\n").join("")); if(scores.performance<85||scores.accessibility<90||scores["best-practices"]<90) { console.error("::error::Lighthouse "+JSON.stringify(scores)+"; CLS="+r.audits["cumulative-layout-shift"].displayValue+"; TBT="+r.audits["total-blocking-time"].displayValue+"; LCP="+r.audits["largest-contentful-paint"].displayValue); console.error("::warning::Main-thread breakdown "+JSON.stringify(r.audits["mainthread-work-breakdown"]?.details?.items)); console.error("::warning::Script evaluation "+JSON.stringify(r.audits["bootup-time"]?.details?.items?.slice(0,5))); process.exitCode=1; }'
+          samples=1
+          if [ "$DEVICE" = mobile ] && { [ "$PAGE" = landing ] || [ "$PAGE" = report ]; }; then samples=3; fi
+          for ((sample=1; sample<=samples; sample++)); do
+            npm exec --yes --package=lighthouse@13.9.1 -- lighthouse "https://burn-rate-ai.vercel.app$path" "${flags[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="lighthouse-$sample.json" --chrome-flags="--headless --no-sandbox --no-first-run" --quiet
+          done
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          const reports = fs.readdirSync('.').filter(name => /^lighthouse-\d+\.json$/.test(name)).sort().map(name => JSON.parse(fs.readFileSync(name, 'utf8')));
+          if (!reports.length) throw new Error('No Lighthouse reports were produced.');
+          const samples = reports.map(report => ({
+            url: report.finalDisplayedUrl,
+            device: report.configSettings.formFactor,
+            scores: Object.fromEntries(Object.entries(report.categories).map(([name, category]) => [name, Math.round(category.score * 100)])),
+            TBT: report.audits['total-blocking-time'].displayValue,
+            LCP: report.audits['largest-contentful-paint'].displayValue,
+            CLS: report.audits['cumulative-layout-shift'].displayValue,
+          }));
+          for (const sample of samples) console.log('::notice::Lighthouse sample ' + JSON.stringify(sample));
+          const median = values => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
+          const scores = Object.fromEntries(Object.keys(samples[0].scores).map(name => [name, name === 'performance' ? median(samples.map(sample => sample.scores[name])) : Math.min(...samples.map(sample => sample.scores[name]))]));
+          console.log('::notice::Lighthouse aggregate ' + JSON.stringify({ url: samples[0].url, device: samples[0].device, scores, samples: samples.map(sample => sample.scores.performance) }));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '| Category | Aggregate score |\n| --- | --- |\n' + Object.entries(scores).map(([name, score]) => `| ${name} | ${score} |\n`).join('') + '\nPerformance samples: ' + samples.map(sample => sample.scores.performance).join(', ') + '\n');
+          if (scores.performance < 85 || scores.accessibility < 90 || scores['best-practices'] < 90) {
+            console.error('::error::Lighthouse aggregate below threshold ' + JSON.stringify(scores));
+            const representative = reports.find(report => Math.round(report.categories.performance.score * 100) === scores.performance) ?? reports[0];
+            console.error('::warning::Main-thread breakdown ' + JSON.stringify(representative.audits['mainthread-work-breakdown']?.details?.items));
+            console.error('::warning::Script evaluation ' + JSON.stringify(representative.audits['bootup-time']?.details?.items?.slice(0, 5)));
+            process.exitCode = 1;
+          }
+          NODE
       - name: Preserve the complete report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: lighthouse-${{ matrix.page }}-${{ matrix.device }}
-          path: lighthouse.json
+          path: lighthouse-*.json
           if-no-files-found: ignore

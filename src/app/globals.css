@@ -590,3 +590,13 @@ button, .header-cta, .hero-action, .hero-secondary { min-height: 34px; font-size
     contain-intrinsic-block-size: auto 27rem;
   }
 }
+@media (max-width: 760px) {
+  .shared-report-main .recommendations-section {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 61rem;
+  }
+  .shared-report-main .site-footer {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 14rem;
+  }
+}
