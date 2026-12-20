@@ -16,7 +16,7 @@ const levers = [
 
 export default function SavingsChart({ savings }: { savings: LeverSavings }) {
   const total = Object.values(savings).reduce((sum, value) => sum + value, 0);
-  const colors = ['#f5f5f5', '#c7c7c7', '#979797', '#686868', '#dcdcdc'];
+  const colors = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)'];
   let offset = 0;
   const segments = levers.map(([key], index) => {
     const start = offset;

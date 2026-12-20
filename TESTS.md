@@ -10,6 +10,7 @@ npm test
 
 | File | Test case | How to run |
 | --- | --- | --- |
+| `tests/theme-control.test.ts` | defaults to system, persists explicit choices, synchronizes mobile and desktop controls and resets to system | `npm test -- tests/theme-control.test.ts` |
 | `tests/calculator-entry.test.ts` | landing links to dedicated routes without loading the editor | `npm test -- tests/calculator-entry.test.ts` |
 | `tests/calculator-entry.test.ts` | dedicated calculator automatically restores a saved browser draft | `npm test -- tests/calculator-entry.test.ts` |
 | `tests/calculator-entry.test.ts` | pricing displays the free plan and each catalog model with its official source | `npm test -- tests/calculator-entry.test.ts` |

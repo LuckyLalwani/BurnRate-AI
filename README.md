@@ -6,6 +6,8 @@ BurnRate by Meterline helps engineers and founders estimate how much they could 
 
 [BurnRate by Meterline](https://burn-rate-ai.vercel.app/) — Vercel production deployment verified HTTP 200 on 2026-12-21. [Sample public report](https://burn-rate-ai.vercel.app/report/0faa1d74-a1d7-486b-8e4a-21fcbb5618f0).
 
+Appearance follows the system setting by default. Choose Light, Dark or System in the header or mobile menu; explicit preferences persist across visits.
+
 ## Screenshots and Demo Video
 
 [Demo video (48-second screenshot walkthrough)](https://github.com/LuckyLalwani/BurnRate-AI/blob/main/docs/demo.mp4) · [Download MP4](https://raw.githubusercontent.com/LuckyLalwani/BurnRate-AI/main/docs/demo.mp4)
@@ -65,7 +67,7 @@ Production uses a dedicated Neon PostgreSQL project. Vercel production builds in
 ## Submission verification
 
 - [Production Lighthouse](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50677945066): 12/12 jobs passed after the price refresh; desktop Performance ranged from 86 to 100 and mobile medians from 99 to 100.
-- [Automated tests](TESTS.md): 67 tests, strict type checking and lint. See the exact checks and public route verification.
+- [Automated tests](TESTS.md): 68 tests, strict type checking and lint. See the exact checks and public route verification.
 - [Assignment checklist](TESTS.md#assignment-verification): remaining manual requirements and known limitations.
 
 Current deployment supports manual, sample and CSV workflows. Live AI parsing requires a funded dedicated OpenAI key; Resend test delivery is restricted to the account owner until a sender domain is verified. Three genuine customer conversations and the fifth distinct commit date remain outstanding assignment requirements. DeepSeek currently offers only two distinct direct API models; the catalogue separately includes a hosted predecessor on Together. See [pricing sources](PRICING_SOURCES.md).

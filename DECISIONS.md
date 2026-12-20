@@ -30,3 +30,6 @@ Use the existing Zod Mini entry point for shared client validation, preserving r
 
 ## Submission pricing review, 2026-12-21
 The central OpenAI table now agrees with the model pages on the 1.5× long-context output multiplier. Updated the three affected catalog entries, the snapshot date and the independent spend-guard expectations. Historic public report amounts remain stored and reproducible.
+
+## Appearance and brand — 2026-12-21
+Use CSS color-scheme and semantic light-dark tokens for system appearance. A saved explicit selection is applied before paint, with native accessible controls in desktop navigation and the mobile menu. Use the supplied transparent logo for the header, footer and updated favicon; invert the monochrome mark for light backgrounds.
