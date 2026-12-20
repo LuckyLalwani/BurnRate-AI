@@ -109,3 +109,5 @@ Navigation and provider strip refinement: lint, strict type-check and all 67 tes
 Hero preview regression: at 1440px all four tabs retained a 716 x 512px frame and identical 3D transform. At 375px all tabs and a changed slider retained a 328 x 576px frame, with internal scrolling for longer content and no page overflow. Lint, strict type-check and all 67 tests passed.
 
 Toolkit showcase: local desktop 1440px and mobile 375px checks showed two and one columns respectively with no horizontal overflow. Example values match the existing engine sample. Page entrance uses a 350ms CSS opacity animation only when reduced motion is not requested.
+
+Scroll reveal verification: desktop at 1440px and mobile at 375px triggered each landing section and footer on entry; sections remained revealed on return. The CSS animation is gated by reduced-motion preference and leaves content visible without JavaScript.
