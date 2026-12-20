@@ -31,7 +31,12 @@ export default function ScrollReveal() {
       element.querySelectorAll(selector).forEach(observe);
     }
 
-    document.querySelectorAll('main').forEach(observeTree);
+    const main = document.querySelector('main');
+    if (main) observeTree(main);
+    // Only the editor and local results add reveal targets after rendering.
+    if (main && pathname !== '/calculator' && pathname !== '/results') {
+      return () => observer.disconnect();
+    }
     const changes = new MutationObserver(records => {
       for (const record of records) {
         for (const node of record.addedNodes) {
@@ -39,7 +44,7 @@ export default function ScrollReveal() {
         }
       }
     });
-    changes.observe(document.body, { childList: true, subtree: true });
+    changes.observe(main ?? document.body, { childList: true, subtree: true });
     return () => { changes.disconnect(); observer.disconnect(); };
   }, [pathname]);
 

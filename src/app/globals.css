@@ -524,7 +524,15 @@ button, .header-cta, .hero-action, .hero-secondary { min-height: 34px; font-size
 .toolkit-caption p, .toolkit-example-note { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
 .toolkit-example-note { text-align: right; }
 @keyframes page-fade-in { from { opacity: .7; } to { opacity: 1; } }
-@media (prefers-reduced-motion: no-preference) { main { animation: page-fade-in 350ms ease-out; } }
+@media (prefers-reduced-motion: no-preference) {
+  main:not(.landing-main):not(.shared-report-main),
+  .landing-main > .landing-inner:first-of-type,
+  .shared-report-main > h1,
+  .shared-report-main > .results-card,
+  .shared-report-main .results-heading {
+    animation: page-fade-in 350ms ease-out;
+  }
+}
 @media (max-width: 760px) { .toolkit-showcase { grid-template-columns: minmax(0, 1fr); } .toolkit-showcase article + article { border-left: 0; border-top: 1px solid var(--border); } .toolkit-preview { min-height: 0; padding: 1.25rem; } .toolkit-example-note { text-align: left; } }
 @media (min-width: 761px) { .toolkit-showcase article { display: grid; grid-row: span 2; grid-template-rows: subgrid; } }
 .toolkit-options small { background: transparent; padding: 0; font-weight: 400; }
@@ -550,3 +558,21 @@ button, .header-cta, .hero-action, .hero-secondary { min-height: 34px; font-size
 .workflow-bars i { display: block; height: 100%; border-radius: inherit; background: #777; }
 .workflow-bars > span:last-child i { background: var(--ink); }
 .workflow-showcase .hero-action { margin-top: 1rem; }
+
+/* Skip expensive offscreen mobile rendering; actual content sizes are retained after layout. */
+@media (max-width: 760px) {
+  .landing-main .toolkit-preview,
+  .landing-main .toolkit-caption {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 22rem;
+  }
+  .landing-main .toolkit-caption { contain-intrinsic-block-size: auto 8rem; }
+  .shared-report-main .line-result {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 52rem;
+  }
+  .shared-report-main .dashboard-charts {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 38rem;
+  }
+}
