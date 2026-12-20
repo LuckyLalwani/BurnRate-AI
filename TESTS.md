@@ -214,3 +214,18 @@ Final local checks after the rate refresh: structure (58 paths), lint, strict ty
 | Shared report | 100 | 99 | 89, 99, 100 | 96 | 100 | 100 |
 
 The fresh-browser results audit measures the empty draft view. The populated report, calculation and review paths were checked separately in the live app and automated suite. All underlying samples remain in the workflow artifacts.
+
+### System appearance release — December 21
+
+Revision `baa91fc` deployed successfully. At 1440×900 and 390×844, the supplied monochrome logo rendered in dark and light appearance, the mobile menu and desktop selector changed themes, reload preserved the explicit light preference, and resetting System restored CSS light/dark OS selection. The updated favicon URL was present. Local structure (58 paths), lint, type-check, 68 tests and registry audit (0 vulnerabilities) passed. [CI](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50683607839) and [production Lighthouse](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50683607715) passed.
+
+| Route | Desktop performance | Mobile median performance | Mobile samples | Accessibility (lowest) | Best practices | SEO |
+| --- | ---: | ---: | --- | ---: | ---: | ---: |
+| Landing | 100 | 99 | 82, 100, 99 | 100 | 100 | 100 |
+| Calculator | 100 | 100 | 87, 100, 100 | 100 | 100 | 100 |
+| Results | 100 | 100 | 99, 100, 100 | 100 | 100 | 100 |
+| Pricing | 100 | 100 | 88, 100, 100 | 100 | 100 | 100 |
+| FAQ | 100 | 100 | 76, 100, 100 | 100 | 100 | 100 |
+| Shared report | 100 | 98 | 76, 98, 100 | 96 | 100 | 100 |
+
+All twelve jobs passed the established aggregate thresholds. Individual low-performance outliers are retained above. Lighthouse used fresh browser system appearance; explicit theme switching was verified separately.
