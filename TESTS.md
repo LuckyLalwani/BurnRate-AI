@@ -95,3 +95,7 @@ Grayscale and review panel changes passed lint, strict type-check and all 62 tes
 The refined report layout verifies independent and optional commitment totals, recommendation evidence, zero savings, and inline report-email submission. All 63 tests, lint, strict type-check and 58-path structure verification passed.
 
 Local browser verification at 390px and 1440px rendered the three summary metrics, optional offer and savings ledger without page-level horizontal overflow. The workload card title is inside the fieldset, and the inline save form is present. The existing sample remained ,000 current,  self-serve optimized and ,250 independent savings per month.
+
+Interactive hero verification covers shared state, keyboard tabs, model and policy changes, and append-only transfer to local drafts. All 67 tests, lint, strict type-check and repository structure verification passed. Local browser checks at 1920, 1440, 1280, 1024, 768, 430, 375 and 320px showed the full-width header and four visible tabs without page-level overflow. Desktop and mobile screenshots were inspected. Changing the sample from 125,000 to 250,000 requests doubled independent savings from ,250 to ,500, and the transfer retained the existing confirmed line.
+
+The production webpack build succeeded with all existing routes and interactive hero. The supplied logo asset had a pre-existing local edit, which was preserved separately.

@@ -30,8 +30,7 @@ export default async function ReportPage({ params }: Props) {
   const { id } = await params;
   const report = await readReport(id);
   if (!report) notFound();
-  return <main>
-    <SiteHeader />
+  return <><SiteHeader /><main>
     <h1>Shared savings report</h1>
     <section aria-label="Workload volumes" className="results-card">
       <h2>Workload volumes</h2>
@@ -39,5 +38,5 @@ export default async function ReportPage({ params }: Props) {
     </section>
     <ResultsBreakdown estimate={report.estimate} workloadLines={report.estimate.assumptions.pricingCheckedOn === PRICING_CHECKED_ON ? report.lines : undefined} />
     <Link className="share-link" href="/calculator">Calculate your own savings</Link><SiteFooter />
-  </main>;
+  </main></>;
 }

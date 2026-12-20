@@ -36,6 +36,11 @@ export interface LeverSavings {
   committedCapacity: number;
 }
 
+export interface OptimizationPolicy {
+  modelSubstitution?: boolean;
+  routing?: boolean;
+}
+
 interface CostSummary {
   currentMonthlyCostUsd: number;
   monthlyCostBeforeCommitmentUsd: number;
@@ -164,7 +169,7 @@ function combine(a: ModelCost, b: ModelCost): ModelCost {
   };
 }
 
-export function calculateWorkloadLine(line: WorkloadLine): LineEstimate {
+export function calculateWorkloadLine(line: WorkloadLine, policy: OptimizationPolicy = {}): LineEstimate {
   validateLine(line);
   const current = findModel(line.model);
   if (!current) throw new RangeError(`Line "${line.id}" has an unsupported provider and model combination.`);
@@ -183,7 +188,7 @@ export function calculateWorkloadLine(line: WorkloadLine): LineEstimate {
   };
 
   const options: ModelOption[] = [];
-  const routingAllowed = currentModelMeetsQuality && canRoute(line);
+  const routingAllowed = policy.routing !== false && currentModelMeetsQuality && canRoute(line);
   const easyRequests = requests * EASY_REQUEST_SHARE;
   const retainedCost = routingAllowed ? estimateModel(line, current, requests - easyRequests) : undefined;
 
@@ -200,7 +205,7 @@ export function calculateWorkloadLine(line: WorkloadLine): LineEstimate {
         tradeOff: MODEL_ASSESSMENTS[model.modelId].rationale,
       });
 
-      if (cost.list < originalCost.list && cost.afterCaching < best.afterCaching) {
+      if (policy.modelSubstitution !== false && cost.list < originalCost.list && cost.afterCaching < best.afterCaching) {
         best = cost;
         recommendation = {
           kind: 'downgrade',
@@ -253,8 +258,8 @@ export function calculateWorkloadLine(line: WorkloadLine): LineEstimate {
   };
 }
 
-export function calculateWorkload(workload: Workload): WorkloadEstimate {
-  const lines = workload.lines.map(calculateWorkloadLine);
+export function calculateWorkload(workload: Workload, policy: OptimizationPolicy = {}): WorkloadEstimate {
+  const lines = workload.lines.map(line => calculateWorkloadLine(line, policy));
   let current = 0;
   let beforeCommitment = 0;
   let optimized = 0;

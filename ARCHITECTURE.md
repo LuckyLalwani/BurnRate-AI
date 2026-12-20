@@ -52,3 +52,5 @@ The version-one public report snapshot contains only normalized workload lines, 
 ## Scaling to 10,000 Reports per Day
 
 <!-- Explain which bottlenecks you expect and what you would change. -->
+
+The landing demo uses the same pure cost engine with optional model-substitution and routing policy flags. Default callers retain the original optimization behavior. The demo adjusts prefix and batch share directly on its sample line, estimates before commitment, and transfers a fresh unconfirmed draft line into the calculator on request. Model-strategy switches apply only to the demo; full calculator reports retain normal optimization eligibility.

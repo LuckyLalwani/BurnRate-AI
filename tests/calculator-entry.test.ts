@@ -1,13 +1,15 @@
 // @vitest-environment jsdom
 import { createElement } from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import LandingPage from '@/app/page';
 import CalculatorPage from '@/app/calculator/page';
 import PricingPage from '@/app/pricing/page';
 import FAQPage from '@/app/faq/page';
 import { MODEL_CATALOG } from '@/lib/cost-engine/pricing';
 import { storageKey } from '@/lib/workload-storage-key';
+
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 afterEach(() => { cleanup(); localStorage.clear(); });
 
