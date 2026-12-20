@@ -54,7 +54,7 @@ function Toolkit() {
 
 function Hero() {
   return <section className="hero"><div className="hero-copy"><h1>Make every token earn its keep.</h1><p className="intro">Compare model prices, caching and batch strategies against your workload. See where your AI budget could go further.</p><div className="hero-actions"><Link prefetch={false} className="hero-action" href="/calculator">Check my AI bill <span aria-hidden="true">→</span></Link><Link prefetch={false} className="hero-secondary" href="/#toolkit">Explore the toolkit <span aria-hidden="true">↓</span></Link></div><p className="hero-reassurance">Free to use · No login · Results first</p></div>
-  <HeroDemo initialEstimate={sample} />
+  <HeroDemo initialEstimate={{ currentMonthlyCostUsd: sample.currentMonthlyCostUsd, monthlyCostBeforeCommitmentUsd: sample.monthlyCostBeforeCommitmentUsd, monthlySavingsBeforeCommitmentUsd: sample.monthlySavingsBeforeCommitmentUsd, monthlySavingsByLeverUsd: sample.monthlySavingsByLeverUsd }} />
   </section>;
 }
 

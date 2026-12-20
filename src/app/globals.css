@@ -576,3 +576,17 @@ button, .header-cta, .hero-action, .hero-secondary { min-height: 34px; font-size
     contain-intrinsic-block-size: auto 38rem;
   }
 }
+@media (max-width: 760px) {
+  .landing-main .toolkit-showcase {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 65rem;
+  }
+  .shared-report-main .commitment-panel {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 17rem;
+  }
+  .shared-report-main .savings-ledger {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 27rem;
+  }
+}

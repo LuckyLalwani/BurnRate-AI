@@ -1,7 +1,9 @@
 import type { LeverSavings } from '@/lib/cost-engine/calculate';
 
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
 export function usd(value: number) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
+  return currency.format(value);
 }
 
 const levers = [

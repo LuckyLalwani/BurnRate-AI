@@ -2,8 +2,8 @@ import type { WorkloadEstimate, LineEstimate } from '@/lib/cost-engine/calculate
 import Link from 'next/link';
 import type { PublicReport } from '@/lib/report-schema';
 import type { WorkloadLine } from '@/types/workload';
-import { MODEL_CATALOG } from '@/lib/cost-engine/pricing';
-import { MODEL_ASSESSMENTS, type QualityTier } from '@/lib/cost-engine/tiers';
+import ModelRating from './model-rating';
+import CatalogRatings from './catalog-ratings';
 import SavingsChart, { usd } from './savings-chart';
 
 function recommendationText(recommendation: LineEstimate['recommendation']) {
@@ -12,12 +12,6 @@ function recommendationText(recommendation: LineEstimate['recommendation']) {
     case 'routing': return `Route ${recommendation.easyRequestShare * 100}% to ${recommendation.easyRequestModel.name}`;
     case 'keep': return 'Keep current model';
   }
-}
-
-const tierRatings: Record<QualityTier, number> = { frontier: 3, balanced: 2, economy: 1, unrated: 0 };
-function ModelRating({ tier }: { tier: QualityTier }) {
-  const rank = tierRatings[tier];
-  return <span className="model-rating"><span className="rating-stars" aria-hidden="true">{'★'.repeat(rank)}{'☆'.repeat(3 - rank)}</span><span>{tier === 'unrated' ? 'Unrated' : `${tier} · ${rank}/3`}</span></span>;
 }
 
 export default function ResultsBreakdown({ estimate, workloadLines }: { estimate: WorkloadEstimate | PublicReport['estimate']; workloadLines?: readonly WorkloadLine[] }) {
@@ -58,7 +52,7 @@ export default function ResultsBreakdown({ estimate, workloadLines }: { estimate
             <div className="comparison-cost"><ModelRating tier={option.qualityTier} /><strong>{usd(option.monthlyCostBeforeCommitmentUsd)}/mo</strong><span className="muted">List {usd(option.listMonthlyCostUsd)}</span></div>
           </div>)}</div> : <p>No catalog model meets your quality and token limits.</p>}
           <p className="muted">Model options include eligible caching and batching before routing and commitment. Quality ratings represent sourced task tiers: frontier 3/3, balanced 2/3, economy 1/3, unrated when evidence is insufficient.</p>
-          {workload && <details className="catalog-ratings"><summary>All catalog model ratings for this task</summary><div className="table-wrap" tabIndex={0} role="region" aria-label="All model quality ratings"><table><thead><tr><th scope="col">Model</th><th scope="col">Quality rating</th><th scope="col">Evidence</th></tr></thead><tbody>{MODEL_CATALOG.map(model => <tr key={`${model.provider}:${model.modelId}`}><th scope="row">{model.name}</th><td><ModelRating tier={MODEL_ASSESSMENTS[model.modelId].tiers[workload.taskType]} /></td><td><a href={MODEL_ASSESSMENTS[model.modelId].source}>Source</a></td></tr>)}</tbody></table></div></details>}
+          {workload && <CatalogRatings taskType={workload.taskType} />}
         </div>
       </article>;
     })}<p className="muted">Quality tiers are provisional estimates. Evaluate representative prompts before switching. <Link className="share-link" href="/pricing" prefetch={false}>Pricing sources</Link></p></section>

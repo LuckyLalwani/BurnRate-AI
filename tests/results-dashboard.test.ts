@@ -42,7 +42,12 @@ test('results link is available only after every line is confirmed and disappear
   cleanup();
   render(createElement(ResultsDashboard));
   expect(within(await screen.findByRole('region', { name: 'Your savings estimate' })).getAllByText('$1.80').length).toBeGreaterThan(0);
-  expect(screen.getByText('All catalog model ratings for this task')).toBeTruthy();
+  const ratings = screen.getByText('All catalog model ratings for this task');
+  expect(screen.queryByRole('region', { name: 'All model quality ratings' })).toBeNull();
+  fireEvent.click(ratings);
+  const catalog = await screen.findByRole('region', { name: 'All model quality ratings' });
+  expect(within(catalog).getAllByRole('row')).toHaveLength(19);
+  expect(within(catalog).getAllByRole('link', { name: 'Source' })).toHaveLength(18);
 });
 
 test('dedicated results restores valid confirmed drafts and rejects invalid persisted drafts', async () => {
