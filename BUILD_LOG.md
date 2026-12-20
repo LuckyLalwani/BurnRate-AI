@@ -35,7 +35,7 @@
 
 ## Day 6 — 2026-12-21
 **Hours worked:** Unrecorded
-**Shipped today:** Continued performance tuning. Published static landing navigation, measured landing 97 and mobile report 82, isolated more offscreen report content and introduced three-sample mobile audits for the two affected routes. The final focused medians were 100 on landing and 99 on shared report. Recorded every sample, the three other mobile performance failures and green CI in TESTS.md.
+**Shipped today:** Continued performance tuning. Published static landing navigation, measured landing 97 and mobile report 82, isolated more offscreen report content and introduced three-sample mobile audits for the two affected routes. The final focused medians were 100 on landing and 99 on shared report. Recorded every sample, the three other mobile performance failures and green CI in TESTS.md. Continued with Calculator, Results and FAQ: converted shared client validation to Zod Mini while retaining the same schema checks and English messages, deferred CSV code and isolated lower-page layout. Disabled speculative action prefetch and used static navigation on FAQ. Extended repeat-sample audit coverage to all mobile routes.
 **Learned:** Single mobile runs vary substantially in blocking time even with zero layout shift.
 **Stuck on:** One landing sample and three other mobile route audits still missed the performance gate. Resend and LLM intake configuration still require credentials.
 **Tomorrow:** Review the measured results and finish submission materials.

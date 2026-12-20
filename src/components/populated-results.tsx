@@ -10,7 +10,7 @@ import LeadCapture from './lead-capture-modal';
 export default function PopulatedResults() {
   const [draft] = useState(restoreDraft);
   const lines = confirmedWorkload(draft.lines);
-  if (!lines) return <section data-scroll-reveal className="results-card"><h2>No confirmed workload yet</h2><p>Return to the calculator and confirm each line before viewing results.</p><Link className="hero-action" href="/calculator">Back to calculator</Link></section>;
+  if (!lines) return <section data-scroll-reveal className="results-card"><h2>No confirmed workload yet</h2><p>Return to the calculator and confirm each line before viewing results.</p><Link prefetch={false} className="hero-action" href="/calculator">Back to calculator</Link></section>;
   const estimate = calculateWorkload({ lines });
   return <><ResultsBreakdown estimate={estimate} workloadLines={lines} /><LeadCapture lines={lines} estimate={estimate} /></>;
 }

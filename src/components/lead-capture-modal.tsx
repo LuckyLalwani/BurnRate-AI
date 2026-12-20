@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { z } from 'zod';
-import { eligiblePurpose, spendBands, reportIdSchema, type LeadPurpose } from '@/lib/report-schema';
+import type { z } from 'zod/mini';
+import { eligiblePurpose, spendBands, reportResponseSchema, type LeadPurpose } from '@/lib/lead-purpose';
 import type { WorkloadEstimate } from '@/lib/cost-engine/calculate';
 import type { WorkloadLine } from '@/types/workload';
 import MeterlineCta from './meterline-cta';
@@ -13,7 +13,6 @@ const titles: Record<LeadPurpose, string> = {
   meterline: 'Request a Meterline call',
   price_alert: 'Sign up for price updates',
 };
-const responseSchema = z.object({ id: reportIdSchema, url: z.url({ protocol: /^https?$/ }), emailSent: z.boolean() });
 
 function CaptureForm({ purpose, lines, onBusyChange }: {
   purpose: LeadPurpose; lines: WorkloadLine[]; onBusyChange?: (busy: boolean) => void;
@@ -21,7 +20,7 @@ function CaptureForm({ purpose, lines, onBusyChange }: {
   const [busy, setBusy] = useState(false);
   const pending = useRef(false);
   const [error, setError] = useState('');
-  const [saved, setSaved] = useState<z.infer<typeof responseSchema> | null>(null);
+  const [saved, setSaved] = useState<z.infer<typeof reportResponseSchema> | null>(null);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending.current) return;
@@ -43,7 +42,7 @@ function CaptureForm({ purpose, lines, onBusyChange }: {
         setError(typeof data?.message === 'string' ? data.message : 'Could not save the report. Try again.');
         return;
       }
-      setSaved(responseSchema.parse(data));
+      setSaved(reportResponseSchema.parse(data));
     } catch {
       setError('Could not save the report. Try again.');
     } finally {

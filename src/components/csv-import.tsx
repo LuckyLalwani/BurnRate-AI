@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, type ChangeEvent } from 'react';
-import { importUsageCsv, maxCsvBytes } from '@/lib/usage-csv';
 import type { Draft } from '@/lib/workload-draft';
 
 export default function CsvImport({ onImport }: { onImport: (lines: Draft[]) => void }) {
@@ -14,6 +13,7 @@ export default function CsvImport({ onImport }: { onImport: (lines: Draft[]) => 
     if (!file) return;
     setBusy(true); setMessage(''); setError(false);
     try {
+      const { importUsageCsv, maxCsvBytes } = await import('@/lib/usage-csv');
       if (!file.name.toLowerCase().endsWith('.csv') || file.size > maxCsvBytes) throw new Error('Choose a CSV file no larger than 1 MB.');
       const lines = importUsageCsv(await file.text());
       onImport(lines);

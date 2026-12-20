@@ -567,11 +567,11 @@ button, .header-cta, .hero-action, .hero-secondary { min-height: 34px; font-size
     contain-intrinsic-block-size: auto 22rem;
   }
   .landing-main .toolkit-caption { contain-intrinsic-block-size: auto 8rem; }
-  .shared-report-main .line-result {
+  :is(.shared-report-main, .results-main) .line-result {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 52rem;
   }
-  .shared-report-main .dashboard-charts {
+  :is(.shared-report-main, .results-main) .dashboard-charts {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 38rem;
   }
@@ -581,22 +581,33 @@ button, .header-cta, .hero-action, .hero-secondary { min-height: 34px; font-size
     content-visibility: auto;
     contain-intrinsic-block-size: auto 65rem;
   }
-  .shared-report-main .commitment-panel {
+  :is(.shared-report-main, .results-main) .commitment-panel {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 17rem;
   }
-  .shared-report-main .savings-ledger {
+  :is(.shared-report-main, .results-main) .savings-ledger {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 27rem;
   }
 }
 @media (max-width: 760px) {
-  .shared-report-main .recommendations-section {
+  :is(.shared-report-main, .results-main) .recommendations-section {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 61rem;
   }
-  .shared-report-main .site-footer {
+  :is(.shared-report-main, .results-main) .site-footer {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 14rem;
+  }
+}
+@media (max-width: 760px) {
+  .calculator-main .workload-card {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 42rem;
+  }
+  .faq-main .conversion-panel,
+  :is(.calculator-main, .faq-main) .site-footer {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 12rem;
   }
 }

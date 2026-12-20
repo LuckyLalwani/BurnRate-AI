@@ -48,7 +48,7 @@ jobs:
           flags=()
           if [ "$DEVICE" = desktop ]; then flags+=(--preset=desktop); fi
           samples=1
-          if [ "$DEVICE" = mobile ] && { [ "$PAGE" = landing ] || [ "$PAGE" = report ]; }; then samples=3; fi
+          if [ "$DEVICE" = mobile ]; then samples=3; fi
           for ((sample=1; sample<=samples; sample++)); do
             npm exec --yes --package=lighthouse@13.9.1 -- lighthouse "https://burn-rate-ai.vercel.app$path" "${flags[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="lighthouse-$sample.json" --chrome-flags="--headless --no-sandbox --no-first-run" --quiet
           done

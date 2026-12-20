@@ -23,3 +23,7 @@
 | Production performance, 2026-12-19 | Defer the calculator until the visitor starts it or has a saved draft. Initialize Neon in the production build only, using a transaction-level advisory lock. | The initial Lighthouse audit found high blocking time. Lazy loading moves parsing and calculator validation to intent, while the database initializer avoids destructive or concurrent schema changes. |
 
 Record later revisions with the evidence that changed the decision, affected interfaces and verification results. [Engine details](ARCHITECTURE.md) · [Official prices](PRICING_SOURCES.md)
+
+## Mobile performance, 2026-12-21
+
+Use the existing Zod Mini entry point for shared client validation, preserving refinements and English error messages. Keep server report persistence schemas out of the results client bundle. Regression tests exercise schema and draft compatibility and report capture. CSV parsing loads when a file is selected.

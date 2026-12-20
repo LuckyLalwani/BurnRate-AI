@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/mini';
 import { MODEL_CATALOG } from '@/lib/cost-engine/pricing';
 import { intakeSchema, reviewFields, type IntakeWorkload } from '@/lib/llm/intake-schema';
 import { PROVIDERS, QUALITY_REQUIREMENTS, TASK_TYPES } from '@/types/workload';
@@ -14,7 +14,7 @@ export const numberFields = {
 } as const;
 
 const draftSchema = z.object({
-  id: z.string().uuid(), provider: z.enum(PROVIDERS), modelId: z.string(),
+  id: z.uuid(), provider: z.enum(PROVIDERS), modelId: z.string(),
   taskType: z.enum(TASK_TYPES), qualityRequirement: z.enum(QUALITY_REQUIREMENTS),
   requestsPerMonth: z.string(), averageInputTokensPerRequest: z.string(), averageOutputTokensPerRequest: z.string(),
   repeatedPrefixShare: z.string(), batchEligibleShare: z.string(),
@@ -23,7 +23,7 @@ const draftSchema = z.object({
 
 export type Draft = z.infer<typeof draftSchema>;
 export { storageKey, persistDraft } from './workload-storage-key';
-export const savedLines = z.array(draftSchema).refine(lines => new Set(lines.map(l => l.id)).size === lines.length);
+export const savedLines = z.array(draftSchema).check(z.refine(lines => new Set(lines.map(l => l.id)).size === lines.length));
 
 export function newLine(): Draft {
   const { provider, modelId } = MODEL_CATALOG[0];

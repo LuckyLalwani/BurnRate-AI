@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { PROVIDERS, QUALITY_REQUIREMENTS, TASK_TYPES } from '@/types/workload';
 import { intakeSchema } from './llm/intake-schema';
+import { leadPurposes, spendBands } from './lead-purpose';
+export { eligiblePurpose, reportIdSchema, spendBands, type LeadPurpose } from './lead-purpose';
 
 const money = z.number().nonnegative();
 const share = z.number().min(0).max(1);
@@ -10,10 +12,7 @@ const workloadLine = z.strictObject({
   averageInputTokensPerRequest: money, averageOutputTokensPerRequest: money, taskType: z.enum(TASK_TYPES),
   qualityRequirement: z.enum(QUALITY_REQUIREMENTS), repeatedPrefixShare: share, batchEligibleShare: share,
 });
-export const reportIdSchema = z.uuid();
-export const purposeSchema = z.enum(['report_email', 'meterline', 'price_alert']);
-export type LeadPurpose = z.infer<typeof purposeSchema>;
-export const spendBands = ['Under $50', '$50–$999', '$1,000–$4,999', '$5,000–$19,999', '$20,000+'] as const;
+export const purposeSchema = z.enum(leadPurposes);
 
 export const leadRequestSchema = z.strictObject({
   lines: z.array(workloadLine).min(1).max(50),
@@ -57,8 +56,3 @@ export const publicReportSchema = z.strictObject({
   }),
 });
 export type PublicReport = z.infer<typeof publicReportSchema>;
-
-export function eligiblePurpose(purpose: LeadPurpose, savings: number, providerSavings: number) {
-  return purpose === 'report_email' || (purpose === 'meterline' && savings > 1000)
-    || (purpose === 'price_alert' && (savings < 50 || providerSavings <= 0));
-}

@@ -11,5 +11,5 @@ export default function ResultsActions() {
     try { persistDraft([]); } catch { /* The in-memory draft is already cleared. */ }
     router.push('/calculator');
   }
-  return <div className="results-actions"><Link className="hero-secondary" href="/calculator">← Edit workload</Link><button className="primary" type="button" onClick={startOver}>↻ Start over</button></div>;
+  return <div className="results-actions"><Link prefetch={false} className="hero-secondary" href="/calculator">← Edit workload</Link><button className="primary" type="button" onClick={startOver}>↻ Start over</button></div>;
 }

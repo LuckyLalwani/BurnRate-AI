@@ -99,7 +99,7 @@ function Editor() {
         remove={() => setLines(current => current.filter(l => l.id !== line.id))} />)}
     </section>
     <div data-scroll-reveal className="calculate-action"><p role="status">{confirmed ? 'All workload lines are confirmed.' : 'Confirm every workload line to calculate your savings.'}</p>
-      {confirmed ? <Link className="hero-action" href="/results">See my savings <span aria-hidden="true">→</span></Link> : <button className="primary" disabled>See my savings →</button>}</div>
+      {confirmed ? <Link prefetch={false} className="hero-action" href="/results">See my savings <span aria-hidden="true">→</span></Link> : <button className="primary" disabled>See my savings →</button>}</div>
   </>;
 }
 
