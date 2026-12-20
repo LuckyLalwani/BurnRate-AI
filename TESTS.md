@@ -192,9 +192,24 @@ Production audit of the original requirements, 2026-12-21. The [live site](https
 | Results | Pass: dedicated results view, monthly and annual summary, recommendation and model comparison with quality/evidence, chart and reconciled ledger, conditional call CTA and price-alert option. |
 | Lead capture and storage | Partial: real Neon persistence and private contact separation verified earlier in controlled production email test. Resend accepted one authorized test email. Arbitrary recipient email remains restricted by the unverified sender domain. Rate-limit, cap, storage failure and transactional tests pass. |
 | Shareable result | Pass: existing production report HTTP 200, no email/company fields in public HTML, OG and Twitter metadata present, PNG endpoint HTTP 200 image/png. |
-| Accessibility and deployment | Pass: all six live paths returned 200 and all twelve Lighthouse jobs passed at the prior measured revision. Pricing refresh will receive a new CI and hosted audit. |
+| Accessibility and deployment | Pass: all six live paths returned 200 and all twelve Lighthouse jobs passed at the prior measured revision. The refreshed pricing deployment also passed all twelve jobs. |
 | Submission artifacts | 13 exact root Markdown files, screenshots, 48-second screenshot-based walkthrough MP4, live URL and public repository. Retrospective is an evidence-based draft. Three real customers and fifth distinct Git calendar date are outstanding; December 17/18 have no recorded work evidence. |
 
 The public preview uses the historical December 16 report snapshot. A pricing refresh on December 21 updates OpenAI's long-context output rates to the official revised table and leaves prior saved totals intact. The spend reservation regression now independently expects 525,900 microdollars at the full Luna context and 1,200 output tokens.
 
 Final local checks after the rate refresh: structure (58 paths), lint, strict type-check, 67 tests and registry security audit (0 vulnerabilities) passed. The first webpack build hit a Windows output-directory permission error; the retry with approved filesystem access completed successfully and generated all eleven App Router entries. The 48-second MP4 was checked with ffprobe. The hosted audit trigger now includes library and contract changes.
+
+### Final submission revision audit
+
+[Production Lighthouse run 50677945066](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50677945066) on revision `6a9afc6` passed all twelve jobs. [CI](https://github.com/LuckyLalwani/BurnRate-AI/actions/runs/50677945054) passed. The live pricing page returned 200 and displayed the revised December 21 snapshot; the GitHub raw demo video returned 200 with 617,185 bytes.
+
+| Route | Desktop performance | Mobile median performance | Mobile samples | Accessibility | Best practices | SEO |
+| --- | ---: | ---: | --- | ---: | ---: | ---: |
+| Landing | 100 | 100 | 82, 100, 100 | 100 | 100 | 100 |
+| Calculator | 100 | 100 | 82, 100, 100 | 100 | 100 | 100 |
+| Results | 100 | 100 | 98, 100, 100 | 100 | 100 | 100 |
+| Pricing | 86 | 100 | 99, 100, 100 | 100 | 100 | 100 |
+| FAQ | 100 | 100 | 100, 100, 100 | 100 | 100 | 100 |
+| Shared report | 100 | 99 | 89, 99, 100 | 96 | 100 | 100 |
+
+The fresh-browser results audit measures the empty draft view. The populated report, calculation and review paths were checked separately in the live app and automated suite. All underlying samples remain in the workflow artifacts.
