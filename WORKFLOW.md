@@ -20,3 +20,5 @@ Run the accessibility and mobile Lighthouse checks in AGENTS.md on the deployed 
 
 ## Submission handover
 Use the final assignment checklist in TESTS.md, ensure README screenshot and demo paths work, and verify the current hosted test revision. Record missing interview evidence, live credentials or Git-day requirements accurately. Keep the actual four-day Git history and dated build-log gaps visible.
+
+The Brag renderer stores local composition source, cached dependencies, and intermediate media in brag-output/ (or a timestamped equivalent). These generated work directories are excluded from Git and application lint. Publish only the reviewed final media, poster and production prompt under docs/.

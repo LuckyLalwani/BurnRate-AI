@@ -10,9 +10,13 @@ Appearance follows the system setting by default. Choose Light, Dark or System i
 
 ## Screenshots and Demo Video
 
-[Demo video (48-second screenshot walkthrough)](https://github.com/LuckyLalwani/BurnRate-AI/blob/main/docs/demo.mp4) · [Download MP4](https://raw.githubusercontent.com/LuckyLalwani/BurnRate-AI/main/docs/demo.mp4)
+[Watch the 25-second product demo](https://github.com/LuckyLalwani/BurnRate-AI/blob/main/docs/demo.mp4) · [Download MP4](https://raw.githubusercontent.com/LuckyLalwani/BurnRate-AI/main/docs/demo.mp4) · [Brag production prompt](docs/BRAG_PROMPT.md)
 
-Screenshots refreshed on 2026-12-21 with the current logo, contrast improvements and both appearances. Calculator and results use the illustrative workload with the December 21 pricing snapshot. The saved public report retains its original December 16 snapshot. The earlier walkthrough video predates the appearance refresh.
+[![BurnRate launch video preview](docs/demo-poster.jpg)](https://github.com/LuckyLalwani/BurnRate-AI/blob/main/docs/demo.mp4)
+
+Music: Sascha Ende, [Happy Beats / Business Moves Vol. 12](https://ende.app/en), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); edited for length and faded. Sound effects: [Kenney](https://kenney.nl/).
+
+Screenshots refreshed on 2026-12-21 with the current logo, contrast improvements and both appearances. Calculator and results use the illustrative workload with the December 21 pricing snapshot. The saved public report retains its original December 16 snapshot. The animated demo uses the refreshed interface and example savings.
 
 ![Landing page — dark appearance](docs/screenshots/landing.jpg)
 

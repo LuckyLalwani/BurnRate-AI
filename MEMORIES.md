@@ -13,3 +13,5 @@ The independent hosted Lighthouse run for 4319795 passed all assignment threshol
 Final submission verification on 2026-12-21: all six public routes returned HTTP 200, the live intake returned manual fallback because the dedicated key remains unfunded, and the historic share OG endpoint returned image/png. README contains deployed screenshots and the screenshot walkthrough. The six-provider catalog was rechecked and OpenAI long-context output pricing revised. Customer conversations and fifth distinct Git date remain unverified; never invent evidence.
 
 Appearance defaults to the operating system, with explicit light/dark options persisted under burnrate.theme. The supplied transparent src/asset/icon.webp is the canonical logo; public/brand.png and src/app/icon.png were refreshed.
+
+The current README demo is a 25-second 1080p Hyperframes product film at docs/demo.mp4, with poster docs/demo-poster.jpg and reusable production prompt docs/BRAG_PROMPT.md. It uses the verified sample and disclosed music credit.

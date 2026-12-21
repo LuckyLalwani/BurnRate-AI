@@ -4,7 +4,7 @@ import nextTypeScript from 'eslint-config-next/typescript';
 const config = [
   ...nextVitals,
   ...nextTypeScript,
-  { ignores: ['coverage/**'] },
+  { ignores: ['coverage/**', 'brag-output*/**'] },
 ];
 
 export default config;
